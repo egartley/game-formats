@@ -11,7 +11,7 @@
 | `CC/*.BZZ` | Introduction, end and credits |
 | `TITLE/*.BZZ` | Title screen, language selection |
 | `LOADING/*.BZZ` | Screens at the start of the game |
-| `TIM/*.TIM` | Images for the status display, and one floor texture |
+| `TIM/*.TIM` | Images for the status display, and a floor texture |
 | `XA/MUSIC.XA` | [Music](#music) |
 | `XA/SPEECHES.XA` | [Speech and streamed animations](51-streams.md) |
 | `DUMMY.DAT` | 33516000 zero bytes |
@@ -30,8 +30,8 @@ The name of a level file is an area code, then a level code. The area names are 
 | WD | The Dump |
 | WL | Wholake |
 | WR | Rides (guess) |
-| MG | Small games (guess) |
-| CC | Cutscene (guess) |
+| MG | Minigames |
+| CC | Cutscenes |
 
 ## Executable
 
@@ -95,21 +95,6 @@ Each entry is `u32 first_sector, u32 size`. The level number is the index in thi
 
 - [Behavior lists](30-behavior.md) use the level number to go to a level (op 56 with flag 1000, action 77).
 - The sizes of the XA files are for 2336 bytes in each sector.
-
-## Images
-
-The TIM files are standard TIM images.
-
-| File | Size in pixels | Colors |
-|---|---|---|
-| `FLOOR` | 64 × 64 | 256 |
-| `BI`, `BPRINT`, `GC`, `LS`, `MM`, `OCD`, `REL`, `RS`, `SG` | 192 × 96 | 16 |
-
-The 192 × 96 images use the same position (64, 0) in video memory. A second table at 0x80083C1C gives the position of 8 images:
-
-| Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|---|---|---|---|---|---|---|---|---|
-| File | `BI` | `REL` | `RS` | `SG` | `OCD` | `MM` | `GC` | `BPRINT` |
 
 ## Music
 
