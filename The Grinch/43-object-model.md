@@ -1,7 +1,7 @@
 # Object model
 
 An object model is the shape of a character or an item. The nodes of a [skeleton](22-resources.md#kinds) move its vertex groups.
-The archives have 1838 object models. 199 of them are empty and have 8 bytes.
+An empty model has 8 bytes.
 
 | Subpage | Subject |
 |---|---|

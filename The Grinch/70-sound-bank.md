@@ -1,7 +1,6 @@
 # Sound bank
 
 A sound bank contains short sounds. It has a header and a block of samples.
-The archives have 171 banks: 31 for effects, 140 for speech.
 
 [Sound script](71-sound-script.md) describes how scripts play the sounds.
 
@@ -40,7 +39,7 @@ A sample ends where the next one starts.
 
 - The samples are standard SPU ADPCM. The psx-spx documentation describes this format.
 - Each sample starts with an empty block.
-- The flags in the ADPCM blocks give the start and the end of a loop. 149 of 2906 samples have a loop.
+- The flags in the ADPCM blocks give the start and the end of a loop.
 
 ## Example
 

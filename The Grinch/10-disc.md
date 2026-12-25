@@ -10,7 +10,7 @@
 | `LEVEL/*/CC/*.BZZ` | Cutscene stages (guess) |
 | `CC/*.BZZ` | Introduction, end and credits |
 | `TITLE/*.BZZ` | Title screen, language selection |
-| `LOADING/*.BZZ` | Three screens at the start of the game |
+| `LOADING/*.BZZ` | Screens at the start of the game |
 | `TIM/*.TIM` | Images for the status display, and one floor texture |
 | `XA/MUSIC.XA` | [Music](#music) |
 | `XA/SPEECHES.XA` | [Speech and streamed animations](51-streams.md) |
@@ -98,14 +98,14 @@ Each entry is `u32 first_sector, u32 size`. The level number is the index in thi
 
 ## Images
 
-The 10 TIM files are standard TIM images.
+The TIM files are standard TIM images.
 
 | File | Size in pixels | Colors |
 |---|---|---|
 | `FLOOR` | 64 × 64 | 256 |
 | `BI`, `BPRINT`, `GC`, `LS`, `MM`, `OCD`, `REL`, `RS`, `SG` | 192 × 96 | 16 |
 
-The nine 192 × 96 images use the same position (64, 0) in video memory. A second table at 0x80083C1C gives the position of 8 images:
+The 192 × 96 images use the same position (64, 0) in video memory. A second table at 0x80083C1C gives the position of 8 images:
 
 | Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|---|

@@ -1,7 +1,7 @@
 # Sky
 
 A sky is an object of type 09 in script group 63. Its main model is a [world model](42-world-model.md) in the shape of a dome.
-21 archives have a sky. No archive has more than one.
+An archive has at most one sky.
 
 ## Layout
 
@@ -36,7 +36,7 @@ A sky has three [resources](22-resources.md):
 
 ### Openings
 
-Most domes are closed around the camera. Four are not:
+Most domes are closed around the camera. These are not:
 
 | Archive | Opening |
 |---|---|
@@ -64,7 +64,7 @@ Archives in the same row use the same model.
 | 37836 | WFCC01 (−8000) |
 | 40464 | CCINTRO3 (8000), MCCAVE01 (4000) |
 
-Two skies have a rotation: a half turn in `WLUW01`, and 0xDFF in `WRBIKE01`.
+Only these skies have a rotation: a half turn in `WLUW01`, and 0xDFF in `WRBIKE01`.
 
 ## Unknown
 

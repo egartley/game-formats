@@ -4,7 +4,7 @@ An object is an item, a character, a zone or an invisible controller. Each group
 
 | Group | Name | Description |
 |---|---|---|
-| 07 | Placed object | Exists from the start. 1832 of 1976 have a position. |
+| 07 | Placed object | Exists from the start. Most have a position. |
 | 08 | Template | Has no position. Scripts spawn copies of it. Other objects can link to it. |
 | 09 | Zone | A box that runs behavior lists for the objects in it |
 | 0A | Logic object | Has no model. Runs behavior lists. |
@@ -59,8 +59,8 @@ All five groups use the same ops.
 | 45 | u16 | shadow | Id of the template whose model of kind 0C is the shadow |
 | 39 | u16 | activity | See Activity |
 | | u16 | range | Distance from the camera. [Sky](46-sky.md): s16, added to y. |
-| | u32 | first_list | Behavior list that runs first in each tick. In two objects of `WFFC01`; 0 = none. |
-| | u16 | far_distance_1 | Distance / 256 at which the model of kind 0E replaces the main model. In 63 objects; 0 = never. |
+| | u32 | first_list | Behavior list that runs first in each tick. 0 = none. Only `WFFC01` uses it. |
+| | u16 | far_distance_1 | Distance / 256 at which the model of kind 0E replaces the main model. 0 = never. |
 | | u16 | far_distance_2 | The same for kind 0F. 0 in all files. |
 
 ### Behavior
@@ -91,23 +91,23 @@ All five groups use the same ops.
 
 ### Object types
 
-The type selects the function that updates the object in each tick.
+The type selects the function that updates the object in each tick. "Groups" gives the script groups that create objects of the type.
 
-| Type | Placed | Template | Other | Description |
-|---|---|---|---|---|
-| 00 | 15 | 836 | | Simple object. No skeleton in some templates. |
-| 02 | 138 | | | No position, no model |
-| 03 | | 19 | | Unknown |
-| 04 | 27 | 42 | | Unknown |
-| 09 | | | 21 | Sky |
-| 0A | 1 | | | Unknown |
-| 0E | 1789 | 1104 | | Object with states |
-| 10 | | | 1092 | Logic object |
-| 14 | 6 | | | No position, no model |
-| 18 | | | | Text message. The game creates it at run time. |
-| 1E | | 48 | | Projectile |
-| 1F | | 55 | | Unknown |
-| 23 | | | 1 | Logic object, unknown |
+| Type | Groups | Description |
+|---|---|---|
+| 00 | 07, 08 | Simple object. No skeleton in some templates. |
+| 02 | 07 | No position, no model |
+| 03 | 08 | Unknown |
+| 04 | 07, 08 | Unknown |
+| 09 | 63 | Sky |
+| 0A | 07 | Unknown |
+| 0E | 07, 08 | Object with states |
+| 10 | 0A | Logic object |
+| 14 | 07 | No position, no model |
+| 18 | | Text message. The game creates it at run time. |
+| 1E | 08 | Projectile |
+| 1F | 08 | Unknown |
+| 23 | 0A | Logic object, unknown |
 
 ### Object flags
 
@@ -181,7 +181,7 @@ Only the known flags are in this table.
 | Other | The object with this id |
 
 - A water zone sets the height of an object above the surface, and tints the screen when the camera is in it.
-  The 6 water zones are in `WLUW01`.
+  Only `WLUW01` has water zones.
 
 ## Example
 

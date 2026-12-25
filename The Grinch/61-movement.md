@@ -112,7 +112,7 @@ of the object. For other objects it is at the height of the position.
 If the tests are true, the object moves to the edge, turns to it and stops. `status_1` gets the flags 300.
 If not, the game clears these flags and sets 20 in `status_0`.
 
-An object with flag 100000 in `flags_1` and the box shape also has ledges, on its top edges. Three objects have this flag.
+An object with flag 100000 in `flags_1` and the box shape also has ledges, on its top edges.
 
 ## Climb
 
@@ -137,7 +137,7 @@ The game looks for the wall from six points. Values are relative to the object, 
 ## Shade
 
 Surface flag 80. When the game draws the shadow of an object with flag 200 in `flags_2`, it tests the surface below the object.
-Only the players in `WFCC01`, `WFFC01`, `WVCH01` and `WVCT01` have this flag, and two other objects in `WVCH01`.
+Only the players in `WFCC01`, `WFFC01`, `WVCH01` and `WVCT01` have this flag, and some other objects in `WVCH01`.
 These are the levels with such surfaces.
 
 - On a surface with flag 80, the object and its children get flag 1000 in `status_2`. Their brightness changes in 8 steps (guess: they become darker).

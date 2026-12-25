@@ -1,7 +1,7 @@
 # States
 
 A state selects an animation, the behavior lists and the movement of an [object](23-objects.md).
-A transition is a sequence of states that starts on an event. The files have 7228 states and 5990 transitions.
+A transition is a sequence of states that starts on an event.
 
 ## Layout
 
@@ -42,16 +42,7 @@ A transition is a sequence of states that starts on an event. The files have 722
 | 80 | Streamed from the disc |
 | 800 | Hold at the end |
 
-| Value | States |
-|---|---|
-| 1 | 1683 |
-| 2 | 3080 |
-| 40 | 1 |
-| 41 | 220 |
-| 42 | 118 |
-| 82 | 130 |
-| 802 | 1994 |
-| 882 | 2 |
+The files have only these values: 1, 2, 40, 41, 42, 82, 802, 882.
 
 ### State flags
 

@@ -31,29 +31,29 @@ The [language settings](11-bzz.md#member-types) are in the order 0 to 6.
 
 ### Sound flags
 
-| Flag | Description | Sounds |
-|---|---|---|
-| 1 | Always mono | 2 |
-| 2 | Same volume at all distances, maximum `volume` | 381 |
-| 4 | Repeat after `volume` ticks | 0 |
-| 8 | Repeat after `volume` seconds | 0 |
-| 10 | Stop when the object is removed | 43 |
-| 20 | Change the volume with the distance in each tick | 117 |
-| 40 | Random changes of pitch | 3 |
-| 80 | Silent with a probability of `value` / 256 | 39 |
-| 100 | Comes from the reference node of the object | 8 |
-| 200 | Minimum volume `volume` | 13 |
-| 400 | The tone is in the speech bank | 207 |
-| 800 | Do not play when the sound is too far away | 39 |
-| 1000 | Unknown | 439 |
-| 2000 | Unknown | 0 |
-| 4000 | Use `range`. If not set: range 0x1000. | 61 |
-| 8000 | Level variable number `value` changes the pitch in semitones | 1 |
+| Flag | Description |
+|---|---|
+| 1 | Always mono |
+| 2 | Same volume at all distances, maximum `volume` |
+| 4 | Repeat after `volume` ticks. No file uses it. |
+| 8 | Repeat after `volume` seconds. No file uses it. |
+| 10 | Stop when the object is removed |
+| 20 | Change the volume with the distance in each tick |
+| 40 | Random changes of pitch |
+| 80 | Silent with a probability of `value` / 256 |
+| 100 | Comes from the reference node of the object |
+| 200 | Minimum volume `volume` |
+| 400 | The tone is in the speech bank |
+| 800 | Do not play when the sound is too far away |
+| 1000 | Unknown |
+| 2000 | Unknown. No file uses it. |
+| 4000 | Use `range`. If not set: range 0x1000. |
+| 8000 | Level variable number `value` changes the pitch in semitones |
 
 ## Rules
 
 - If two sounds have the same number, the game uses the first one.
-- The files have 1878 sounds, and 1877 without the duplicate. 7 of them have no tone or no sample.
+- Some sounds have no tone or no sample.
 
 ## Example
 

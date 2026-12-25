@@ -20,9 +20,9 @@
 | Scene settings, pool 0x1C | What are the records of 0xA0 bytes? |
 | Object types 03, 04, 0A, 1F, 23 | Purpose |
 | Object flags | All flags that are not in the table |
-| Zone flag 100 (`flags_0`) | Purpose. In 4 zones. |
+| Zone flag 100 (`flags_0`) | Purpose |
 | Activity | All flags that are not in the table |
-| State flag 1 (`flags_1`) | Purpose. In 158 states. The code that moves objects does not read it. |
+| State flag 1 (`flags_1`) | Purpose. The code that moves objects does not read it. |
 | Play flag 40 | Purpose |
 
 ## Behavior
@@ -77,10 +77,10 @@
 
 | Subject | Question |
 |---|---|
-| Node `unknown_03` | Values in 11 roots: 0x3C, 0x4A, 0x5A, 0x6C, 0x75, 0x80, 0xCD. The game does not read them. Possibly not initialized (guess). |
-| Polygon `unknown_14` | 519 different values. The game does not read them. Which measure is it? |
+| Node `unknown_03` | Values in some roots: 0x3C, 0x4A, 0x5A, 0x6C, 0x75, 0x80, 0xCD. The game does not read them. Possibly not initialized (guess). |
+| Polygon `unknown_14` | The game does not read them. Which measure is it? |
 | Surface `unknown_02` | The game does not read it. Different from `friction` in `WDOPP01`, `CCWFCA`, `WFCA01`, `WLCC01`, `WRSX01`, `WVCH01`, one surface each. |
 | Surface `unknown_06` | The game does not read it |
 | Flags 20000, 80000 | The code and the scripts do not test them. What did the build tool mean? |
 | Shade | How does the brightness value change the colors? |
-| `MGPR01`, `WDIPP01` | 28 polygons in each are in many more leaves than they touch |
+| `MGPR01`, `WDIPP01` | Some polygons are in many more leaves than they touch |

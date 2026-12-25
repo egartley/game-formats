@@ -1,7 +1,6 @@
 # Sprites
 
 A sprite [resource](22-resources.md) (kind 17) is a set of flat pictures. Shadows, particles, text and marks on the ground use sprites.
-The archives have 510 sprite resources with 10920 pictures.
 
 [Particles](45-particles.md) describes the effects that use sprites.
 
@@ -21,9 +20,9 @@ A sprite is an [object model](43-object-model.md) whose polygon block contains o
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | u16 | number | `count` to 1 |
-| 0x02 | u8 | flags | 1 in 9501 pictures, 9 in 1419 pictures. Bit 3: semi-transparent (guess). All 1328 pictures with a blend mode other than 0 have it. |
+| 0x02 | u8 | flags | 1 or 9. Bit 3: semi-transparent (guess). All pictures with a blend mode other than 0 have it. |
 | 0x03 | u8 | command | 0x64, the GPU command for a rectangle |
-| 0x04 | u16 | unknown_04 | 0 in 7233 pictures |
+| 0x04 | u16 | unknown_04 | 0 in most pictures |
 | 0x06 | u16 | tpage | As in a [texture entry](41-polygons.md#texture-entry-12-bytes) |
 | 0x08 | u8[2] | uv | u, v of the top left corner |
 | 0x0A | u16 | clut | As in a texture entry |
@@ -32,7 +31,7 @@ A sprite is an [object model](43-object-model.md) whose polygon block contains o
 
 - A picture is always one whole [texture image](40-textures.md).
 - An object in the level shows the picture with the center of its bottom edge at the position of the object.
-- In 21 archives, one sprite has the blueprints: 1 picture with a size and 7 empty pictures. The archive has 8 images of 192 × 96 for it, all at the same position in video memory.
+- In many archives, one sprite has the blueprints: 1 picture with a size and 7 empty pictures. The archive has 8 images of 192 × 96 for it, all at the same position in video memory.
 
 ### Sprite animation
 

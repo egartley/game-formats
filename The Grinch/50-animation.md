@@ -3,7 +3,6 @@
 An animation moves the nodes of a skeleton. It is a list of frames. Each frame contains ops that change nodes.
 
 - **Location:** member 4. Op 25 of a [resource](22-resources.md) gives the offset and size.
-- **Count:** 6171 animations. 1313 have only one frame.
 - **Streamed animations:** see [Streams](51-streams.md).
 
 ## Layout
@@ -42,21 +41,21 @@ An op is one u16, then operands.
 
 The size of the operands is in u16.
 
-| Type | Operands | Size | Description | Count |
-|---|---|---|---|---|
-| 100 | See Parts | 2 to 9 | Set the parts that the flags select | 47022 |
-| 200 | u16 group | 1 | Set the vertex group | 17 |
-| 300 | u16 parent | 1 | Set the parent node. 0 = none. | 1373 |
-| 400 | Packed rotation, packed position | 4 | Set rotation and position. Scale = 1.0. | 42565 |
-| 600 | Unknown | 2 | Event | 0 |
-| 700 | Packed rotation, packed position | 4 | Set rotation and position | 18461 |
-| 800 | | 0 | Create, delete, show or hide a node | 11379 |
-| 900 | See Bounding box | 7 or 4 | Set the bounding box | 18635 |
-| A00 | | 0 | This node becomes the reference node | 12199 |
-| B00 | See Parts | 2 to 5 | Add to the parts that the flags select | 298650 |
-| C00 | u8 group, u8 parent | 1 | As 800. Also set the vertex group and the parent. Parent 0 = the object. | 6262 |
-| D00 | See Parts | 0 to 9 | As 100, but first reset all parts | 31832 |
-| E00 | Packed rotation | 2 | Set the rotation | 80387 |
+| Type | Operands | Size | Description |
+|---|---|---|---|
+| 100 | See Parts | 2 to 9 | Set the parts that the flags select |
+| 200 | u16 group | 1 | Set the vertex group |
+| 300 | u16 parent | 1 | Set the parent node. 0 = none. |
+| 400 | Packed rotation, packed position | 4 | Set rotation and position. Scale = 1.0. |
+| 600 | Unknown | 2 | Event. No file uses it. |
+| 700 | Packed rotation, packed position | 4 | Set rotation and position |
+| 800 | | 0 | Create, delete, show or hide a node |
+| 900 | See Bounding box | 7 or 4 | Set the bounding box |
+| A00 | | 0 | This node becomes the reference node |
+| B00 | See Parts | 2 to 5 | Add to the parts that the flags select |
+| C00 | u8 group, u8 parent | 1 | As 800. Also set the vertex group and the parent. Parent 0 = the object. |
+| D00 | See Parts | 0 to 9 | As 100, but first reset all parts |
+| E00 | Packed rotation | 2 | Set the rotation |
 
 The ops 100, 200, 400, B00 and D00 also show a hidden node.
 

@@ -4,27 +4,26 @@ Textures are TIM images in member 3. The TIM format is a PlayStation standard. T
 This page gives only the differences and the use in the game.
 
 - **Location:** [script](20-script.md) group 28 gives the images in load order. A later image replaces an earlier one at the same position.
-- **Count:** 15218 images in 41 archives.
 
 ## Values
 
 ### Image types
 
-| Color depth | Colors | Stored color rows | Rows after loading | Images |
-|---|---|---|---|---|
-| 4 bits | 16 | 1 | 1 | 13996 |
-| 4 bits | 16 | 1 | 16 | 711 |
-| 4 bits | 16 | 1 | 20 | 54 |
-| 4 bits | 16 | 1 | 32 | 94 |
-| 8 bits | 256 | 1 | 1 | 360 |
-| 16 bits | None | | | 3 |
+| Color depth | Colors | Stored color rows | Rows after loading |
+|---|---|---|---|
+| 4 bits | 16 | 1 | 1 |
+| 4 bits | 16 | 1 | 16 |
+| 4 bits | 16 | 1 | 20 |
+| 4 bits | 16 | 1 | 32 |
+| 8 bits | 256 | 1 | 1 |
+| 16 bits | None | | |
 
 ## Rules
 
 ### Differences from the standard
 
 - The height in the color table block is the number of rows after loading. The file contains only the first row, and the block size is correct for one row.
-- 150 images have 2 more bytes at the end.
+- Some images have 2 more bytes at the end.
 
 ### Loading
 
@@ -51,12 +50,8 @@ Archives of levels load 192 × 96 images (status display) to the position (64, 0
 Some polygons use an image that no archive member contains. The image and its color table are always missing together.
 Their positions in video memory are free: no other image of the archive uses them.
 
-| Polygons | With a texture | Near image missing | Far image also missing |
-|---|---|---|---|
-| World sections | 62660 | 583 | 74 |
-| Object models | 47342 | 2160 | Not applicable |
-
-- 25 archives have such polygons. They use 144 missing color tables.
+- World sections and object models have such polygons.
+- In world sections, the near image is missing. For some of these polygons, the far image is also missing.
 - The far images that are present show normal pictures. Thus the near images had contents, and the build of the game omitted them (guess).
 - Many of these polygons are near the floor or in objects that are present from the start. The player can see them.
 - The game does not clear the texture area when it loads an archive. These polygons show the data that earlier archives left there.

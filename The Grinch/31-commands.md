@@ -7,28 +7,28 @@ This page describes the ops 4D to 60 of [behavior lists](30-behavior.md).
 
 ## Layout
 
-| Op | Operand | Description | Count |
-|---|---|---|---|
-| 4D | u16 list | Start of a list | 9895 |
-| 4E | u32 event | Return an [event](30-behavior.md#events) | 7305 |
-| 4F | u16 control, u16 zero, u32 mask | A bit of `mask` is set in `status_0` of this object | 541 |
-| 50 | u16 control, u16 zero, u32 mask | The same for `status_1` | 449 |
-| 51 | u16 control, u16 zero, u32 mask | The same for `status_2` | 122 |
-| 52 | u16 control, u16 number, u16 a, u16 b | [Condition](32-conditions.md) | 18844 |
-| 53 | u16 number, u16 a, u16 b | [Action](33-actions.md) | 25824 |
-| 54 | u16 control, u16 number, u32 value, u32 object | [Object condition](32-conditions.md#object-conditions-op-54) | 783 |
-| 55 | u32 number, u32 value, u32 object | [Object action](33-actions.md#object-actions-op-55) | 948 |
-| 56 | u32 flags, u32 a, u32 b, u32 c | [Compound action](#compound-action-op-56) | 9660 |
-| 57 | u16 control, u16 zero, u32 flags, u32 a, u32 b, u32 c | [Object test](#object-test-op-57) | 6313 |
-| 58 | u16 control, u16 zero, u16 buttons, u16 mask | [Controller test](#controller-test-op-58) | 3031 |
-| 59 | u32 event | Send an event to the attached object of type 21 | 0 |
-| 5A | u16 control, u16 zero, u32 mask | A bit of `mask` is set in `flags_0` of the parent | 97 |
-| 5B | u16 control, u16 zero, u32 mask | The same for one of the children | 19 |
-| 5C | u16 control | Always true | 4143 |
-| 5D | u16 control, u16 list, u32 object | Run a list on an object. True if a rule in it succeeded. | 4540 |
-| 5E | u16 control, u16 frame, u32 flags, u32 object | [Frame effect](#frame-effect-op-5e) | 837 |
-| 5F | u32[4] | [Camera command](35-camera.md) | 485 |
-| 60 | u16 control, u16 sound, u8 frame, u8 zero, u16 skip | Play a sound at a frame of the animation. `skip` = number of times to be silent between two sounds. | 1653 |
+| Op | Operand | Description |
+|---|---|---|
+| 4D | u16 list | Start of a list |
+| 4E | u32 event | Return an [event](30-behavior.md#events) |
+| 4F | u16 control, u16 zero, u32 mask | A bit of `mask` is set in `status_0` of this object |
+| 50 | u16 control, u16 zero, u32 mask | The same for `status_1` |
+| 51 | u16 control, u16 zero, u32 mask | The same for `status_2` |
+| 52 | u16 control, u16 number, u16 a, u16 b | [Condition](32-conditions.md) |
+| 53 | u16 number, u16 a, u16 b | [Action](33-actions.md) |
+| 54 | u16 control, u16 number, u32 value, u32 object | [Object condition](32-conditions.md#object-conditions-op-54) |
+| 55 | u32 number, u32 value, u32 object | [Object action](33-actions.md#object-actions-op-55) |
+| 56 | u32 flags, u32 a, u32 b, u32 c | [Compound action](#compound-action-op-56) |
+| 57 | u16 control, u16 zero, u32 flags, u32 a, u32 b, u32 c | [Object test](#object-test-op-57) |
+| 58 | u16 control, u16 zero, u16 buttons, u16 mask | [Controller test](#controller-test-op-58) |
+| 59 | u32 event | Send an event to the attached object of type 21. No file uses it. |
+| 5A | u16 control, u16 zero, u32 mask | A bit of `mask` is set in `flags_0` of the parent |
+| 5B | u16 control, u16 zero, u32 mask | The same for one of the children |
+| 5C | u16 control | Always true |
+| 5D | u16 control, u16 list, u32 object | Run a list on an object. True if a rule in it succeeded. |
+| 5E | u16 control, u16 frame, u32 flags, u32 object | [Frame effect](#frame-effect-op-5e) |
+| 5F | u32[4] | [Camera command](35-camera.md) |
+| 60 | u16 control, u16 sound, u8 frame, u8 zero, u16 skip | Play a sound at a frame of the animation. `skip` = number of times to be silent between two sounds. |
 
 `status_0`, `status_1` and `status_2` are run-time words of the object. See [Appendix B](B-runtime.md#status-words). Frame numbers start at 0.
 

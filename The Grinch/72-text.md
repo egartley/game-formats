@@ -4,7 +4,7 @@ A text block contains all messages and menus of an archive in one language. A te
 A record can move the cursor, change the style or insert a number.
 
 - **Location:** member 3. [Script](20-script.md) group 48, op 49 gives 7 pairs `u32 offset, u32 size`, in the order of the [language settings](11-bzz.md#member-types).
-- **Count:** 31 archives, 5 languages. The sizes for settings 5 and 6 are 0.
+- **Languages:** 5. The sizes for settings 5 and 6 are 0.
 - **Use:** [actions](33-actions.md#text-and-menu) 1E, 20, 71 and 72.
 
 ## Layout
@@ -31,40 +31,40 @@ Command 18 is only one byte. It has no size.
 
 ### Commands
 
-| Command | Operand | Description | Count |
-|---|---|---|---|
-| 00 | | Start of the text | 24248 |
-| 01 | | New line: y = y + 13 | 65170 |
-| 02 | u16 | Give this id to the message object | 140 |
-| 03 | s16 | x of the cursor | 48 |
-| 04 | s16 | y of the cursor | 63114 |
-| 05 | s8 | Style. −1 = hidden. 69 = change between style 0 and 2 (flash). | 69386 |
-| 06 | | Reset the flags of command 10 | 0 |
-| 07 | s16 | x, align left | 24375 |
-| 08 | s16 | x, align center | 39181 |
-| 09 | s16 | x, align right | 10575 |
-| 0A | u8 | Value for the test | 30453 |
-| 0B | s8 | Style if the test is true, as command 05 | 7068 |
-| 0C | u16 | Test: L[n] = value of command 0A | 6913 |
-| 0D | u16 | Test: G[n] = value of command 0A | 155 |
-| 0E | u8 | Move with text movement slot n (action 4B) | 308 |
-| 0F | u8 | Move with a common position, n × 800 pixels apart | 0 |
-| 10 | u8 | Set flags of the message | 0 |
-| 11 | u16 | End of a page. Show the page for n ticks. | 23012 |
-| 12 | u16 | Insert the number in G[n] | 5023 |
-| 13 | u16 | Insert the number in L[n] | 2120 |
-| 14 | u8 | Insert the symbol of the button for function n. See Buttons. | 3837 |
-| 15 | s16[4] | Background box: margins on the left, top, right, bottom of the text | 10 |
-| 16 | s16[4] | Background box: x, y, width, height | 0 |
-| 17 | | Nothing | 0 |
-| 18 | | End of the text | 24247 |
-| 19 | | Draw in a different layer | 0 |
-| 1A | u16 | Show the next characters only if saved bit n is set | 4805 |
-| 1B | u16 | Show the next characters only if saved bit n is clear | 4805 |
-| 1C | u8 | Divide the text automatically into lines from x = −175. Lines on a page: n. 0 = 1 line. More than 50: unknown. | 7678 |
-| 1D | u8 | Minimum number of digits for commands 12 and 13 | 60 |
+| Command | Operand | Description |
+|---|---|---|
+| 00 | | Start of the text |
+| 01 | | New line: y = y + 13 |
+| 02 | u16 | Give this id to the message object |
+| 03 | s16 | x of the cursor |
+| 04 | s16 | y of the cursor |
+| 05 | s8 | Style. −1 = hidden. 69 = change between style 0 and 2 (flash). |
+| 06 | | Reset the flags of command 10. No file uses it. |
+| 07 | s16 | x, align left |
+| 08 | s16 | x, align center |
+| 09 | s16 | x, align right |
+| 0A | u8 | Value for the test |
+| 0B | s8 | Style if the test is true, as command 05 |
+| 0C | u16 | Test: L[n] = value of command 0A |
+| 0D | u16 | Test: G[n] = value of command 0A |
+| 0E | u8 | Move with text movement slot n (action 4B) |
+| 0F | u8 | Move with a common position, n × 800 pixels apart. No file uses it. |
+| 10 | u8 | Set flags of the message. No file uses it. |
+| 11 | u16 | End of a page. Show the page for n ticks. |
+| 12 | u16 | Insert the number in G[n] |
+| 13 | u16 | Insert the number in L[n] |
+| 14 | u8 | Insert the symbol of the button for function n. See Buttons. |
+| 15 | s16[4] | Background box: margins on the left, top, right, bottom of the text |
+| 16 | s16[4] | Background box: x, y, width, height. No file uses it. |
+| 17 | | Nothing. No file uses it. |
+| 18 | | End of the text |
+| 19 | | Draw in a different layer. No file uses it. |
+| 1A | u16 | Show the next characters only if saved bit n is set |
+| 1B | u16 | Show the next characters only if saved bit n is clear |
+| 1C | u8 | Divide the text automatically into lines from x = −175. Lines on a page: n. 0 = 1 line. More than 50: unknown. |
+| 1D | u8 | Minimum number of digits for commands 12 and 13 |
 
-L[n] and G[n] are [variables](34-variables.md). In the count, one text in 5 languages counts 5 times.
+L[n] and G[n] are [variables](34-variables.md).
 
 ### Default values
 
@@ -116,11 +116,11 @@ An item has a picture in color and a pale picture. The pale picture shows that t
 
 ### Fonts
 
-| Template | Pictures | Contents |
-|---|---|---|
-| 24 | 139 | Plain letters |
-| 104 | 177 | Letters on paper, and the items. For styles 3 and 4 (guess). |
-| 33 | 14 | Color palettes. Style n uses the palette of picture n. |
+| Template | Contents |
+|---|---|
+| 24 | Plain letters |
+| 104 | Letters on paper, and the items. For styles 3 and 4 (guess). |
+| 33 | Color palettes. Style n uses the palette of picture n. |
 
 The symbols keep their own palette.
 
@@ -139,8 +139,8 @@ Command 14 finds the button in the table of button configurations. From 0x14 up,
 
 - The position (0, 0) is the center of the screen.
 - Letters are Latin-1. See Characters for the other codes.
-- Codes 82 to 9F are icons only in styles 3 and 4. 12 characters in other styles are Windows-1252 punctuation, and the game draws an incorrect symbol for them.
-- The text numbers are the same in all languages. `LANGUAGE` has 145 English texts and 142 in each other language.
+- Codes 82 to 9F are icons only in styles 3 and 4. Some characters in other styles are Windows-1252 punctuation, and the game draws an incorrect symbol for them.
+- The text numbers are the same in all languages. `LANGUAGE` has more texts in English than in the other languages.
 - Text 142 in French in `WRSX01` has an incorrect record. Part of command 1C is missing.
 
 ## Example

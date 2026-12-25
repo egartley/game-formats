@@ -1,6 +1,6 @@
 # Camera
 
-This page describes the camera command, op 5F of [behavior lists](30-behavior.md), and the paths that cameras and objects use. The files have 485 camera commands.
+This page describes the camera command, op 5F of [behavior lists](30-behavior.md), and the paths that cameras and objects use.
 
 ## Layout
 
@@ -28,16 +28,16 @@ In each tick, the game uses the first mode in this table that is active.
 
 One command can have more than one of these flags. They change the current camera.
 
-| Flag | Description | Count |
-|---|---|---|
-| 1 | Fix the position of the camera at the point | 99 |
-| 2 | Fix the target, the point at which the camera looks | 70 |
-| 4 | Release the position. Ignored with flag 1. | 58 |
-| 8 | Release the target. Ignored with flag 2. | 41 |
-| 20 | With 1 or 2: when the camera is free again, it continues from this point. Without 20, it returns to the last point before it was fixed. | 55 |
-| 40 | With 1 or 2: only for one tick | 28 |
-| 20000000 | Move to the fixed points in steps of 1/4 of the distance in each tick. Stays on until the camera is free. | 2 |
-| 80000000 | The point is the position of object `c` at this time. If the object does not exist, the command does nothing. | 167 |
+| Flag | Description |
+|---|---|
+| 1 | Fix the position of the camera at the point |
+| 2 | Fix the target, the point at which the camera looks |
+| 4 | Release the position. Ignored with flag 1. |
+| 8 | Release the target. Ignored with flag 2. |
+| 20 | With 1 or 2: when the camera is free again, it continues from this point. Without 20, it returns to the last point before it was fixed. |
+| 40 | With 1 or 2: only for one tick |
+| 20000000 | Move to the fixed points in steps of 1/4 of the distance in each tick. Stays on until the camera is free. |
+| 80000000 | The point is the position of object `c` at this time. If the object does not exist, the command does nothing. |
 
 Without flag 80000000, the point is `a`, `b`, `c`. The game uses the low 16 bits of each, signed.
 
@@ -49,32 +49,32 @@ Without flag 80000000, the point is `a`, `b`, `c`. The game uses the low 16 bits
 A command can use only one of these flags. If there are more, the game uses the first one in this table.
 `a` is the number of the camera: 0, or 1 for the second camera of a game with two players.
 
-| Flag | Description | Count |
-|---|---|---|
-| 400 | Use path `c` with distance `b`. `c` = 0: leave the path. If the path does not exist, nothing changes. | 48 |
-| 800 | Path distance = `b` | 20 |
-| 1000 | Path height = `b` | 37 |
-| 2000 | Path flags = `b` | 57 |
-| 4000 | The path mode follows object `b`. 0 = the player. | 0 |
-| 8000 | Near distance = `b` | 2 |
-| 10000 | Side force = `b` | 0 |
-| 20000 | Height = `b` | 15 |
-| 40000 | Height tolerance = `b` | 0 |
-| 80000 | Set a value that the game does not use | 0 |
-| 200000 | Target height = `b` | 7 |
-| 400000 | Radius = `b` | 0 |
-| 800000 | Wall force = `b` | 0 |
-| 1000000 | Start force = `b` | 0 |
-| 2000000 | Corner force = `b` | 0 |
-| 4000000 | Damping = `b` | 2 |
-| 8000000 | Distance = `b` | 25 |
-| 10000000 | Put the current camera behind the active player | 3 |
-| 100000 | Set all follow values of the current camera to their defaults | 3 |
-| 80 | End the fixed mode and the angle mode | 0 |
-| 100 | Start the angle mode with angle `b` | 4 |
+| Flag | Description |
+|---|---|
+| 400 | Use path `c` with distance `b`. `c` = 0: leave the path. If the path does not exist, nothing changes. |
+| 800 | Path distance = `b` |
+| 1000 | Path height = `b` |
+| 2000 | Path flags = `b` |
+| 4000 | The path mode follows object `b`. 0 = the player. No file uses it. |
+| 8000 | Near distance = `b` |
+| 10000 | Side force = `b`. No file uses it. |
+| 20000 | Height = `b` |
+| 40000 | Height tolerance = `b`. No file uses it. |
+| 80000 | Set a value that the game does not use. No file uses it. |
+| 200000 | Target height = `b` |
+| 400000 | Radius = `b`. No file uses it. |
+| 800000 | Wall force = `b`. No file uses it. |
+| 1000000 | Start force = `b`. No file uses it. |
+| 2000000 | Corner force = `b`. No file uses it. |
+| 4000000 | Damping = `b` |
+| 8000000 | Distance = `b` |
+| 10000000 | Put the current camera behind the active player |
+| 100000 | Set all follow values of the current camera to their defaults |
+| 80 | End the fixed mode and the angle mode. No file uses it. |
+| 100 | Start the angle mode with angle `b` |
 
 Flag 40000000 sets (`b` ≠ 0) or clears (`b` = 0) flag 80000 of camera `a`. No file uses it.
-Flag 10 is in 51 commands and has no effect.
+Flag 10 has no effect.
 
 ### Follow values
 
@@ -99,8 +99,8 @@ A path is a [placed object](23-objects.md) with flag 40 in `flags_1`. The id of 
 - When the level starts, the game plays the animation of [kind](22-resources.md#kinds) 19 and then removes the object.
 - The position of the reference node in each frame is one point of the path. The unit is the unit of the world.
 - A path is closed: the first point follows the last point.
-- The files have 33 paths in 12 archives. Camera commands use 15 of them, and [states](25-state-movement.md#path) use 15 to move objects.
-  One of these is path 87 of `WRSX01`: the states read its number from L[168]. The other 3 are also in `WRSX01`.
+- Camera commands use paths, and [states](25-state-movement.md#path) use paths to move objects.
+- The states of `WRSX01` read the number of path 87 from L[168]. No command or state uses the paths 88, 89 and 91 of this archive.
 
 In the path mode, the game finds in each tick the position on the path that is nearest to the player. It can be between two points.
 
@@ -113,17 +113,17 @@ Without path flags, the camera looks at the nearest position, not at the player.
 
 ### Path flags
 
-| Flag | Description | Commands |
-|---|---|---|
-| 1 | The target is the position of the player | 25 |
-| 2 | No effect | 32 |
-| 4 | Without flags 1 and 20: the camera is at the nearest position and looks to the side of the path. With flag 1: only the first part. | 0 |
-| 8 | As 4, but to the other side | 4 |
-| 10 | With 1 or 20: subtract the path height from the y of the target | 0 |
-| 20 | As 1, but without flag 10 the y of the target does not change | 0 |
-| 80 | The path distance changes by 10 in each tick, not immediately | 20 |
-| 100 | The path height changes by 10 in each tick, not immediately | 0 |
-| 200 | Only for one tick. The camera leaves the path if no command sets this flag again. | 24 |
+| Flag | Description |
+|---|---|
+| 1 | The target is the position of the player |
+| 2 | No effect |
+| 4 | Without flags 1 and 20: the camera is at the nearest position and looks to the side of the path. With flag 1: only the first part. No file uses it. |
+| 8 | As 4, but to the other side |
+| 10 | With 1 or 20: subtract the path height from the y of the target. No file uses it. |
+| 20 | As 1, but without flag 10 the y of the target does not change. No file uses it. |
+| 80 | The path distance changes by 10 in each tick, not immediately |
+| 100 | The path height changes by 10 in each tick, not immediately. No file uses it. |
+| 200 | Only for one tick. The camera leaves the path if no command sets this flag again. |
 
 ## Example
 

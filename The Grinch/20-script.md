@@ -27,24 +27,22 @@ The level script is member 1 of an archive. It is a sequence of byte codes. The 
 
 ### Groups
 
-"Groups" is the number of groups in all 41 archives. "Archives" is the number of archives that have the group.
-
-| Group | Contents | Groups | Archives | Page |
-|---|---|---|---|---|
-| 00 | Sound | 51 | 31 | [Sound script](71-sound-script.md) |
-| 05 | Nothing. Its function is empty. | 4 | 4 | |
-| 07 | Placed object | 1976 | 38 | [Objects](23-objects.md) |
-| 08 | Template | 2104 | 34 | [Objects](23-objects.md) |
-| 09 | Zone | 381 | 20 | [Objects](23-objects.md#zones) |
-| 0A | Logic object | 1093 | 28 | [Objects](23-objects.md) |
-| 20 | World section | 79 | 38 | [Scene](21-scene.md#world-section-group-20) |
-| 22 | Resource | 8947 | 41 | [Resources](22-resources.md) |
-| 28 | Textures | 41 | 41 | [Scene](21-scene.md#data-references) |
-| 35 | Collision | 38 | 38 | [Collision](60-collision.md) |
-| 3A | Scene settings | 82 | 41 | [Scene](21-scene.md#scene-settings-group-3a) |
-| 46 | Recorded input | 4 | 4 | [Recorded input](73-input.md) |
-| 48 | Text | 31 | 31 | [Text](72-text.md) |
-| 63 | Sky | 21 | 21 | [Objects](23-objects.md) |
+| Group | Contents | Page |
+|---|---|---|
+| 00 | Sound | [Sound script](71-sound-script.md) |
+| 05 | Nothing. Its function is empty. | |
+| 07 | Placed object | [Objects](23-objects.md) |
+| 08 | Template | [Objects](23-objects.md) |
+| 09 | Zone | [Objects](23-objects.md#zones) |
+| 0A | Logic object | [Objects](23-objects.md) |
+| 20 | World section | [Scene](21-scene.md#world-section-group-20) |
+| 22 | Resource | [Resources](22-resources.md) |
+| 28 | Textures | [Scene](21-scene.md#data-references) |
+| 35 | Collision | [Collision](60-collision.md) |
+| 3A | Scene settings | [Scene](21-scene.md#scene-settings-group-3a) |
+| 46 | Recorded input | [Recorded input](73-input.md) |
+| 48 | Text | [Text](72-text.md) |
+| 63 | Sky | [Objects](23-objects.md) |
 
 ### Operand sizes
 

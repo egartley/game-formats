@@ -11,7 +11,7 @@ Each archive has this group two times, with the same contents.
 | 2A | s16[3], u16 | Start position of the camera. The game does not use the u16. |
 | 3C | DrawSettings | Distances for world sections |
 | 3D | PoolSizes | Sizes of the memory pools |
-| 66 | u8[3] | Red, green, blue of the fog color. The game uses it when it loads the [textures](40-textures.md#fog-rows). 0x84, 0x84, 0x84 in 40 archives; 0, 0, 0 in `WRSX01`. |
+| 66 | u8[3] | Red, green, blue of the fog color. The game uses it when it loads the [textures](40-textures.md#fog-rows). 0x84, 0x84, 0x84 in all archives except `WRSX01`, which has 0, 0, 0. |
 
 ### DrawSettings (14 bytes)
 
@@ -59,7 +59,7 @@ A world section is one part of the level geometry. Each group places one world m
 | 11 | u16[3] | Rotation x, y, z |
 | 12 | u32[3] | Scale x, y, z |
 | 10 | s32[3] | Position x, y, z |
-| 38 | u16 | Depth bias of the player in this section. 0 in 77 of 79 sections. |
+| 38 | u16 | Depth bias of the player in this section. 0 in most sections. |
 | 42 | s8 | Not used. 1 in all sections. |
 | 62 | | No effect |
 

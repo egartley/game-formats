@@ -1,6 +1,6 @@
 # Behavior
 
-Behavior lists control the objects. A list contains rules. A rule has conditions and actions. The files have 9895 lists.
+Behavior lists control the objects. A list contains rules. A rule has conditions and actions.
 
 | Subpage | Subject |
 |---|---|

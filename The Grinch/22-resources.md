@@ -5,15 +5,15 @@ Each group 22 of the [level script](20-script.md) is one resource.
 
 ## Layout
 
-| Op | Operand | Description | Count |
-|---|---|---|---|
-| 27 | u16 kind, u16 id | Each id occurs one time in an archive | 8947 |
-| 24 | u32 offset, u32 size | Model in member 4. [Object model](43-object-model.md), or [world model](42-world-model.md) for a [sky](46-sky.md). | 1859 |
-| 25 | u32 offset, u32 size | [Animation](50-animation.md) in member 4 | 6171 |
-| 3F | u32 offset, u32 size | [Sprite](44-sprites.md) in member 4 | 510 |
-| 3E | u32 frame_count, u32 offset, u32 size | Sprite animation in member 4 | 407 |
-| 0D, 26 | | Not in any file | 0 |
-| 4D to 60 | | [Behavior lists](30-behavior.md). They run in each frame of the animation. | |
+| Op | Operand | Description |
+|---|---|---|
+| 27 | u16 kind, u16 id | Each id occurs one time in an archive |
+| 24 | u32 offset, u32 size | Model in member 4. [Object model](43-object-model.md), or [world model](42-world-model.md) for a [sky](46-sky.md). |
+| 25 | u32 offset, u32 size | [Animation](50-animation.md) in member 4 |
+| 3F | u32 offset, u32 size | [Sprite](44-sprites.md) in member 4 |
+| 3E | u32 frame_count, u32 offset, u32 size | Sprite animation in member 4 |
+| 0D, 26 | | Not in any file |
+| 4D to 60 | | [Behavior lists](30-behavior.md). They run in each frame of the animation. |
 
 Each resource has op 27 and one of the ops 24, 25, 3F, 3E.
 

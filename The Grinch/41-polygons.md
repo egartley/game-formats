@@ -8,21 +8,19 @@
 
 The low byte is the GPU command for the polygon.
 
-| Flag | Meaning | World polygons | Object polygons |
-|---|---|---|---|
-| 0002 | Semi-transparent | 374 | 4662 |
-| 0004 | Has a texture | 62660 | 47342 |
-| 0008 | Quad. If not set: triangle. | 55650 | 66097 |
-| 0010 | One color for each vertex. If not set: one color. | 78616 | 107081 |
-| 0020 | Polygon | 78616 | 107081 |
-| 0100 | Unknown | 11972 | 0 |
-| 0400 | The game can divide the polygon near the camera | 49886 | 0 |
-| 0800 | As 0400, and again when it is nearer than 0x800 | 52705 | 0 |
-| 1000 | Visible from both sides | 5425 | 18668 |
-| 2000 | World: always visible, see [World model](42-world-model.md#visibility). Object quad: also test the second triangle for visibility. | 425 | 30927 |
-| 8000 | Unknown | 0 | 19489 |
-
-The world count is for near polygons. The files have 78616 near polygons and 107081 object polygons.
+| Flag | Description |
+|---|---|
+| 0002 | Semi-transparent |
+| 0004 | Has a texture |
+| 0008 | Quad. If not set: triangle. |
+| 0010 | One color for each vertex. If not set: one color. Set in all polygons. |
+| 0020 | Polygon. Set in all polygons. |
+| 0100 | Unknown. Only in world polygons. |
+| 0400 | The game can divide the polygon near the camera. Only in world polygons. |
+| 0800 | As 0400, and again when it is nearer than 0x800. Only in world polygons. |
+| 1000 | Visible from both sides |
+| 2000 | World: always visible, see [World model](42-world-model.md#visibility). Object quad: also test the second triangle for visibility. |
+| 8000 | Unknown. Only in object polygons. |
 
 ### Color (4 bytes)
 

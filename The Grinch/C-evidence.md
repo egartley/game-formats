@@ -83,6 +83,7 @@ The language names come from the text, which uses the same language setting. Nob
 | Script is read to its end code without an error | 41 of 41 scripts |
 | The two groups 3A are equal | 41 of 41 scripts |
 | Resource ids are unique | 41 of 41 scripts |
+| Depth bias of a world section is 0 | 77 of 79 sections |
 | Height of a jump, calculated tick by tick with gravity 10 | At most 2% from the stored height, 7 heights from 50 to 1000 |
 | Object positions fit in s16 | 1832 of 1832 placed objects |
 | "Not used" fields of a state are zero | 7228 of 7228 states, offsets 0x06, 0x0A, 0x0E, 0x2E |
@@ -162,6 +163,8 @@ The language names come from the text, which uses the same language setting. Nob
 | Object models end at their size | 1838 of 1838 models |
 | Sprites end at their size | 510 of 510 sprites |
 | Position of a missing image and of its color table is free | 2743 of 2743 polygons |
+| World polygons without a near image also have no far image | 74 of 583 polygons |
+| Pictures with a blend mode other than 0 have bit 3 in `flags` | 1328 of 1328 pictures |
 | Pictures that are not empty are one whole loaded image | 10773 of 10773 pictures |
 | Sprite animations use only pictures that the sprite has | 390 of 390 animations of objects with a sprite |
 
@@ -295,4 +298,7 @@ The language names come from the text, which uses the same language setting. Nob
 | `polygon_count` is correct | 38 of 38 meshes |
 | No script tests a surface flag other than 10000 | 41 of 41 level scripts |
 | `unknown_14` × smallest width is less than 33500 | 28376 of 28966 polygons, without equal meshes |
+| `unknown_14` is 0 | 18 % of the polygons |
+| `unknown_03` of the root is 0 | 27 of 38 meshes |
+| `unknown_02` of a surface is equal to `friction` | 398 of 404 surfaces |
 | Vertices are at most 3 units from the plane | All but 19 of 36850 polygons, without the dummy meshes |

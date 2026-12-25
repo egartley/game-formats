@@ -1,6 +1,6 @@
 # BZZ archive
 
-A BZZ file contains compressed members. The disc has 41 BZZ files.
+A BZZ file contains compressed members.
 
 Credit for reverse-engineering the format:
 
@@ -46,10 +46,10 @@ Credit for reverse-engineering the format:
 
 ### Member order
 
-| Order | Files |
+| Archives | Order |
 |---|---|
-| 1, 3, 4 | 21 |
-| 1, 3, 6, 5, 7, 8, 9, A, B, 4 | 20 |
+| Without speech | 1, 3, 4 |
+| With speech | 1, 3, 6, 5, 7, 8, 9, A, B, 4 |
 
 ## Rules
 

@@ -1,7 +1,6 @@
 # World model
 
 A world model is the visible geometry of one [world section](21-scene.md#world-section-group-20). [Skies](46-sky.md) use the same format.
-The archives have 79 world sections and 21 skies.
 
 | Subpage | Subject |
 |---|---|
@@ -80,7 +79,7 @@ The first `always_count` polygons of a near list have polygon flag 2000.
 
 ### Portals
 
-A portal is an opening to a different section. The list is `u32 count`, then `count` portals. The files have 38 portals in 24 sections.
+A portal is an opening to a different section. The list is `u32 count`, then `count` portals.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
