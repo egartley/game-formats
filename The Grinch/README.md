@@ -1,6 +1,8 @@
 # The Grinch (PS1, SLUS-01197)
 
-This reference describes the files, formats and data structures of the game data.
+This reference describes the files, formats and data structures of the game data. Most of this was derived from the disassembled game executable. 
+
+Review the [Conventions](01-conventions.md) and [Glossary](02-glossary.md) pages first.
 
 Credit for reverse-engineering the BZZ format:
 
@@ -11,20 +13,19 @@ Credit for reverse-engineering the BZZ format:
 
 ```
 Disc
-├── SLUS_011.97             executable
-├── *.BZZ                   archives
-│   ├── member 1            level script: scene, objects, states, behavior
-│   ├── member 3            sound samples, text, textures
-│   ├── member 4            sound bank header, world models, object models,
-│   │                       sprites, animations, collision, recorded input
-│   └── members 5 to B      speech, one member for each language
-├── TIM/*.TIM               images
-├── XA/SPEECHES.XA          speech and streamed animations
-├── XA/MUSIC.XA             music
-└── DUMMY.DAT               all zeros
+├── CC/*.BZZ                compressed archives for cutscenes
+├── LEVEL/*.BZZ             compressed archives for levels
+│   └── */CC/*.BZZ          compressed archives for level-specific cutscenes
+├── LOADING/*.BZZ           compressed archives for loading screens
+├── TIM/*.TIM               textures (only a few here, most are in the archives)
+├── XA/SPEECHES.XA          speech and streamed, cutscene-only animations
+├── XA/MUSIC.XA             music data
+├── DUMMY.DAT               zero-filled data
+├── SLUS_011.97             main executable
+└── SYSTEM.CNF              start file
 ```
 
-The level script gives the offset and size of the data in the other members.
+The level script gives the offset and size of the data in the other archive entries.
 
 ## Pages
 
@@ -42,7 +43,7 @@ The level script gives the offset and size of the data in the other members.
 | [Collision](60-collision.md) | Collision mesh | Movement |
 | [Sound bank](70-sound-bank.md) | Effects and speech | Sound script |
 | [Text](72-text.md) | Strings in five languages | |
-| [Recorded input](73-input.md) | Controller data | |
+| [Recorded input](73-input.md) | Controller data (demos) | |
 
 ## Appendices
 

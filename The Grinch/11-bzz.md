@@ -2,6 +2,11 @@
 
 A BZZ file contains compressed members. The disc has 41 BZZ files.
 
+Credit for reverse-engineering the format:
+
+- [https://problemkaputt.de/psx-spx.htm#cdromfilecompressionbzz](https://problemkaputt.de/psx-spx.htm#cdromfilecompressionbzz)
+- [https://github.com/Yavin7/python-bzz](https://github.com/Yavin7/python-bzz)
+
 ## Layout
 
 | Offset | Type | Name | Description |
