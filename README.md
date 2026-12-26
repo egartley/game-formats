@@ -19,7 +19,7 @@ All references are based on the NTSC or otherwise US-based versions of the games
 | Pac-Man World | PS1 | SLUS-00439 | ❌ Not started |
 | Spyro 2: Ripto's Rage! | PS1 | SCUS-94425 | 🔄️ In-progress, about 75% done |
 | Spyro: A Hero's Tail | PS2 | SLUS-20884 | 🔄️ In-progress, about 25% done |
-| Spyro: Enter the Dragonfly | PS2 | SLUS-20315 | 🔄️ In-progress, about 50% done |
+| [Spyro: Enter the Dragonfly](https://github.com/egartley/game-formats/blob/master/Spyro%20Enter%20the%20Dragonfly/README.md) | PS2 | SLUS-20315 | ✅ Complete, pending validation |
 | Spyro the Dragon | PS1 | SCUS-94228 | 🔄️ In-progress, about 75% done |
 | Spyro: Year of the Dragon | PS1 | SCUS-94467 | 🔄️ In-progress, about 75% done |
 | [The Grinch](https://github.com/egartley/game-formats/blob/master/The%20Grinch/README.md) | PS1 | SLUS-01197 | ✅ Complete, pending validation |
