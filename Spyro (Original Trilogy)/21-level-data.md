@@ -169,7 +169,7 @@ The names of the dragons that come out of the eggs. See [Characters](27-characte
 | 0x08 | u8[3] | | 0x80 in all files. Not read |
 | 0x0B | u8 | name_side | Side of the name on the text box. Usually 0; 1 is the other side. |
 
-Record i belongs to subfile 12 + i. The records without a subfile contain random data.
+Record `i` belongs to subfile `12 + i`. The records without a subfile contain random data.
 
 ## Rules
 
