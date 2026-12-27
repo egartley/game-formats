@@ -139,7 +139,7 @@ S2 and S3.
 
 ### Neighbors
 
-Edge i is between corner i and the next corner. The neighbor is the face at the other side of the edge. 0: no neighbor.
+Edge `i` is between corner `i` and the next corner. The neighbor is the face at the other side of the edge. 0 means no neighbor.
 
 In S1, a neighbor is a signed 12-bit number: number of the neighbor − number of this face.
 
