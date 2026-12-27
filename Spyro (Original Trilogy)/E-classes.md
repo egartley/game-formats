@@ -1,13 +1,383 @@
 # Appendix E: Classes
 
-## Spyro 2
+The names are derived from the look, the code and the names in the [dialogue](57-dialogue.md). The game has no names for classes. "Helper" means an invisible object.
 
-The names are ours, from the look, the code and the names in the [dialogue](57-dialogue.md). The game has no names for classes. "Helper": an invisible object.
+## Spyro 1
+
+| Class | Name (guess) |
+|---|---|
+| 1 | Portal Text Center |
+| 5 | Swamp Grass |
+| 6 | Flags (Beast Makers) |
+| 9 | Exit Vortex |
+| 10 | Sheep |
+| 11 | Waterfall Mist Emittors |
+| 13 | Gem Spawning Point |
+| 14 | Life Statue |
+| 15 | Life Orb |
+| 16 | Butterfly |
+| 17 | Unused flight projectile |
+| 18 | Sunny Flight Entrance Stones |
+| 23 | Bull |
+| 28 | Misty Bog Gnorcs |
+| 31 | Attack frog tongue |
+| 32 | Laser zap effect large gnorc |
+| 33 | Thief |
+| 34 | Dragon Egg |
+| 35 | Gunner Gnorc |
+| 36 | Fodder (Sheep(?) - Magic Crafters worlds) |
+| 37 | Blowhard Storm Cloud |
+| 38 | Storm Wizard Lightning |
+| 39 | Blowhard Storm Cloud Lightning |
+| 42 | Tree tops bondfire |
+| 45 | Armored Horrors |
+| 46 | Giant Pansies    |
+| 47 | Gift projectile |
+| 48 | Metalhead |
+| 49 | Toasty Entrance Control |
+| 50 | Devil Dog (big) |
+| 51 | Devil Dog (small) |
+| 52 | Cupid |
+| 53 | Armored Turtle (big) |
+| 54 | Armored Turtle (small) |
+| 55 | Arrow projectile (cupid) |
+| 56 | Bat projectile (?!) |
+| 57 | Banana projectile |
+| 58 | HUD Spyro's head |
+| 61 | Fairy Cage |
+| 62 | Puffer Bird |
+| 64 | Dream Weavers Torch |
+| 65 | Metalhead Pole |
+| 66 | Snowman Gnorc |
+| 67 | Spring Chest Fragment |
+| 68 | Spring Chest Fragment |
+| 69 | Spring Chest Fragment |
+| 70 | Metalhead Pole Effect |
+| 74 | Torch |
+| 75 | ! text model |
+| 76 | Apostrophe text model |
+| 77 | Dream Weavers Cannon Effect |
+| 78 | TNT Barrel |
+| 80 | Lamp (Wizard Peak) |
+| 82 | Metalhead Zap Projectile |
+| 83 | Red Gem |
+| 84 | Green Gem |
+| 85 | Blue Gem |
+| 86 | Yellow Gem |
+| 87 | Pink Gem |
+| 88 | Lofty Fairy |
+| 91 | Dream Weavers Cannon |
+| 92 | Carrot-Topped Monk |
+| 93 | Metal Fragment |
+| 100 | Banana Boy |
+| 101 | Strongarms |
+| 102 | Armored Banana Boy |
+| 104 |  |
+| 105 | Dream Weavers flag |
+| 109 | Catch Fairy (High Caves) |
+| 110 | Dragon Pad Fairy |
+| 113 | Shepherd |
+| 114 | Gnorc (Artisans) |
+| 115 | Club Gnorc (Dark Hollow) |
+| 120 | Sparx |
+| 121 | Ram |
+| 122 | Lamp Fool |
+| 124 | Lamp Fool.. Transition Fool? |
+| 126 | Timer Fool |
+| 127 | Tall Tree (Dark Hollow) |
+| 128 | Wall Lamp |
+| 129 | Hanging Pole Lamp (Dark Hollow) |
+| 130 | Slap-Happy Armored Monk |
+| 132 | Door collision (Haunted Towers) |
+| 133 | Door Fragment |
+| 134 | Gnorc-Adier |
+| 135 | Gnorc-Adier grenade |
+| 136 | Door |
+| 137 | Hog |
+| 138 | Wide Tree (Dark Hollow) |
+| 141 | Double Tree (Dark Hollow) |
+| 142 | Kiss Fairy |
+| 143 | Gnasty Laser Explosion |
+| 145 | Machine Gunner |
+| 146 | Tent |
+| 147 | Gnorc Commando |
+| 148 | Gnorc Survivalist |
+| 149 | Ceiling Lamp |
+| 150 | Jacques |
+| 151 | Fireworks Chest Fragment |
+| 152 | Fireworks Chest Fragment |
+| 153 | Fireworks Chest Fragment |
+| 154 | Barrel Dispenser |
+| 155 | Turtle Projectile |
+| 156 | Bullet Projectile |
+| 157 | Bonfire |
+| 159 | Key Thief (Green) |
+| 160 | Mushroom Fodder |
+| 161 | Gnasty Gnorc |
+| 162 | Boat Gnorc |
+| 163 | Copter Gnorc |
+| 165 | Gnorc (Dark Hollow) |
+| 166 | Large Armoured Gnorc (Dark Hollow) |
+| 168 | Gnasty Projectile Effect |
+| 169 | Gnasty Projectile Centre |
+| 170 | Strongarms (Metalhead) |
+| 171 | Bridge Crank |
+| 172 | Flag |
+| 173 | Key |
+| 174 | Locked Safe |
+| 176 | Gnorc Survivalist Grenade |
+| 177 | Thief Rocket |
+| 179 | Key Thief (Purple) |
+| 181 | Thief Key |
+| 184 | Vulture-wielding Gnorc |
+| 186 | Musket Gnorc |
+| 187 | Balloonist (Artisans) |
+| 188 | Balloonist (Peace Keepers) |
+| 189 | Balloonist (Magic Crafters) |
+| 190 | Balloonist (Beast Makers) |
+| 191 | Balloonist (Dream Weavers) |
+| 192 | Balloonist (Gnorc Gnexus) |
+| 193 | Fodder (Rabbit - Peace Keepers) |
+| 194 | Basket |
+| 195 | Metal Chest |
+| 197 | Cannon Ball Projectile |
+| 198 | Ice Gnorc (Ice Cavern) |
+| 199 | Engineer |
+| 200 | Dockworker |
+| 201 | TNT Wrangler |
+| 202 | TNT Barrel |
+| 203 | Tin Soldiers |
+| 204 | Haunted Wizards |
+| 205 | Lamp On Pole |
+| 206 | Small Cactus |
+| 207 | Metal Barrel |
+| 208 | Gnexus Dragon Head Controls |
+| 209 | Snowball Projectile |
+| 210 | Metalhead Pole Red Effect |
+| 211 | Green Ski Gnorc (Ice Cavern) |
+| 212 | Purple Ski Gnorc (Ice Cavern) |
+| 213 | Fodder (Bat - Ice Cavern) |
+| 214 | Blue Hat Gnorc (Peace Keepers) |
+| 215 | Tin Soldier Pieces?? |
+| 216 | Red Hat Gnorc (Peace Keepers) |
+| 217 | unknown, near beginning |
+| 218 | Cauldron |
+| 222 | Tall Tree (Stone Hill) |
+| 223 | Wide Tree (Stone Hill) |
+| 224 | Double Tree (Stone Hill) |
+| 225 | Cannon |
+| 226 | Pueblo |
+| 227 | Kiss Fairy (High Caves) |
+| 229 | Fat Lady (Cliff Town) |
+| 230 | Vulture |
+| 231 | Armoured Ice Gnorc |
+| 232 | Gnorc Copter Blades |
+| 234 | Barrier effect |
+| 236 | Fodder (Rats - Gnorc Gnexus) |
+| 237 | Cannonball Projectile |
+| 238 | Fodder (Peace Keepers worlds) |
+| 239 | Tall Cactus |
+| 240 | Hanging Lamp |
+| 241 | Gold Kissy Fairy |
+| 242 | Round Cactus |
+| 243 | Red Flag |
+| 250 | Crystal Dragon |
+| 251 | Crystal Dragon Fragment |
+| 253 | Large Beast |
+| 255 | Chest fragment |
+| 256 | Chest fragment |
+| 257 | Chest fragment |
+| 260 | 0 model |
+| 261 | 1 model |
+| 262 | 2 model |
+| 263 | 3 model |
+| 264 | 4 model |
+| 265 | 5 model |
+| 266 | 6 model |
+| 267 | 7 model |
+| 268 | 8 model |
+| 269 | 9 model |
+| 270 | Druid |
+| 271 | Armoured Druid |
+| 272 | % text model |
+| 277 | / text model |
+| 278 | ? text model |
+| 283 | Storm Wizard |
+| 284 | Armoured Druid (Wizard Peak) |
+| 285 | Ice Wizard (Wizard Peak) |
+| 286 | Ambient Noise Centre |
+| 288 | Bird Feather |
+| 289 | Bird Feather |
+| 293 | Tree Tops Green Thief |
+| 294 | Tree Tops Red Thief |
+| 295 | Ice Wizard Projectile |
+| 296 | Gnorc Balloonist Balloon |
+| 298 | Gnorc Balloonist |
+| 299 | Glowing Chest |
+| 300 | Whirlwind |
+| 301 | Ice Wizard (High Caves) |
+| 302 | Druid (High Caves) |
+| 303 | Tornado Wizard |
+| 304 | Tornado |
+| 305 | Metalback Spiders |
+| 308 | Plane |
+| 309 | Safe Fragment 3 (large) |
+| 310 | Safe Fragment 1 (small) |
+| 311 | Safe Fragment 2 (small) |
+| 312 | Fireworks Chest |
+| 314 | Toasty / Toasty Wood |
+| 315 | Yellow Beast Snack |
+| 318 | Ice Wizard Projectile Sparks |
+| 321 | Caret |
+| 323 | Fodder Respawner |
+| 326 | Ice Wizard (Alpine Ridge) |
+| 327 | . HUD Timer model |
+| 328 | Druid Moveable Geometry |
+| 329 | Spring Chest |
+| 331 | Dragon Pad (Artisans, Beast Makers, Gnasty's World) |
+| 332 | Dragon Pad (Peace Keepers worlds) |
+| 333 | Dragon Pad (Magic Crafters worlds) |
+| 335 | Sheepdog (Toasty) |
+| 336 | Tulips (single) |
+| 339 | Thief Gnorc (Artisans) |
+| 340 | Ring |
+| 342 | Tulips (double) |
+| 343 | Large Gnorc Weapon Effect |
+| 345 | +1 model |
+| 346 | +2 model |
+| 347 | +3 model |
+| 348 | Wall Flag |
+| 349 | Shepherd (Toasty) |
+| 350 | Sunny Flight Entrance Control |
+| 353 | Arches |
+| 354 | Tall Tree (Artisans) |
+| 355 | Double Tree (Artisans) |
+| 356 | Wide Tree (Artisans) |
+| 358 | Flight controller |
+| 359 | Wood Fragment (Flight) |
+| 360 | Wood Fragment (Flight) |
+| 361 | Wood Fragment (Flight) |
+| 362 | Train Wheel |
+| 363 | Water Splash (Purple) |
+| 364 | Water Bubbles (Purple) |
+| 370 | Kamikaze Tribesmen |
+| 371 | Doctor Shemp |
+| 372 | Fat Lady (Doctor Shemp) |
+| 374 | Arch Broken Base |
+| 375 | Arch Fragment |
+| 376 | Arch Fragment |
+| 377 | Arch Fragment |
+| 378 | Arch Fragment |
+| 379 | Arch Fragment |
+| 380 | Arch Fragment |
+| 381 | Arch Fragment |
+| 382 | Arch Fragment |
+| 383 | Arch Fragment |
+| 384 | Arch Fragment |
+| 385 | Arch Fragment |
+| 386 | Arch Fragment |
+| 387 | Ring HUD model |
+| 388 | Arch HUD model |
+| 389 | Glowing Chest HUD model |
+| 390 | Fan Chest |
+| 391 | Smoke Particle Emittor |
+| 392 | Fan Chest Fan |
+| 393 | Plane Icon Flight HUD |
+| 394 | Copter Icon Flight HUD |
+| 395 | Matador Gnorc |
+| 396 | Boat Icon Flight HUD |
+| 397 | Lighthouse Light |
+| 398 | Portal Path Moby |
+| 399 | Lighthouse Light.. Lit? |
+| 400 | Textured Water Splash |
+| 401 | Safe |
+| 402 | Firework Rocket |
+| 403 | Attack Frog |
+| 405 | Water Bubbles (Blue) |
+| 407 | Train Front |
+| 408 | Train Carriage |
+| 412 | Fodder (Frog - Dark Hollow) |
+| 413 | Fodder (Chicken - Town Square) |
+| 414 | You're Toast Gnorc! Spyro |
+| 416 | Balloon |
+| 417 | Unclear, possibly breakable wall |
+| 421 | Life Basket |
+| 422 | Life Basket Eyes |
+| 423 | Life Basket Fragment |
+| 424 | Life Basket Fragment |
+| 425 | Life Basket Fragment |
+| 426 | A model |
+| 427 | B model |
+| 428 | C model |
+| 429 | D model |
+| 430 | E model |
+| 431 | F model |
+| 432 | G model |
+| 433 | H model |
+| 434 | I model |
+| 435 | J model |
+| 436 | K model |
+| 437 | L model |
+| 438 | M model |
+| 439 | N model |
+| 440 | O model |
+| 441 | P model |
+| 442 | Q model |
+| 443 | R model |
+| 444 | S model |
+| 445 | T model |
+| 446 | U model |
+| 447 | V model |
+| 448 | W model |
+| 449 | X model |
+| 450 | Y model |
+| 451 | Z model |
+| 453 | Duplicate of the Beast Makers Chicken? |
+| 454 | Breakable Fragment |
+| 455 | Breakable Fragment |
+| 456 | Breakable Fragment |
+| 458 | Cannonball Fragment |
+| 459 | Cannonball Fragment |
+| 461 | Electro Gnorcs |
+| 466 | Fodder (Chicken - Beast Makers worlds) |
+| 467 | Big Laser Gnorc |
+| 471 | HUD Chest half-open |
+| 473 | HUD Chest open |
+| 475 | Small Bush (Beast Makers worlds) |
+| 476 | Dragon-Eating Plant |
+| 477 | Water Splash (Blue) |
+| 478 | Glowing Chest Fragment |
+| 479 | Glowing Chest Fragment |
+| 480 | Glowing Chest Fragment |
+| 481 | Train and Plane Fragment |
+| 482 | Train and Plane Fragment |
+| 483 | Plane Fragment |
+| 484 | Sign Fairy Misty Bog |
+| 485 | Sign Fairy Night Flight |
+| 486 | Torch on Pole (Beast Makers worlds) |
+| 487 | Chicken Cage |
+| 490 | Barrel HUD model |
+| 491 | Lighthouse HUD model |
+| 493 | Explosion Effect |
+| 494 | Zap Effect |
+| 495 | Blowhard |
+| 497 | Druid (Blowhard) |
+| 499 | Tall Tree (Alpine Ridge) |
+| 500 | White Flag (Alpine Ridge, Blowhard) |
+| 501 | Tuft of grass |
+| 502 | Chicken Feather |
+| 503 | Tall Tree, Normal (Magic Crafters) |
+| 504 | Tall Tree, in Snow (Magic Crafters) |
+| 506 | HUD Dragon statue |
+| 507 | Water Splash (Yellow) |
+| 508 | Water Bubbles (Yellow) |
+
+## Spyro 2
 
 | Class | Name | Levels |
 |---|---|---|
 | 1 | Gem | 21 levels |
-| 3 | Respawner of the small animals | 20 levels |
+| 3 | Respawner of fodder | 20 levels |
 | 7 | Ambient sound | 11 levels |
 | 16 | Butterfly | made by the code |
 | 17 | Striped seed that hangs on a walking tree | Fracture Hills |
@@ -432,7 +802,6 @@ The names are ours, from the look, the code and the names in the [dialogue](57-d
 
 ## Spyro 3
 
-The names are ours, from the look, the code and the names in the [dialogue](57-dialogue.md). The game has no names for classes. "Helper": an invisible object.
 [Gems, containers and eggs](56-items.md) has the data of the containers. A level includes its sublevels.
 
 | Class | Name | Levels |
@@ -950,375 +1319,3 @@ The names are ours, from the look, the code and the names in the [dialogue](57-d
 | 1021 | Limit of the area where Spyro can fly | Enchanted Towers |
 | 1022 | Gate of a sublevel | 17 levels |
 | 1023 | Whirlwind | 13 levels |
-## Spyro 1
-
-These are names for the classes of [objects](55-objects.md). The game has no names. The numbers come from the game; all names are guesses
-from the look and the behavior of the objects, except the gems, which are confirmed. A class number that is not in the table has no known object.
-
-| Class | Name (guess) |
-|---|---|
-| 1 | Portal Text Centre |
-| 5 | Swamp Grass |
-| 6 | Flags (Beast Makers) |
-| 9 | Exit Vortex |
-| 10 | Sheep |
-| 11 | Waterfall Mist Emittors |
-| 13 | Gem Spawning Point |
-| 14 | Life Statue |
-| 15 | Life Orb |
-| 16 | Butterfly |
-| 17 | Unused flight projectile |
-| 18 | Sunny Flight Entrance Stones |
-| 23 | Bull |
-| 28 | Misty Bog Gnorcs |
-| 31 | Attack frog tongue |
-| 32 | Laser zap effect large gnorc |
-| 33 | Thief |
-| 34 | Dragon Egg |
-| 35 | Gunner Gnorc |
-| 36 | Fodder (Sheep(?) - Magic Crafters worlds) |
-| 37 | Blowhard Storm Cloud |
-| 38 | Storm Wizard Lightning |
-| 39 | Blowhard Storm Cloud Lightning |
-| 42 | Tree tops bondfire |
-| 45 | Armored Horrors |
-| 46 | Giant Pansies    |
-| 47 | Gift projectile |
-| 48 | Metalhead |
-| 49 | Toasty Entrance Control |
-| 50 | Devil Dog (big) |
-| 51 | Devil Dog (small) |
-| 52 | Cupid |
-| 53 | Armored Turtle (big) |
-| 54 | Armored Turtle (small) |
-| 55 | Arrow projectile (cupid) |
-| 56 | Bat projectile (?!) |
-| 57 | Banana projectile |
-| 58 | HUD Spyro's head |
-| 61 | Fairy Cage |
-| 62 | Puffer Bird |
-| 64 | Dream Weavers Torch |
-| 65 | Metalhead Pole |
-| 66 | Snowman Gnorc |
-| 67 | Spring Chest Fragment |
-| 68 | Spring Chest Fragment |
-| 69 | Spring Chest Fragment |
-| 70 | Metalhead Pole Effect |
-| 74 | Torch |
-| 75 | ! text model |
-| 76 | Apostrophe text model |
-| 77 | Dream Weavers Cannon Effect |
-| 78 | TNT Barrel |
-| 80 | Lamp (Wizard Peak) |
-| 82 | Metalhead Zap Projectile |
-| 83 | Red Gem |
-| 84 | Green Gem |
-| 85 | Blue Gem |
-| 86 | Yellow Gem |
-| 87 | Pink Gem |
-| 88 | Lofty Fairy |
-| 91 | Dream Weavers Cannon |
-| 92 | Carrot-Topped Monk |
-| 93 | Metal Fragment |
-| 100 | Banana Boy |
-| 101 | Strongarms |
-| 102 | Armored Banana Boy |
-| 104 |  |
-| 105 | Dream Weavers flag |
-| 109 | Catch Fairy (High Caves) |
-| 110 | Dragon Pad Fairy |
-| 113 | Shepherd |
-| 114 | Gnorc (Artisans) |
-| 115 | Club Gnorc (Dark Hollow) |
-| 120 | Sparx |
-| 121 | Ram |
-| 122 | Lamp Fool |
-| 124 | Lamp Fool.. Transition Fool? |
-| 126 | Timer Fool |
-| 127 | Tall Tree (Dark Hollow) |
-| 128 | Wall Lamp |
-| 129 | Hanging Pole Lamp (Dark Hollow) |
-| 130 | Slap-Happy Armored Monk |
-| 132 | Door collision (Haunted Towers) |
-| 133 | Door Fragment |
-| 134 | Gnorc-Adier |
-| 135 | Gnorc-Adier grenade |
-| 136 | Door |
-| 137 | Hog |
-| 138 | Wide Tree (Dark Hollow) |
-| 141 | Double Tree (Dark Hollow) |
-| 142 | Kiss Fairy |
-| 143 | Gnasty Laser Explosion |
-| 145 | Machine Gunner |
-| 146 | Tent |
-| 147 | Gnorc Commando |
-| 148 | Gnorc Survivalist |
-| 149 | Ceiling Lamp |
-| 150 | Jacques |
-| 151 | Fireworks Chest Fragment |
-| 152 | Fireworks Chest Fragment |
-| 153 | Fireworks Chest Fragment |
-| 154 | Barrel Dispenser |
-| 155 | Turtle Projectile |
-| 156 | Bullet Projectile |
-| 157 | Bonfire |
-| 159 | Key Thief (Green) |
-| 160 | Mushroom Fodder |
-| 161 | Gnasty Gnorc |
-| 162 | Boat Gnorc |
-| 163 | Copter Gnorc |
-| 165 | Gnorc (Dark Hollow) |
-| 166 | Large Armoured Gnorc (Dark Hollow) |
-| 168 | Gnasty Projectile Effect |
-| 169 | Gnasty Projectile Centre |
-| 170 | Strongarms (Metalhead) |
-| 171 | Bridge Crank |
-| 172 | Flag |
-| 173 | Key |
-| 174 | Locked Safe |
-| 176 | Gnorc Survivalist Grenade |
-| 177 | Thief Rocket |
-| 179 | Key Thief (Purple) |
-| 181 | Thief Key |
-| 184 | Vulture-wielding Gnorc |
-| 186 | Musket Gnorc |
-| 187 | Balloonist (Artisans) |
-| 188 | Balloonist (Peace Keepers) |
-| 189 | Balloonist (Magic Crafters) |
-| 190 | Balloonist (Beast Makers) |
-| 191 | Balloonist (Dream Weavers) |
-| 192 | Balloonist (Gnorc Gnexus) |
-| 193 | Fodder (Rabbit - Peace Keepers) |
-| 194 | Basket |
-| 195 | Metal Chest |
-| 197 | Cannon Ball Projectile |
-| 198 | Ice Gnorc (Ice Cavern) |
-| 199 | Engineer |
-| 200 | Dockworker |
-| 201 | TNT Wrangler |
-| 202 | TNT Barrel |
-| 203 | Tin Soldiers |
-| 204 | Haunted Wizards |
-| 205 | Lamp On Pole |
-| 206 | Small Cactus |
-| 207 | Metal Barrel |
-| 208 | Gnexus Dragon Head Controls |
-| 209 | Snowball Projectile |
-| 210 | Metalhead Pole Red Effect |
-| 211 | Green Ski Gnorc (Ice Cavern) |
-| 212 | Purple Ski Gnorc (Ice Cavern) |
-| 213 | Fodder (Bat - Ice Cavern) |
-| 214 | Blue Hat Gnorc (Peace Keepers) |
-| 215 | Tin Soldier Pieces?? |
-| 216 | Red Hat Gnorc (Peace Keepers) |
-| 217 | unknown, near beginning |
-| 218 | Cauldron |
-| 222 | Tall Tree (Stone Hill) |
-| 223 | Wide Tree (Stone Hill) |
-| 224 | Double Tree (Stone Hill) |
-| 225 | Cannon |
-| 226 | Pueblo |
-| 227 | Kiss Fairy (High Caves) |
-| 229 | Fat Lady (Cliff Town) |
-| 230 | Vulture |
-| 231 | Armoured Ice Gnorc |
-| 232 | Gnorc Copter Blades |
-| 234 | Barrier effect |
-| 236 | Fodder (Rats - Gnorc Gnexus) |
-| 237 | Cannonball Projectile |
-| 238 | Fodder (Peace Keepers worlds) |
-| 239 | Tall Cactus |
-| 240 | Hanging Lamp |
-| 241 | Gold Kissy Fairy |
-| 242 | Round Cactus |
-| 243 | Red Flag |
-| 250 | Crystal Dragon |
-| 251 | Crystal Dragon Fragment |
-| 253 | Large Beast |
-| 255 | Chest fragment |
-| 256 | Chest fragment |
-| 257 | Chest fragment |
-| 260 | 0 model |
-| 261 | 1 model |
-| 262 | 2 model |
-| 263 | 3 model |
-| 264 | 4 model |
-| 265 | 5 model |
-| 266 | 6 model |
-| 267 | 7 model |
-| 268 | 8 model |
-| 269 | 9 model |
-| 270 | Druid |
-| 271 | Armoured Druid |
-| 272 | % text model |
-| 277 | / text model |
-| 278 | ? text model |
-| 283 | Storm Wizard |
-| 284 | Armoured Druid (Wizard Peak) |
-| 285 | Ice Wizard (Wizard Peak) |
-| 286 | Ambient Noise Centre |
-| 288 | Bird Feather |
-| 289 | Bird Feather |
-| 293 | Tree Tops Green Thief |
-| 294 | Tree Tops Red Thief |
-| 295 | Ice Wizard Projectile |
-| 296 | Gnorc Balloonist Balloon |
-| 298 | Gnorc Balloonist |
-| 299 | Glowing Chest |
-| 300 | Whirlwind |
-| 301 | Ice Wizard (High Caves) |
-| 302 | Druid (High Caves) |
-| 303 | Tornado Wizard |
-| 304 | Tornado |
-| 305 | Metalback Spiders |
-| 308 | Plane |
-| 309 | Safe Fragment 3 (large) |
-| 310 | Safe Fragment 1 (small) |
-| 311 | Safe Fragment 2 (small) |
-| 312 | Fireworks Chest |
-| 314 | Toasty / Toasty Wood |
-| 315 | Yellow Beast Snack |
-| 318 | Ice Wizard Projectile Sparks |
-| 321 | Caret |
-| 323 | Fodder Respawner |
-| 326 | Ice Wizard (Alpine Ridge) |
-| 327 | . HUD Timer model |
-| 328 | Druid Moveable Geometry |
-| 329 | Spring Chest |
-| 331 | Dragon Pad (Artisans, Beast Makers, Gnasty's World) |
-| 332 | Dragon Pad (Peace Keepers worlds) |
-| 333 | Dragon Pad (Magic Crafters worlds) |
-| 335 | Sheepdog (Toasty) |
-| 336 | Tulips (single) |
-| 339 | Thief Gnorc (Artisans) |
-| 340 | Ring |
-| 342 | Tulips (double) |
-| 343 | Large Gnorc Weapon Effect |
-| 345 | +1 model |
-| 346 | +2 model |
-| 347 | +3 model |
-| 348 | Wall Flag |
-| 349 | Shepherd (Toasty) |
-| 350 | Sunny Flight Entrance Control |
-| 353 | Arches |
-| 354 | Tall Tree (Artisans) |
-| 355 | Double Tree (Artisans) |
-| 356 | Wide Tree (Artisans) |
-| 358 | Flight controller |
-| 359 | Wood Fragment (Flight) |
-| 360 | Wood Fragment (Flight) |
-| 361 | Wood Fragment (Flight) |
-| 362 | Train Wheel |
-| 363 | Water Splash (Purple) |
-| 364 | Water Bubbles (Purple) |
-| 370 | Kamikaze Tribesmen |
-| 371 | Doctor Shemp |
-| 372 | Fat Lady (Doctor Shemp) |
-| 374 | Arch Broken Base |
-| 375 | Arch Fragment |
-| 376 | Arch Fragment |
-| 377 | Arch Fragment |
-| 378 | Arch Fragment |
-| 379 | Arch Fragment |
-| 380 | Arch Fragment |
-| 381 | Arch Fragment |
-| 382 | Arch Fragment |
-| 383 | Arch Fragment |
-| 384 | Arch Fragment |
-| 385 | Arch Fragment |
-| 386 | Arch Fragment |
-| 387 | Ring HUD model |
-| 388 | Arch HUD model |
-| 389 | Glowing Chest HUD model |
-| 390 | Fan Chest |
-| 391 | Smoke Particle Emittor |
-| 392 | Fan Chest Fan |
-| 393 | Plane Icon Flight HUD |
-| 394 | Copter Icon Flight HUD |
-| 395 | Matador Gnorc |
-| 396 | Boat Icon Flight HUD |
-| 397 | Lighthouse Light |
-| 398 | Portal Path Moby |
-| 399 | Lighthouse Light.. Lit? |
-| 400 | Textured Water Splash |
-| 401 | Safe |
-| 402 | Firework Rocket |
-| 403 | Attack Frog |
-| 405 | Water Bubbles (Blue) |
-| 407 | Train Front |
-| 408 | Train Carriage |
-| 412 | Fodder (Frog - Dark Hollow) |
-| 413 | Fodder (Chicken - Town Square) |
-| 414 | You're Toast Gnorc! Spyro |
-| 416 | Balloon |
-| 417 | Unclear, possibly breakable wall |
-| 421 | Life Basket |
-| 422 | Life Basket Eyes |
-| 423 | Life Basket Fragment |
-| 424 | Life Basket Fragment |
-| 425 | Life Basket Fragment |
-| 426 | A model |
-| 427 | B model |
-| 428 | C model |
-| 429 | D model |
-| 430 | E model |
-| 431 | F model |
-| 432 | G model |
-| 433 | H model |
-| 434 | I model |
-| 435 | J model |
-| 436 | K model |
-| 437 | L model |
-| 438 | M model |
-| 439 | N model |
-| 440 | O model |
-| 441 | P model |
-| 442 | Q model |
-| 443 | R model |
-| 444 | S model |
-| 445 | T model |
-| 446 | U model |
-| 447 | V model |
-| 448 | W model |
-| 449 | X model |
-| 450 | Y model |
-| 451 | Z model |
-| 453 | Duplicate of the Beast Makers Chicken? |
-| 454 | Breakable Fragment |
-| 455 | Breakable Fragment |
-| 456 | Breakable Fragment |
-| 458 | Cannonball Fragment |
-| 459 | Cannonball Fragment |
-| 461 | Electro Gnorcs |
-| 466 | Fodder (Chicken - Beast Makers worlds) |
-| 467 | Big Laser Gnorc |
-| 471 | HUD Chest half-open |
-| 473 | HUD Chest open |
-| 475 | Small Bush (Beast Makers worlds) |
-| 476 | Dragon-Eating Plant |
-| 477 | Water Splash (Blue) |
-| 478 | Glowing Chest Fragment |
-| 479 | Glowing Chest Fragment |
-| 480 | Glowing Chest Fragment |
-| 481 | Train and Plane Fragment |
-| 482 | Train and Plane Fragment |
-| 483 | Plane Fragment |
-| 484 | Sign Fairy Misty Bog |
-| 485 | Sign Fairy Night Flight |
-| 486 | Torch on Pole (Beast Makers worlds) |
-| 487 | Chicken Cage |
-| 490 | Barrel HUD model |
-| 491 | Lighthouse HUD model |
-| 493 | Explosion Effect |
-| 494 | Zap Effect |
-| 495 | Blowhard |
-| 497 | Druid (Blowhard) |
-| 499 | Tall Tree (Alpine Ridge) |
-| 500 | White Flag (Alpine Ridge, Blowhard) |
-| 501 | Tuft of grass |
-| 502 | Chicken Feather |
-| 503 | Tall Tree, Normal (Magic Crafters) |
-| 504 | Tall Tree, in Snow (Magic Crafters) |
-| 506 | HUD Dragon statue |
-| 507 | Water Splash (Yellow) |
-| 508 | Water Bubbles (Yellow) |
