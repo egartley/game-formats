@@ -19,7 +19,7 @@ for the title, cutscenes and credits.
 
 `Pair` is an offset from the start of the level and a size, as in the [WAD](11-wad.md#pair-8-bytes).
 
-| Field | Spyro 1 | Spyro 2 | Spyro 3 |
+| Field | S1 | S2 | S3 |
 |---|---|---|---|
 | Number of pairs | 10 | 4 | 18 |
 | Offset of `model_offsets` | 0x50 | 0x40 | 0xA0 |
@@ -33,13 +33,13 @@ for the title, cutscenes and credits.
 | 1 | [Level data](21-level-data.md) |
 | 2 | [Models](50-models.md) |
 | 3 | [Scene](22-scene.md) |
-| 4 to 9 | Spyro 1: [dragon cutscenes](25-cutscene.md#dragon-cutscenes-spyro-1). Spyro 3: sublevels, see Sublevel. |
-| 10, 11 | Spyro 3: 0 in all files |
-| 12 to 17 | Spyro 3: one [character](27-characters.md) each |
+| 4 to 9 | S1: [dragon cutscenes](25-cutscene.md#dragon-cutscenes-s1). S3: sublevels, see Sublevel. |
+| 10, 11 | S3: 0 in all files |
+| 12 to 17 | S3: one [character](27-characters.md) each |
 
-### Models of Spyro 3
+### Models of S3
 
-In Spyro 3, subfile 2 of a level that is not a credits level has more data than the models.
+In S3, subfile 2 of a level that is not a credits level has more data than the models.
 
 | Type | Name | Description |
 |---|---|---|
@@ -70,7 +70,7 @@ The game replaces a part of the VRAM with this image when the player enters the 
 
 ### Sublevel
 
-A sublevel of Spyro 3 has two subfiles: 4 and 5, 6 and 7, or 8 and 9. The second is a [scene](22-scene.md). The first has these parts:
+A sublevel of S3 has two subfiles: 4 and 5, 6 and 7, or 8 and 9. The second is a [scene](22-scene.md). The first has these parts:
 
 | Type | Name | Description |
 |---|---|---|
@@ -89,21 +89,21 @@ The textures, sky, portals and sounds are those of the level.
 ## Rules
 
 - The subfiles cover the level from 0x800 to its end without a gap. Subfile 0 is always first.
-- A subfile with the size 0 is empty. Exception: in some credits levels of Spyro 1 the size of subfile 0 is 0, but
+- A subfile with the size 0 is empty. Exception: in some credits levels of S1 the size of subfile 0 is 0, but
   its data is there. It ends at the offset of subfile 1.
-- Index 0 of the model tables is the [animations of Spyro](53-spyro.md#animations-in-a-level). Exception: in entries 4 to 7 of Spyro 1 it is a model. The list of models ends at the first offset from index 1 that is 0 or negative.
-- In Spyro 2 and Spyro 3, the last offset of the list is the end of the models, not a model. Its class is 0.
-- In entry 71 of Spyro 1, subfile 2 starts with 200000 bytes that are 0. The models start behind them. No offset points to these bytes.
+- Index 0 of the model tables is the [animations of Spyro](53-spyro.md#animations-in-a-level). Exception: in entries 4 to 7 of S1 it is a model. The list of models ends at the first offset from index 1 that is 0 or negative.
+- In S2 and S3, the last offset of the list is the end of the models, not a model. Its class is 0.
+- In entry 71 of S1, subfile 2 starts with 200000 bytes that are 0. The models start behind them. No offset points to these bytes.
 
 ### VRAM image
 
 - In most levels, the first 0x80000 bytes of subfile 0 are the right half of the VRAM (x = 512 to 1023), 512 values in each row.
 - In the credits levels, the image has 0x60000 bytes: x = 512 to 1023, y = 0 to 383.
-- The rest of subfile 0 is sound data, except the picture of the pause menu in Spyro 2. In Spyro 1, the game copies it to sound memory at 0x1010.
+- The rest of subfile 0 is sound data, except the picture of the pause menu in S2. In S1, the game copies it to sound memory at 0x1010.
 - The samples have the form of [Sounds](70-sounds.md#samples).
-- In Spyro 2, the game copies the picture of the pause menu to sound memory at 0x7A000 and the sound data to 0x1010.
+- In S2, the game copies the picture of the pause menu to sound memory at 0x7A000 and the sound data to 0x1010.
 
-### Picture of the pause menu (Spyro 2)
+### Picture of the pause menu (S2)
 
 The 0x6000 bytes behind the VRAM image are a picture of 192 × 64 values of 16 bits, not sound. It has the frames and icons of the menu, the word "Guidebook",
 the name of the level and an icon that is different in each level. Most parts have 4 bits for each pixel.
@@ -114,7 +114,7 @@ the name of the level and an icon that is different in each level. Most parts ha
 
 ## Example
 
-Entry 98 of Spyro 3. Offsets are from the start of the level.
+Entry 98 of S3. Offsets are from the start of the level.
 
 ```
 00  00 08 00 00  00 70 0C 00     subfile 0     offset 0x800      size 0xC7000

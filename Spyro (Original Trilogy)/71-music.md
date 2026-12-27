@@ -5,18 +5,18 @@ The tables are in the executable, in the overlays and in the scenes.
 
 ## Layout
 
-| Table | Spyro 1 | Spyro 2 | Spyro 3 |
+| Table | S1 | S2 | S3 |
 |---|---|---|---|
 | Music tracks | Executable, 48 tracks | Executable, 38 tracks | Executable, 29 tracks |
 | Music of each level | s32 for each level index | u8 for each level index | u8 for each level index |
 | Speech | | [Scene](22-scene.md), section `speech` | Overlay, address at 0x0C of the overlay |
 
-### Music track, Spyro 1
+### Music track, S1
 
 Track t is channel t % 8 of the file `PETEXA0.STR` + t / 8. It starts at the start of the file. The table has only the length (u32, in sectors).
 A second table has the first sector of each file on the disc.
 
-### Music track, Spyro 2 and 3 (8 bytes)
+### Music track, S2 and S3 (8 bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -24,7 +24,7 @@ A second table has the first sector of each file on the disc.
 | 0x04 | u16 | length | In sectors |
 | 0x06 | u16 | channel | |
 
-### Speech, Spyro 2 (8 bytes)
+### Speech, S2 (8 bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -34,7 +34,7 @@ A second table has the first sector of each file on the disc.
 
 A text of an object uses a record if byte 1 of the text is 0x28. Byte 2 is then the number of the record + 1.
 
-### Speech, Spyro 3 (12 bytes)
+### Speech, S3 (12 bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -53,11 +53,11 @@ A text of an object uses a record if byte 1 of the text is 0x28. Byte 2 is then 
 - `SPEECH.STR` starts with music and ends with speech. In between, the end of the last 7 music tracks and the first speech share a part of the file: each
   uses other sectors. All speech sectors belong to one record.
 - Sectors between the last tracks that belong to no track are [filler](10-disc.md#xa-audio).
-- In Spyro 1, the speech of the dragons is in the [dragon cutscenes](25-cutscene.md#dragon-cutscenes-spyro-1).
+- In S1, the speech of the dragons is in the [dragon cutscenes](25-cutscene.md#dragon-cutscenes-s1).
 
 ## Example
 
-Entry 16 of Spyro 2, first record of the section `speech`: channel 6, 2048 sectors (13.7 seconds), from sector 94038.
+Entry 16 of S2, first record of the section `speech`: channel 6, 2048 sectors (13.7 seconds), from sector 94038.
 
 ```
 06 00 00 08  56 6F 01 00

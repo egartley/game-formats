@@ -1,7 +1,7 @@
 # Characters
 
-The baby dragons that come out of the eggs in Spyro 3. There are 150, at most 6 in a level. The names are in the
-[level data](21-level-data.md#characters-spyro-3), the rest is in subfiles 12 to 17 of the [level](20-level.md).
+The characters are the baby dragons that come out of the eggs in S3. A level has at most 6. The names are in the
+[level data](21-level-data.md#characters-s3), the rest is in subfiles 12 to 17 of the [level](20-level.md).
 
 ## Layout
 

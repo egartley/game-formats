@@ -1,9 +1,9 @@
 # Copy protection
 
-Spyro 3 has two protections. One looks for a modified console. The other finds changes in the code of the game, as in a cracked copy.
-Spyro 1 and Spyro 2 have neither.
+S3 has two protections. One looks for a modified console. The other finds changes in the code of the game, as in a cracked copy.
+S1 and S2 have neither.
 
-A tool that changes the executable or an [overlay](12-overlay.md) of Spyro 3 must also correct the check values, or the game damages the progress of the player.
+A tool that changes the executable or an [overlay](12-overlay.md) of S3 must also correct the check values, or the game damages the progress of the player.
 
 ## Console check
 
@@ -53,7 +53,7 @@ An object of the level does the check. It reads 64 bytes in each frame.
 | 101 | Sunny Villa | 249 | 0x800751C0 | 0x80091ED4 | Zoe says that this is a hacked version. See below. |
 | 101 | Sunny Villa | 313 | 0x800751C0 | 0x80091ED4 | All objects of one class get the state 6 |
 | 103 | Cloud Spires | 222 | 0x80074F50 | 0x8008BD18 | Random objects are collected, not in Sunrise Spring and its levels |
-| 105 | Molten Crater | 229 | 0x8007507C | 0x8008C5CC | [Lowest height](60-collision.md#lowest-height-spyro-3) 13800 for Sunrise Spring: Spyro loses a life when he goes below it |
+| 105 | Molten Crater | 229 | 0x8007507C | 0x8008C5CC | [Lowest height](60-collision.md#lowest-height-s3) 13800 for Sunrise Spring: Spyro loses a life when he goes below it |
 | 107 | Seashell Shore | 298 | 0x80075454 | 0x800996EC | First egg of Sheila's Alp is lost, one payment to Moneybags is lost |
 | 111 | Sheila's Alp | 126 | 0x80074AB4 | 0x800866F8 | First egg of Sheila's Alp is lost |
 | 113 | Buzz's Dungeon | 401 | 0x80074CF8 | 0x80083EEC | No more objects of class 543 come. They leave the butterflies that help Spyro in the fight |

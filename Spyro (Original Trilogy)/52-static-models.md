@@ -4,7 +4,7 @@ A static model has fixed vertices. See [Models](50-models.md) for axes, colors a
 
 ## Layout
 
-### Spyro 1
+### S1
 
 These models have no textures.
 
@@ -30,7 +30,7 @@ A vertex has 24 bits: z = s8 bits 0 to 7 × 4, x = s9 bits 7 to 15 × 2, y = s9 
 
 If the model has `normals`, the color numbers are numbers of normals.
 
-### Spyro 2 and Spyro 3
+### S2 and S3
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -55,7 +55,7 @@ An object shows one part at a time. The part is in the [object](55-objects.md). 
 | 0x0E | u16 | low_colors | |
 | 0x10 | u32[high] | vertices | x = s11 bits 11 to 21, y = s12 bits 0 to 11, z = s11 bits 21 to 31, all × 2 |
 
-The faces are as in [animated models](51-animated-models.md#faces-of-spyro-2-and-spyro-3), with these differences:
+The faces are as in [animated models](51-animated-models.md#faces-of-s2-and-s3), with these differences:
 
 | Word | Bits | Description |
 |---|---|---|
@@ -66,5 +66,5 @@ The faces are as in [animated models](51-animated-models.md#faces-of-spyro-2-and
 
 ## Rules
 
-- The visible side is the same as in [animated models](51-animated-models.md#visible-side), except for the quads of Spyro 1. There a, b, c is visible if it is clockwise, and d, b, c if it is counterclockwise.
+- The visible side is the same as in [animated models](51-animated-models.md#visible-side), except for the quads of S1. There a, b, c is visible if it is clockwise, and d, b, c if it is counterclockwise.
 - For the colors of faces with a normal, see [Drawing](54-drawing.md).

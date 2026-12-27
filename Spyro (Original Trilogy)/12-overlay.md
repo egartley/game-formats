@@ -5,9 +5,9 @@ The entry is an image of the memory without a header. The [WAD](11-wad.md#entry-
 
 | Game | Load address |
 |---|---|
-| Spyro 1 | 0x8007AA38 |
-| Spyro 2 | 0x8006D264 |
-| Spyro 3 | 0x800742D0 |
+| S1 | 0x8007AA38 |
+| S2 | 0x8006D264 |
+| S3 | 0x800742D0 |
 
 ## Layout
 
@@ -18,7 +18,7 @@ The entry is an image of the memory without a header. The [WAD](11-wad.md#entry-
 
 Many overlays have a table of addresses of functions or data after `id`.
 
-### Spyro 3 level overlay
+### S3 level overlay
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Many overlays have a table of addresses of functions or data after `id`.
 
 ## Rules
 
-The level overlays of Spyro 3 are encrypted. The other overlays are not.
+The level overlays of S3 are encrypted. The other overlays are not.
 
 1. Start at offset 0x1000. The bytes before it are not encrypted.
 2. Replace each `u32` by `word XOR end`.
@@ -36,11 +36,11 @@ The level overlays of Spyro 3 are encrypted. The other overlays are not.
 
 The game does this only if the word at 0x08 is not 0.
 
-The game tests the code of most overlays of Spyro 3. See [Copy protection](14-protection.md).
+The game tests the code of most overlays of S3. See [Copy protection](14-protection.md).
 
 ## Example
 
-Entry 99 of Spyro 3. Offsets are from the start of the entry.
+Entry 99 of S3. Offsets are from the start of the entry.
 
 ```
 0000   0C 00 00 00     id        0x0C

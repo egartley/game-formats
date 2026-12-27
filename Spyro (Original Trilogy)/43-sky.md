@@ -1,7 +1,7 @@
 # Sky
 
 The sky is a ball of triangles around the camera. It has colors, but no textures. It moves with the camera and only turns with it.
-Every level has one as a section of the [level data](21-level-data.md). A [portal](44-portals.md) of Spyro 1 has one too.
+Every level has one as a section of the [level data](21-level-data.md). A [portal](44-portals.md) of S1 has one too.
 
 - **Coordinates:** The camera is at 0. Only directions are important: the unit has no relation to the ground.
 - **Order:** The game draws the sky behind all other things. In the sky, a later triangle is in front of the earlier ones.
@@ -15,7 +15,7 @@ Every level has one as a section of the [level data](21-level-data.md). A [porta
 | 0x08 | u32 | count | |
 | 0x0C | u32[count] | offsets | Parts, from byte 4 of the section |
 
-In all three games, a part starts with the same 16 bytes. Entry 8 of Spyro 1 is a sky without the field `size`.
+In all three games, a part starts with the same 16 bytes. Entry 8 of S1 is a sky without the field `size`.
 
 ### Start of a part
 
@@ -29,10 +29,10 @@ These values are in the axes of the screen for a camera that looks along x: −y
 | 0x06 | s16 | center_x | x of the center |
 | 0x08 | s16 | origin_y | −y of the origin |
 | 0x0A | s16 | origin_z | −z of the origin |
-| 0x0C | u16 | counts | Spyro 1: number of vertices. Spyro 2 and 3: `u8 vertices, u8 colors` |
+| 0x0C | u16 | counts | S1: number of vertices. S2 and S3: `u8 vertices, u8 colors` |
 | 0x0E | s16 | origin_x | x of the origin |
 
-### Rest of a part, Spyro 1
+### Rest of a part, S1
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -46,14 +46,14 @@ These values are in the axes of the screen for a camera that looks along x: −y
 A `Face` is two words: vertex numbers, then color numbers. Both have the first number in bits 22 to 31, the second in bits 12 to 19
 and the third in bits 2 to 9. The other bits are 0.
 
-### Rest of a part, Spyro 2 and Spyro 3
+### Rest of a part, S2 and S3
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x10 | u16 | items_size | Size of `items` in bytes |
 | 0x12 | u16 | starts_size | Size of `starts` in bytes: 4 × number of strips |
-| 0x14 | Vertex[vertices] | | Same form as in Spyro 1 |
-| | Color[colors] | | Same form as in Spyro 1 |
+| 0x14 | Vertex[vertices] | | Same form as in S1 |
+| | Color[colors] | | Same form as in S1 |
 | | u32[] | starts | One for each strip, see Strips |
 | | u16[] | items | Filled to a multiple of 4 bytes |
 
@@ -85,7 +85,7 @@ Each triangle uses two corners (a, b, c) of the previous one:
 
 - Position of a vertex = origin + vertex.
 - A part is visible if the center has a depth of more than `limit` in front of the camera. `limit` = length of the center ×
-  cos(angle of the part + 43°) in Spyro 1, 45° in Spyro 2 and 3. The angle of the part is the largest angle between the center and a
+  cos(angle of the part + 43°) in S1, 45° in S2 and S3. The angle of the part is the largest angle between the center and a
   vertex.
 - The [visibility data](45-visibility.md) also selects parts.
 - If all corners of a triangle have the same color, the game draws it with one color. This does not change the picture.

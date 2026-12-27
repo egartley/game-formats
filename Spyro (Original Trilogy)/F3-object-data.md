@@ -1,4 +1,4 @@
-# Appendix F3: Object data of Spyro 3
+# Appendix F3: Object data of S3
 
 The fields of the [object data](55-objects.md#object-data) for each class. The names of the blocks and types are in
 [Behavior of objects](58-behavior.md). The type comes from the code of the class, the values in parentheses from all files.
@@ -14,7 +14,7 @@ The fields of the [object data](55-objects.md#object-data) for each class. The n
 - "The class has no code": the class does nothing itself. Other objects use its fields, or the values show the meaning.
 - Classes without a value in their data are not in the table. All offsets are hexadecimal.
 - [Gems, containers and eggs](56-items.md) has more about the classes of these objects.
-- The names of the classes are in [Appendix E](E-classes.md#spyro-3).
+- The names of the classes are in [Appendix E](E-classes.md#s3).
 
 | Class | Objects | Fields | Not known |
 |---|---|---|---|
@@ -337,7 +337,7 @@ The fields of the [object data](55-objects.md#object-data) for each class. The n
 | 571 | 8 | **0C** Path; **18** −1. No code uses it |  |
 | 573 | 1 | **00** Dialogue; **2C** object (class 575); **38** counter |  |
 | 575 | 1 | **00** Path; **04** Path; **08** Path; **0C** object (class 573); **1C** Home; **30** angle at home |  |
-| 576 | 48 | **00** timer; **04** hit; **1C** pointer; **20** Box; **38** pointer to an object that starts when Spyro comes near. 0 or −1 in the file; **3C** s16[2] 0 or −1; speed upwards, set by the game; **40** object (class 576) |  |
+| 576 | 48 | **00** timer; **04** hit; **1C** pointer; **20** Box; **38** pointer to an object that starts when Spyro comes near. 0 or −1 in the file; **3C** s16[2] 0 or −1; speed upward, set by the game; **40** object (class 576) |  |
 | 578 | 1 | **04** time between two enemies. 0: 15; **08** group (7); **0C** hits that it can take; **10** object (-1); **18** pointer |  |
 | 581 | 3 | **0C** pointer; **10** sound |  |
 | 582 | 1 | **04** Path; **08** Path; **0C** object (class 132); **1C** hit |  |

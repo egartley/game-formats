@@ -1,6 +1,6 @@
 # Gems, containers and eggs
 
-The [object data](55-objects.md#object-data) of the objects that give something to the player, and of the objects that belong to them.
+This page describes the [object data](55-objects.md#object-data) of the objects that give something to the player, and of the objects that belong to them.
 The classes are in [Appendix E](E-classes.md). All fields that are not in the tables are 0 in the file or not read.
 
 ## Layout
@@ -9,9 +9,9 @@ The classes are in [Appendix E](E-classes.md). All fields that are not in the ta
 
 ### Gem (24 bytes)
 
-Spyro 1: classes 83 to 87. Spyro 2 and 3: class 1. Only the start angle of the wobble has a value in the file.
+S1: classes 83 to 87. S2 and S3: class 1. Only the start angle of the wobble has a value in the file.
 
-| Spyro 1 | Spyro 2 | Spyro 3 | Type | Name | Description |
+| S1 | S2 | S3 | Type | Name | Description |
 |---|---|---|---|---|---|
 | 0x00 | 0x00 | | s32[3] | velocity | While the gem falls |
 | | | 0x04 | s16[3] | velocity | While the gem falls |
@@ -32,31 +32,31 @@ All containers that shake when Spyro hits them start with the same fields. All a
 | 0x0C | s32 | z | Height before the hit |
 | 0x10 | s32 | follow | 1: the container follows ground that moves |
 | 0x14 | s32 | glow | |
-| 0x18 | u32 | shake | Spyro 2 and 3: offset of the [shake table](#shake-table) |
+| 0x18 | u32 | shake | S2 and S3: offset of the [shake table](#shake-table) |
 
 Fields of single classes:
 
 | Game | Class | Offset | Type | Name | Description |
 |---|---|---|---|---|---|
-| 1 | 194 | 0x00 | s32 | | 0, 1 or 2. The code does not use it |
-| 1 | 194 | 0x04 | s32 | follow | The same as above |
-| 1 | 421 | 0x14 | s32 | follow | The same as above |
-| 2, 3 | 200 | 0x00 | s32 | follow | The same as above |
-| 1 | 174 | 0x00 | object | key | The key (class 173) that opens the chest |
-| 3 | 205 | 0x1C | object | key | The key (class 212) that opens the chest |
-| 1 | 299 | 0x00 | s32 | bonus | Seconds that the timer gets: 2 or 3. It also selects the number that appears, class 344 + `bonus` |
-| 1 | 299 | 0x04 | s32 | kind | Which counter of the speedway it adds to |
-| 1 | 299 | 0x08 | s32 | | 128. The code does not use it |
-| 2, 3 | 207 | 0x1C | u32 | shake | Offset of the shake table |
-| 2, 3 | 206 | 0x00 | u32 | places | Offset of the [places](#places) |
-| 2 | 209 | 0x00 | object | shield | −1, or an object. Flames break the container only while the `state` of that object is 0 |
-| 3 | 72 | 0x10 | u32 | shake | Offset of the shake table. The code does not use it |
+| S1 | 194 | 0x00 | s32 | | 0, 1 or 2. The code does not use it |
+| S1 | 194 | 0x04 | s32 | follow | The same as above |
+| S1 | 421 | 0x14 | s32 | follow | The same as above |
+| S2, S3 | 200 | 0x00 | s32 | follow | The same as above |
+| S1 | 174 | 0x00 | object | key | The key (class 173) that opens the chest |
+| S3 | 205 | 0x1C | object | key | The key (class 212) that opens the chest |
+| S1 | 299 | 0x00 | s32 | bonus | Seconds that the timer gets: 2 or 3. It also selects the number that appears, class 344 + `bonus` |
+| S1 | 299 | 0x04 | s32 | kind | Which counter of the speedway it adds to |
+| S1 | 299 | 0x08 | s32 | | 128. The code does not use it |
+| S2, S3 | 207 | 0x1C | u32 | shake | Offset of the shake table |
+| S2, S3 | 206 | 0x00 | u32 | places | Offset of the [places](#places) |
+| S2 | 209 | 0x00 | object | shield | −1, or an object. Flames break the container only while the `state` of that object is 0 |
+| S3 | 72 | 0x10 | u32 | shake | Offset of the shake table. The code does not use it |
 
 ### Spawn point
 
 An invisible object for a gem that comes out of another object: a container with more than one gem, or a boss. Its `content` is the gem.
 
-| Spyro 1 | Spyro 2, 3 | Type | Name | Description |
+| S1 | S2, S3 | Type | Name | Description |
 |---|---|---|---|---|
 | 0x00 | 0x00 | object | owner | The gem appears when this object is gone |
 | 0x04 | 0x04 | s32[3] | position | 0 or old values in the file. The game uses it for the start of the flight |
@@ -64,9 +64,9 @@ An invisible object for a gem that comes out of another object: a container with
 | 0x24 | | s32 | no_ground | 1: the game does not look for the ground |
 | | 0x14 | u32 | counter | Offset of a u32 that all spawn points of the owner use. It gives the order of the gems |
 
-In Spyro 2 and Spyro 3, `counter` is behind the data of one of these spawn points, which then has 28 bytes.
+In S2 and S3, `counter` is behind the data of one of these spawn points, which then has 28 bytes.
 
-### Rocket (Spyro 1, class 402)
+### Rocket (S1, class 402)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -74,7 +74,7 @@ In Spyro 2 and Spyro 3, `counter` is behind the data of one of these spawn point
 | 0x14 | u32 | path | Offset of a [path](#path) |
 | 0x18 | s32 | start | 1: turn to the second point of the path at the start |
 
-### Egg thief (Spyro 1, class 33)
+### Egg thief (S1, class 33)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -84,7 +84,7 @@ In Spyro 2 and Spyro 3, `counter` is behind the data of one of these spawn point
 | 0x34 | s32 | see | Not 0: the thief starts to run only when he sees Spyro |
 | 0x44 | Box | area | Only for `behavior` 4 |
 
-### Egg (Spyro 3, class 132)
+### Egg (S3, class 132)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -93,12 +93,12 @@ In Spyro 2 and Spyro 3, `counter` is behind the data of one of these spawn point
 | 0x14 | s16 | sound | −1 |
 | 0x16 | s16 | any_angle | 1: Spyro does not have to stand in front of the egg |
 
-### Life container (Spyro 2 and 3, class 563)
+### Life container (S2 and S3, class 563)
 
-The code makes the object with the extra life (class 211). Spyro 2 has one field: 0x08, object. −1, or an object that adds an effect to
+The code makes the object with the extra life (class 211). S2 has one field: 0x08, object. −1, or an object that adds an effect to
 the extra life while its `state` is not 0.
 
-### Prizes of Super Bonus Round (Spyro 3)
+### Prizes of Super Bonus Round (S3)
 
 In entry 170, some objects give gems that are not in a `content` field or a spawn point. The amount is in their object data.
 
@@ -113,7 +113,7 @@ The number (s32) is unique for each object of the class. It selects the flag tha
 
 ### Respawner
 
-Spyro 1: class 323. Spyro 2: class 3. Spyro 3: class 1002. It brings back the small animals that give butterflies.
+S1: class 323. S2: class 3. S3: class 1002. It brings back the small animals that give butterflies.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -136,8 +136,8 @@ Spyro 1: class 323. Spyro 2: class 3. Spyro 3: class 1002. It brings back the sm
 |---|---|---|---|
 | 0x00 | s16 | count | Number of points |
 | 0x02 | s16 | current | |
-| 0x0C | u32 | points | Spyro 3 only: offset of the points |
-| 0x0C, 0x10 | s32[4][count] | | Spyro 2, Spyro 3: x, y, z, 0 for each point. Two points for each place |
+| 0x0C | u32 | points | S3 only: offset of the points |
+| 0x0C, 0x10 | s32[4][count] | | S2, S3: x, y, z, 0 for each point. Two points for each place |
 
 ### Box
 
@@ -147,11 +147,11 @@ are one turn. The height does not matter.
 ### Shake table
 
 32 pairs of s8: the change of the first two angles, one pair for two frames. All levels have the same table. The object also moves up
-by (|first| + |second|) × 6 position units, 8 for the heavy chests of Spyro 1.
+by (|first| + |second|) × 6 position units, 8 for the heavy chests of S1.
 
 ### Tables in the executable
 
-| Table | Spyro 1 | Spyro 2 | Spyro 3 |
+| Table | S1 | S2 | S3 |
 |---|---|---|---|
 | Gems of each level | 0x8006F438, u16 | 0x800647F4, u8, × 100 | 0x80066F54, u8, × 100 |
 | Orbs of each level | | 0x80064834, u8 | |
@@ -172,24 +172,24 @@ The game sets bits in the object field `hits`, and the code of the class tests t
 |---|---|
 | 10000 | Flame |
 | 20000 | Charge |
-| 40000 | Spyro 3: added to 20000 for the fast charge |
-| 80000 | Spyro 1: explosion, superflame, fast charge. Spyro 3: Spyro comes down on the object |
+| 40000 | S3: added to 20000 for the fast charge |
+| 80000 | S1: explosion, superflame, fast charge. S3: Spyro comes down on the object |
 
 | Container | Breaks with |
 |---|---|
-| Spyro 1: 194, 329, 421 | Flame, charge, 80000 |
-| Spyro 1: 195 | Charge, 80000 |
-| Spyro 1: 401 | 80000 |
-| Spyro 1: 174 | The key, 80000 |
-| Spyro 1: 390 | Flames until the fan is fast enough, 80000 |
-| Spyro 1: 312 | A flame lights it, then it explodes. Charge and 80000 break it |
-| Spyro 2, 3: 200 | Any hit |
-| Spyro 2, 3: 201 | Charge, 40000, 100000 |
-| Spyro 2, 3: 202 | 80000, 40000, 100000 |
-| Spyro 2, 3: 203 | 40000, 100000 |
-| Spyro 2, 3: 207 | A flame lights it, then it explodes. Charge and 80000 break it at once |
-| Spyro 2: 209 | Charge, 80000. Flame: see `shield` |
-| Spyro 3: 209 | Flame, charge, 80000, 100000 |
+| S1: 194, 329, 421 | Flame, charge, 80000 |
+| S1: 195 | Charge, 80000 |
+| S1: 401 | 80000 |
+| S1: 174 | The key, 80000 |
+| S1: 390 | Flames until the fan is fast enough, 80000 |
+| S1: 312 | A flame lights it, then it explodes. Charge and 80000 break it |
+| S2, S3: 200 | Any hit |
+| S2, S3: 201 | Charge, 40000, 100000 |
+| S2, S3: 202 | 80000, 40000, 100000 |
+| S2, S3: 203 | 40000, 100000 |
+| S2, S3: 207 | A flame lights it, then it explodes. Charge and 80000 break it at once |
+| S2: 209 | Charge, 80000. Flame: see `shield` |
+| S3: 209 | Flame, charge, 80000, 100000 |
 
 ### Behavior of the egg thief
 
@@ -224,17 +224,17 @@ The game compares the counter with `low` and `high` and changes a score from −
 
 ## Rules
 
-- The gems of a level are the values of all loose gems, all `content` fields and all spawn points. In Spyro 3 the sublevels count for the level.
-  In entry 170 of Spyro 3, the [prizes](#prizes-of-super-bonus-round-spyro-3) are added: 550 + 4450 = 5000.
+- The gems of a level are the values of all loose gems, all `content` fields and all spawn points. In S3 the sublevels count for the level.
+  In entry 170 of S3, the [prizes](#prizes-of-super-bonus-round-s3) are added: 550 + 4450 = 5000.
   The sum is equal to the table of the game in all levels with gems.
 - A prize falls out as gems of 25, 10, 5, 2 and 1. The game adds the full prize to the total when the last gem falls out,
   or at the end of the explosion. The gems of a prize do not count when Spyro takes them.
-- In Spyro 1, a loose gem can have a gem in its `content` field. It does not count.
+- In S1, a loose gem can have a gem in its `content` field. It does not count.
 - Class 206 does not break until the last place. Before that, each hit moves it to the next place.
 - The speedways have no gem objects.
-- The table of eggs gives 5 for entry 152 of Spyro 3, but the level has 6 [characters](27-characters.md). In all other levels both are equal.
+- The table of eggs gives 5 for entry 152 of S3, but the level has 6 [characters](27-characters.md). In all other levels both are equal.
 - The number of an egg is unique in its level. Not all eggs are objects in the file: the code of other objects makes the others.
 
 ## Example
 
-Spyro 1, entry 13: chest 174 has `key` = 0x1A. Object 26 is the key, class 173. The gems of the entry are 192, and 8 in spawn points: 200.
+S1, entry 13: chest 174 has `key` = 0x1A. Object 26 is the key, class 173. The gems of the entry are 192, and 8 in spawn points: 200.

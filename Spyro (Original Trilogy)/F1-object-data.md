@@ -1,4 +1,4 @@
-# Appendix F1: Object data of Spyro 1
+# Appendix F1: Object data of S1
 
 The fields of the [object data](55-objects.md#object-data) for each class. The names of the blocks and types are in
 [Behavior of objects](58-behavior.md). The type comes from the code of the class, the values in parentheses from all files.
@@ -12,7 +12,7 @@ The fields of the [object data](55-objects.md#object-data) for each class. The n
 - "The class has no code": the class does nothing itself. Other objects use its fields, or the values show the meaning.
 - [Gems, containers and eggs](56-items.md) has the details of classes 13, 33, 83 to 87, 174, 194, 299, 323, 402 and 421.
 - Classes without a value in their data are not in the table. All offsets are hexadecimal.
-- The names of the classes are in [Appendix E](E-classes.md#spyro-1).
+- The names of the classes are in [Appendix E](E-classes.md#s1).
 
 | Class | Objects | Fields | Not known |
 |---|---|---|---|
@@ -91,7 +91,7 @@ The fields of the [object data](55-objects.md#object-data) for each class. The n
 | 172 | 17 | No code uses the data |  |
 | 174 | 13 | **00** object (class 173) |  |
 | 177 | 2 | **00** Path; **04** 0: it flies along path 00 first. 1: it does not; **30** animation (0, 3); **34** Path; **38** Path; **3C** Path; **40** Path |  |
-| 179 | 2 | **00** Path; **04** object (class 181); **08** 0: it chooses the direction on path 00 by the place of Spyro. 1: it runs away from him, faster when he is near; **10** speed upwards after a hit. The game sets it; **1C** counter of steps. Set by the game |  |
+| 179 | 2 | **00** Path; **04** object (class 181); **08** 0: it chooses the direction on path 00 by the place of Spyro. 1: it runs away from him, faster when he is near; **10** speed upward after a hit. The game sets it; **1C** counter of steps. Set by the game |  |
 | 181 | 6 | **04** animation (0 to 4); **08** Box; **24** object (class 159, 179, 177); **28** object (class 185); **2C** number of the hint of this key that was shown. 0: none |  |
 | 184 | 6 | **00** Path |  |
 | 185 | 6 | The class has no code; **00** object (class 181) |  |
@@ -130,7 +130,7 @@ The fields of the [object data](55-objects.md#object-data) for each class. The n
 | 238 | 6 | **00** Wander; **28** pointer |  |
 | 239 | 18 | Its code does not use the data |  |
 | 240 | 3 | The class has no code; **00** object (a gem on the lamp). −1: none |  |
-| 241 | 1 | **00** Home; **20** time of the superflame that it gives. 0: 900 ticks. 2: 780 ticks. 1, 3: 155,520,000 ticks, thus without an end. With 3 it sees Spyro from 3400, else from 2700; **28** Path; **34** object (-1); **38** angle at rest. −1: the angle of the object |  |
+| 241 | 1 | **00** Home; **20** time of the superflame that it gives. 0: 900 ticks. 2: 780 ticks. 1, 3: 155520000 ticks, so without an end. With 3 it sees Spyro from 3400, else from 2700; **28** Path; **34** object (-1); **38** angle at rest. −1: the angle of the object |  |
 | 242 | 4 | Its code does not use the data |  |
 | 243 | 21 | No code uses the data |  |
 | 250 | 79 | **00** s32[3] position of the camera; **0C** s32[3] angles of the camera, 4096 is one turn; **18** number of the dragon in the level: subfile 4 + number is its cutscene; **1C** angle of the new start point of Spyro, if 20 is −1; **20** object (class 331, 332, 333); **24** −1: the scene of the dragon follows. Another value: the dragon only counts, without a scene; **28** direction from the dragon to the place of Spyro in the cutscene, 4096 is one turn; **2C** distance from the dragon to this place; **30** angle of the dragon in the cutscene, 4096 is one turn; **34** 1: the player cannot skip the cutscene; **38** number of the dragon in the whole game. Unique in the first five homeworlds. In the last one, some have the number of another dragon. The code does not use it; **3C** sample rate of the speech; **40** time from the start of the cutscene to the start of the speech |  |

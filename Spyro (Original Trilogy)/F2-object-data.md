@@ -1,4 +1,4 @@
-# Appendix F2: Object data of Spyro 2
+# Appendix F2: Object data of S2
 
 The fields of the [object data](55-objects.md#object-data) for each class. The names of the blocks and types are in
 [Behavior of objects](58-behavior.md). The type comes from the code of the class, the values in parentheses from all files.
@@ -13,7 +13,7 @@ The fields of the [object data](55-objects.md#object-data) for each class. The n
 - "The class has no code": the class does nothing itself. Other objects use its fields, or the values show the meaning.
 - Classes without a value in their data are not in the table. All offsets are hexadecimal.
 - [Gems, containers and eggs](56-items.md) has more about the classes of these objects.
-- The names of the classes are in [Appendix E](E-classes.md#spyro-2).
+- The names of the classes are in [Appendix E](E-classes.md#s2).
 
 | Class | Objects | Fields | Not known |
 |---|---|---|---|

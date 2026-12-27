@@ -6,7 +6,7 @@ A portal shows a view of the level behind it. The frame of the portal is part of
 - **Coordinates:** position units of the camera and the objects.
 - **Level:** `level` is a [level number](11-wad.md#entry-numbers). The view is the same data as in that level.
 
-## Layout of Spyro 1
+## Layout of S1
 
 The portal has a complete [sky](43-sky.md).
 
@@ -22,7 +22,7 @@ The portal has a complete [sky](43-sky.md).
 | | u8[20] | runtime | 0. The game writes the header of the sky here |
 | | Section | sky | See [Sky](43-sky.md) |
 
-## Layout of Spyro 2 and Spyro 3
+## Layout of S2 and S3
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -40,7 +40,7 @@ The portal has a complete [sky](43-sky.md).
 | 0x40 | u8 | range | Visible up to this distance × 1024. 0: closed |
 | 0x41 | u8 | two_sided | Not 0: also visible from behind |
 | 0x42 | u8 | level | |
-| 0x43 | u8 | opening | 0 in all files. Spyro 3: the game sets 1 when the portal opens |
+| 0x43 | u8 | opening | 0 in all files. S3: the game sets 1 when the portal opens |
 
 If all points are 0, the portal is not in the level. It contains the view of the level itself, and the homeworld has a copy of that view.
 
@@ -62,19 +62,19 @@ A view is a flat picture. It has two meshes, one behind the other: a background 
 - A face is two words, vertices and colors. Each has three numbers of 10 bits: bits 20 to 29, 10 to 19 and 0 to 9.
   If bit 31 of the second word is set, the face has only the first color.
 
-In Spyro 3, there is more data behind most of the views. It has only faces of another view, without
-their vertices and colors. In 8 of the 23 views it is the end of the view of level 15, at the same offset. The game does not read it.
+In S3, there is more data behind most of the views. It has only faces of another view, without
+their vertices and colors. In some of these views it is the end of the view of level 15, at the same offset. The game does not read it.
 
 ## Rules
 
-### Spyro 1
+### S1
 
 - The game draws both sides of a portal.
 - The outline cuts the sky. The sky turns slowly, independent of the camera: 2/4096 of a turn for each picture.
 - Up to a distance of 0x3000, the game draws the sky. Up to 0x4000, the sky fades. Behind that, the portal has one color:
   the background with a part of white that changes with time.
 
-### Spyro 2 and Spyro 3
+### S2 and S3
 
 - The view does not move when the camera turns. The outline cuts it.
 - The front is on the right side of the direction from point 0 to point 4, seen from above.

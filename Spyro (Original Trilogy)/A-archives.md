@@ -1,8 +1,8 @@
 # Appendix A: Archives
 
-The entries of each [WAD](11-wad.md). Entries that are not in a table are empty. Names of levels are from the executables.
+This appendix lists the entries of each [WAD](11-wad.md). Entries that are not in a table are empty. Names of levels are from the executables.
 
-## Spyro 1
+## S1
 
 ### Levels
 
@@ -59,7 +59,7 @@ The entries of each [WAD](11-wad.md). Entries that are not in a table are empty.
 | 93 | Level container without an overlay |
 | 94 to 102 | Level container without models |
 
-## Spyro 2
+## S2
 
 ### Levels
 
@@ -118,7 +118,7 @@ The entries of each [WAD](11-wad.md). Entries that are not in a table are empty.
 | 97 to 184 | Cutscene (some numbers are empty) |
 | 188 to 197 | Level containers of the credits, without an overlay. Only entry 188 has models. |
 
-## Spyro 3
+## S3
 
 ### Levels
 

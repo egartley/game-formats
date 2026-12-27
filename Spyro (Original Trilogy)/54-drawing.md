@@ -20,7 +20,7 @@ If `draw_range` is negative (as s8), the object is a part of the screen display,
 
 Static models with a normal use a pair of colors, `base` and `high`. The game has these pairs (red, green, blue):
 
-| Index | Pair 1 base | Pair 1 high | Pair 2 base | Pair 2 high | Use in Spyro 2 and 3 |
+| Index | Pair 1 base | Pair 1 high | Pair 2 base | Pair 2 high | Use in S2 and S3 |
 |---|---|---|---|---|---|
 | 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | |
 | 1 | 64, 0, 0 | 255, 0, 32 | 64, 64, 80 | 128, 128, 160 | Gem of value 1 |
@@ -32,14 +32,14 @@ Static models with a normal use a pair of colors, `base` and `high`. The game ha
 | 7 | 224, 224, 224 | 16, 16, 16 | 16, 16, 16 | 16, 16, 16 | |
 | 8 | 0, 0, 80 | 32, 32, 255 | 80, 64, 0 | 192, 160, 0 | |
 
-Spyro 1 has one pair for each index: 1 red, 2 green, 3 blue, 4 yellow, 5 pink. Base is 80, high is 255 in the channels of the color.
+S1 has one pair for each index: 1 red, 2 green, 3 blue, 4 yellow, 5 pink. Base is 80, high is 255 in the channels of the color.
 
 The color of the face is `base + high × I / 4096 + max(0, I − 1472) / 2`. `I` = 16 × (light · normal). The normal has the length 127, and the light is
 (−1916, −3065, −3072) / 4096 in the axes of the camera (x right, y down, z forward). The light does not move with the world.
 
 When the camera is near a gem (less than 4096 units), the front faces are translucent and the back faces are visible, with `base` / 2 and `I` / 4.
 
-## Shine of Spyro 1
+## Shine of S1
 
 Triangles of animated models with flag 4 change their look if the field `render` of the object has flag 80. The field `shine` of the object selects how.
 
@@ -57,17 +57,17 @@ For 1 and 2, the direction is that from the center of the object to the vertex: 
 
 The direction from the center of the object to the vertex is in the axes of the world. One turn is 256 units, and the angle is the sum of:
 
-| Part | Spyro 1 | Spyro 2, 3 |
+| Part | S1 | S2, S3 |
 |---|---|---|
 | Direction around the vertical axis. 0 is the x axis of the world, 64 the y axis | yes | yes |
 | Angle of the camera around the vertical axis, × 2. So the reflection makes two turns when the camera makes one | yes | yes |
 | Angle from the middle of the view to the object, positive to the right, × −2 | yes | |
 | Distance of the object in the direction of the view | yes | yes |
 
-The point in the texture is (64 + r × cos angle, 64 + r × sin angle). `r` is near 0 for a vertex straight above the center, and 63 (Spyro 1) or 64 for a
+The point in the texture is (64 + r × cos angle, 64 + r × sin angle). `r` is near 0 for a vertex straight above the center, and 63 (S1) or 64 for a
 vertex at the height of the center or below it. For `shine` 1, u is angle / 2.
 
-## Draw modes of Spyro 2 and Spyro 3
+## Draw modes of S2 and S3
 
 The field `mode` of the object changes the look of animated models. In static models it is the index of the color pair.
 
@@ -82,9 +82,9 @@ Modes 0 (without bit 31), 1 and 2 only change the triangles with flag 4.
 
 | Mode | Effect |
 |---|---|
-| 0 | Spyro 2: colors mixed with `color`, `weight` / 16. Spyro 3: `color` × (red + green + blue of the corner) / 512 |
+| 0 | S2: colors mixed with `color`, `weight` / 16. S3: `color` × (red + green + blue of the corner) / 512 |
 | 0, bit 31 set | `color` is an s24 height in the world. Positive: the part below it is not drawn. Negative: the part below −`color` has the color of water. |
-| 1 | Reflection of a texture. The point is in a circle around (64, 64), as in Spyro 1. The texture is in the [scene header](22-scene.md#header). |
-| 2 | One color for the triangle, from a normal: `color` + `weight` × (light · normal) / 8. The three color numbers of the face are the normal, as in [static models](52-static-models.md#spyro-2-and-spyro-3). Light: (−2848, −2458, −2517) / 4096 |
+| 1 | Reflection of a texture. The point is in a circle around (64, 64), as in S1. The texture is in the [scene header](22-scene.md#header). |
+| 2 | One color for the triangle, from a normal: `color` + `weight` × (light · normal) / 8. The three color numbers of the face are the normal, as in [static models](52-static-models.md#s2-and-s3). Light: (−2848, −2458, −2517) / 4096 |
 | 3 | All colors of the model mixed with `color`, `weight` / 16 |
 | 4 to 7 | No tint. Bits 0 to 3, 8 to 11 and 16 to 19 are the fractions of the three angles of the object. Bit 28: the model is mirrored. |

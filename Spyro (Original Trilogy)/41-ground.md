@@ -1,7 +1,7 @@
 # Ground
 
 The ground is the fixed geometry of a level: terrain, buildings and water. It is a list of parts in the [level data](21-level-data.md).
-The three games have the same structure with small differences. Spyro 2 and Spyro 3 are the same.
+The three games have the same structure with small differences. S2 and S3 are the same.
 
 | Subpage | Subject |
 |---|---|
@@ -27,11 +27,11 @@ The three games have the same structure with small differences. Spyro 2 and Spyr
 | 0x10 | u8 | low_vertices | Number |
 | 0x11 | u8 | low_colors | Number |
 | 0x12 | u8 | low_faces | Number |
-| 0x13 | u8 | options | Spyro 1: 0. Spyro 2 and 3: see Options |
+| 0x13 | u8 | options | S1: 0. S2 and S3: see Options |
 | 0x14 | u8 | vertices | Number |
 | 0x15 | u8 | colors | Number, in one set |
 | 0x16 | u8 | faces | Number |
-| 0x17 | u8 | low_words | Size of the low detail geometry / 4. Spyro 2 and 3: 0 if there is no high detail geometry |
+| 0x17 | u8 | low_words | Size of the low detail geometry / 4. S2 and S3: 0 if there is no high detail geometry |
 | 0x18 | u8[4] | animations | 0xFF in all files. The game writes the numbers of the animations here. |
 | 0x1C | Vertex[low_vertices] | | Low detail geometry |
 | | Color[low_colors] | | |
@@ -49,7 +49,7 @@ The three games have the same structure with small differences. Spyro 2 and Spyr
 | 10 to 20 | y |
 | 21 to 31 | x |
 
-Position = origin + vertex. In Spyro 1, all vertices have the same scale. In Spyro 2 and Spyro 3, multiply z before the addition:
+Position = origin + vertex. In S1, all vertices have the same scale. In S2 and S3, multiply z before the addition:
 
 | Vertices | Factor for z |
 |---|---|
@@ -74,7 +74,7 @@ The corners 0, 1, 2, 3 go around the face. If corners 2 and 3 are the same, the 
 
 ### LowFace (8 bytes)
 
-| Offset | Spyro 1 | Spyro 2 and 3 | Contents |
+| Offset | S1 | S2 and S3 | Contents |
 |---|---|---|---|
 | 0x00 | Bits 26 to 31, 20 to 25, 14 to 19, 8 to 13 | Bits 24 to 30, 17 to 23, 10 to 16, 3 to 9 | Vertex of corner 0, 1, 2, 3 |
 | | Bit 7 | Bit 31 | The face has two sides |
@@ -91,16 +91,16 @@ Low faces have no texture.
 
 ### Part flags
 
-The radius is in bits 0 to 12 (Spyro 1) or 0 to 11 (Spyro 2 and 3). The other bits are flags.
+The radius is in bits 0 to 12 (S1) or 0 to 11 (S2 and S3). The other bits are flags.
 
 | Flag | Description |
 |---|---|
-| 1000 | Spyro 2 and 3: a surface that is drawn separately, almost always flat water. See Water parts. |
+| 1000 | S2 and S3: a surface that is drawn separately, almost always flat water. See Water parts. |
 | 2000 | The low detail geometry is not drawn |
 | 4000 | The high detail geometry is not drawn |
-| 8000 | Spyro 1: the low detail geometry is drawn at all distances. Spyro 2 and 3: it is drawn from a shorter distance. |
+| 8000 | S1: the low detail geometry is drawn at all distances. S2 and S3: it is drawn from a shorter distance. |
 
-### Water parts (Spyro 2 and 3)
+### Water parts (S2 and S3)
 
 | | Part with flag 1000 | Part without flag 1000 |
 |---|---|---|
@@ -115,7 +115,7 @@ All these pools have ground below the water. But many parts with flag 1000 also 
 
 ### Options
 
-Spyro 2 and 3.
+S2 and S3.
 
 | Bits | Contents |
 |---|---|
@@ -124,7 +124,7 @@ Spyro 2 and 3.
 
 ### Face words
 
-| Contents | Spyro 1 | Spyro 2 and 3 |
+| Contents | S1 | S2 and S3 |
 |---|---|---|
 | Texture | `word_08`, bits 0 to 6 | `word_0C`, bits 0 to 6 |
 | Translucent | `word_08`, bit 7 | In the [texture](40-textures.md#reference-8-bytes) |
@@ -141,7 +141,7 @@ Spyro 2 and 3.
 
 Edge i is between corner i and the next corner. The neighbor is the face at the other side of the edge. 0: no neighbor.
 
-In Spyro 1, a neighbor is a signed 12-bit number: number of the neighbor − number of this face.
+In S1, a neighbor is a signed 12-bit number: number of the neighbor − number of this face.
 
 | Edge | Quad | Triangle |
 |---|---|---|
@@ -150,7 +150,7 @@ In Spyro 1, a neighbor is a signed 12-bit number: number of the neighbor − num
 | 2 | `word_0C`, bits 20 to 31 | `word_0C`, bits 20 to 31 |
 | 3 | `word_0C`, bits 8 to 19 | |
 
-In Spyro 2 and Spyro 3, a neighbor is an unsigned 13-bit number: the number of the face.
+In S2 and S3, a neighbor is an unsigned 13-bit number: the number of the face.
 
 | Edge | Quad | Triangle |
 |---|---|---|
@@ -178,15 +178,15 @@ The byte at 0x04 is the color of corner 3, which a triangle does not have.
 - The high faces of a ground have numbers from 1 without a gap. The number of a face = `first_face` + its index in the part.
 - The game uses the neighbors to close the gaps next to a divided face. In a part with a
   [vertex animation](42-ground-animation.md), some neighbors have the same edge only in a later frame of the animation, not in the file.
-- Spyro 2 and 3: a face in a part with flag 1000 has no neighbors. A face of another part can have such a face as a neighbor.
-- Spyro 2 and 3: the edges of a few neighbors have a difference of 1 or 2 ground units.
-- A sublevel of Spyro 3 has its own face numbers. It uses the textures of the level.
+- S2 and S3: a face in a part with flag 1000 has no neighbors. A face of another part can have such a face as a neighbor.
+- S2 and S3: the edges of a few neighbors have a difference of 1 or 2 ground units.
+- A sublevel of S3 has its own face numbers. It uses the textures of the level.
 - The game uses `near_colors` for near vertices, `far_colors` for far vertices, and a mix between them.
 - All vertices are inside the bounding sphere.
 
 ## Example
 
-Entry 11 of Spyro 1, the part at 0x26E80 of the level data. Offsets are from the start of the part.
+Entry 11 of S1, the part at 0x26E80 of the level data. Offsets are from the start of the part.
 
 ```
 00  F7 16 3D 06 A5 02 A6 01     center (1597, 5879, 422), radius 677, no flags

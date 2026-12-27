@@ -1,7 +1,7 @@
 # Cutscene
 
-Spyro 2 and Spyro 3 have cutscenes in the [WAD](11-wad.md). A cutscene contains [models](50-models.md) and a series of chunks. A chunk has the
-sound, the camera and the movements for two seconds. Spyro 1 has other formats for its cutscenes.
+S2 and S3 have cutscenes in the [WAD](11-wad.md). A cutscene contains [models](50-models.md) and a series of chunks. A chunk has the
+sound, the camera and the movements for two seconds. S1 has other formats for its cutscenes.
 
 - **Tick:** 1/30 second.
 
@@ -44,7 +44,7 @@ units. Then follow the streams, the steps and the header of an animation. The da
 ### Animated models of a cutscene
 
 Animation i of a model belongs to chunk i. If the model has fewer animations, it is not visible in the other chunks. There are these differences from
-[other models](51-animated-models.md#animation-of-spyro-2-and-spyro-3):
+[other models](51-animated-models.md#animation-of-s2-and-s3):
 
 | Field | Base |
 |---|---|
@@ -62,7 +62,7 @@ the streams and steps of an animation in the same file. The faces start behind t
 
 ## Example
 
-Entry 97 of Spyro 2. Offsets are from the start of the entry.
+Entry 97 of S2. Offsets are from the start of the entry.
 
 ```
 00  2A 03 00 00     tick_count          810
@@ -80,13 +80,13 @@ Entry 97 of Spyro 2. Offsets are from the start of the entry.
 8C  24 1B 00 00     model_offsets[1]    0x1B24
 ```
 
-## Dragon cutscenes (Spyro 1)
+## Dragon cutscenes (S1)
 
 Subfiles 4 to 9 of a [level](20-level.md) are the scenes with the dragons that Spyro frees.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u32 | unknown_00 | 0 in all files. Not used |
+| 0x00 | u32 | zero_00 | 0 in all files. Not used |
 | 0x04 | Pair | sound | |
 | 0x0C | Pair | model_1 | [Animated model](51-animated-models.md) |
 | 0x14 | Pair | model_2 | Animated model |

@@ -32,20 +32,20 @@ These entries have no header. The size is in the code.
 
 | Game | Entry | Pictures | Size | Description |
 |---|---|---|---|---|
-| Spyro 1 | 2 | 1 | 512 × 256 | Title graphics, copied to VRAM at x = 512, y = 0 |
-| Spyro 2 | 5 | 32 | 256 × 96 | Atlas pages, copied to VRAM at x = 512, y = 128 |
-| Spyro 2 | 7 | 1 | 512 × 216 | "Game over", copied to VRAM at x = 512, y = 0 |
-| Spyro 2 | 7, offset 0x36000 | 1 | 256 × 16 | "Press start", copied to VRAM at x = 512, y = 256 |
-| Spyro 2 | 9 | 18 | 384 × 120 | Loading screens |
-| Spyro 2 | 11 | 1 | 256 × 256 | Epilogue graphics, copied to VRAM at x = 512, y = 0 |
+| S1 | 2 | 1 | 512 × 256 | Title graphics, copied to VRAM at x = 512, y = 0 |
+| S2 | 5 | 32 | 256 × 96 | Atlas pages, copied to VRAM at x = 512, y = 128 |
+| S2 | 7 | 1 | 512 × 216 | "Game over", copied to VRAM at x = 512, y = 0 |
+| S2 | 7, offset 0x36000 | 1 | 256 × 16 | "Press start", copied to VRAM at x = 512, y = 256 |
+| S2 | 9 | 18 | 384 × 120 | Loading screens |
+| S2 | 11 | 1 | 256 × 256 | Epilogue graphics, copied to VRAM at x = 512, y = 0 |
 
 The sizes are in 16-bit values. The atlas and title pictures contain images with 16 or 256 colors and their palettes.
 
 ### Logo pictures
 
-The pictures that Spyro 2 and Spyro 3 show at the start. All are 512 pixels wide, and the game puts the middle row at `y` of the screen.
+The pictures that S2 and S3 show at the start. All are 512 pixels wide, and the game puts the middle row at `y` of the screen.
 
-| Picture | Spyro 2, entry 4 | Spyro 3 | Rows | y |
+| Picture | S2, entry 4 | S3 | Rows | y |
 |---|---|---|---|---|
 | Sony | Offset 0x0000 | Entry 3 | 32 | 120 |
 | Universal | Offset 0x2000 | Entry 4 | 96 | 88 |
@@ -59,12 +59,12 @@ The compression works with `u16` words:
 3. Copy the number of pixels in bits 8 to 15 from the input to the output.
 4. Go to step 1.
 
-The game subtracts a value from red, green and blue during the copy, to fade the picture in. Spyro 2 does not test for the word 0: it stops after
+The game subtracts a value from red, green and blue during the copy, to fade the picture in. S2 does not test for the word 0: it stops after
 the number of pixels of the picture.
 
 ### Japanese font
 
-Entry 3 of Spyro 2 is a raw picture of 512 × 32 `u16` values. No code of the game reads it.
+Entry 3 of S2 is a raw picture of 512 × 32 `u16` values. No code of the game reads it.
 
 | Rows | Contents |
 |---|---|
@@ -78,7 +78,7 @@ then the rest of the katakana and two buttons (cross, circle) in the second line
 
 ### Compressed picture
 
-Entry 1 of Spyro 1 is the logo of the publisher. It has 512 × 240 pixels of 3 bytes: red, green, blue.
+Entry 1 of S1 is the logo of the publisher. It has 512 × 240 pixels of 3 bytes: red, green, blue.
 The compression works with `u32` words. The output starts with 0 in all bytes.
 
 1. Read a word. Stop if bit 31 is 1.
@@ -90,7 +90,7 @@ The game adds a negative value to each byte during the copy, to fade the picture
 
 ## Example
 
-Entry 90 of Spyro 3. Offsets are from the start of the entry.
+Entry 90 of S3. Offsets are from the start of the entry.
 
 ```
 00  00 00 02 00     width        512

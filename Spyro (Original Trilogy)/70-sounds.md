@@ -1,8 +1,8 @@
 # Sounds
 
-The short sounds of a level: effects of objects, steps, voices of enemies. Music and speech are in the [XA files](10-disc.md).
+The sounds of a level are short: effects of objects, steps, voices of enemies. Music and speech are in the [XA files](10-disc.md).
 
-- **Location:** the list is the last section of the [level data](21-level-data.md). The samples are behind the VRAM image in
+- **Location:** The list is the last section of the [level data](21-level-data.md). The samples are behind the VRAM image in
   [subfile 0](20-level.md#vram-image).
 
 ## Layout
@@ -10,13 +10,13 @@ The short sounds of a level: effects of objects, steps, voices of enemies. Music
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x000 | u32 | size | |
-| 0x004 | u8[256] | numbers | Index in `sounds` for each sound number of the game code. 0xFF: none (Spyro 1: 0) |
+| 0x004 | u8[256] | numbers | Index in `sounds` for each sound number of the game code. 0xFF: none (S1: 0) |
 | 0x104 | u32 | count | |
 | 0x108 | Sound[count] | sounds | |
 
 Models have indexes of `sounds`, not sound numbers.
 
-### Sound of Spyro 1 (20 bytes)
+### Sound of S1 (20 bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Models have indexes of `sounds`, not sound numbers.
 | 0x0E | u16 | step | The game adds `step` × a random number below `steps` |
 | 0x10 | s32 | way | 0: around `pitch`. 1: up from `pitch`. 2: down from `pitch` |
 
-### Sound of Spyro 2 and Spyro 3 (20 bytes)
+### Sound of S2 and S3 (20 bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -53,12 +53,12 @@ The samples are in the format of the sound hardware (ADPCM): blocks of 16 bytes 
 | 0x01 | u8 | Flags: 1 = last block, 2 = repeat, 4 = start of the repeated part |
 | 0x02 | u8[14] | 4 bits for each sample, the low bits first |
 
-`offset` is from the start of the samples of the level. In Spyro 2 these start 0x6000 bytes behind the VRAM image, because the
-[picture of the pause menu](20-level.md#picture-of-the-pause-menu-spyro-2) is between them.
+`offset` is from the start of the samples of the level. In S2 these start 0x6000 bytes behind the VRAM image, because the
+[picture of the pause menu](20-level.md#picture-of-the-pause-menu-s2) is between them.
 
 ### Sounds of the epilogue
 
-Entry 12 of Spyro 2 is a sound list with its samples.
+Entry 12 of S2 is a sound list with its samples.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -77,4 +77,4 @@ Entry 12 of Spyro 2 is a sound list with its samples.
 
 - A sound ends at the first block with flag 1. If `loop` is 1, this block also has flag 2.
 - Two sounds of the list can have the same samples.
-- Exception: entry 96 of Spyro 2 does not have the first 0x6000 bytes.
+- Exception: entry 96 of S2 does not have the first 0x6000 bytes.

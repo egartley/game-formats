@@ -2,7 +2,7 @@
 
 The names are derived from the look, the code and the names in the [dialogue](57-dialogue.md). The game has no names for classes. "Helper" means an invisible object.
 
-## Spyro 1
+## S1
 
 | Class | Name (guess) |
 |---|---|
@@ -11,7 +11,7 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 6 | Flags (Beast Makers) |
 | 9 | Exit Vortex |
 | 10 | Sheep |
-| 11 | Waterfall Mist Emittors |
+| 11 | Waterfall Mist Emitters |
 | 13 | Gem Spawning Point |
 | 14 | Life Statue |
 | 15 | Life Orb |
@@ -25,13 +25,13 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 33 | Thief |
 | 34 | Dragon Egg |
 | 35 | Gunner Gnorc |
-| 36 | Fodder (Sheep(?) - Magic Crafters worlds) |
+| 36 | Fodder (Sheep - Magic Crafters worlds) |
 | 37 | Blowhard Storm Cloud |
 | 38 | Storm Wizard Lightning |
 | 39 | Blowhard Storm Cloud Lightning |
-| 42 | Tree tops bondfire |
+| 42 | Tree Tops Bonfire |
 | 45 | Armored Horrors |
-| 46 | Giant Pansies    |
+| 46 | Giant Pansies |
 | 47 | Gift projectile |
 | 48 | Metalhead |
 | 49 | Toasty Entrance Control |
@@ -41,7 +41,7 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 53 | Armored Turtle (big) |
 | 54 | Armored Turtle (small) |
 | 55 | Arrow projectile (cupid) |
-| 56 | Bat projectile (?!) |
+| 56 | Bat projectile |
 | 57 | Banana projectile |
 | 58 | HUD Spyro's head |
 | 61 | Fairy Cage |
@@ -72,7 +72,7 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 100 | Banana Boy |
 | 101 | Strongarms |
 | 102 | Armored Banana Boy |
-| 104 |  |
+| 104 | |
 | 105 | Dream Weavers flag |
 | 109 | Catch Fairy (High Caves) |
 | 110 | Dragon Pad Fairy |
@@ -82,7 +82,7 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 120 | Sparx |
 | 121 | Ram |
 | 122 | Lamp Fool |
-| 124 | Lamp Fool.. Transition Fool? |
+| 124 | Lamp Fool (transition) |
 | 126 | Timer Fool |
 | 127 | Tall Tree (Dark Hollow) |
 | 128 | Wall Lamp |
@@ -117,9 +117,9 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 162 | Boat Gnorc |
 | 163 | Copter Gnorc |
 | 165 | Gnorc (Dark Hollow) |
-| 166 | Large Armoured Gnorc (Dark Hollow) |
+| 166 | Large Armored Gnorc (Dark Hollow) |
 | 168 | Gnasty Projectile Effect |
-| 169 | Gnasty Projectile Centre |
+| 169 | Gnasty Projectile Center |
 | 170 | Strongarms (Metalhead) |
 | 171 | Bridge Crank |
 | 172 | Flag |
@@ -136,11 +136,11 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 189 | Balloonist (Magic Crafters) |
 | 190 | Balloonist (Beast Makers) |
 | 191 | Balloonist (Dream Weavers) |
-| 192 | Balloonist (Gnorc Gnexus) |
+| 192 | Balloonist (Gnasty's World) |
 | 193 | Fodder (Rabbit - Peace Keepers) |
 | 194 | Basket |
 | 195 | Metal Chest |
-| 197 | Cannon Ball Projectile |
+| 197 | Cannonball Projectile |
 | 198 | Ice Gnorc (Ice Cavern) |
 | 199 | Engineer |
 | 200 | Dockworker |
@@ -151,16 +151,16 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 205 | Lamp On Pole |
 | 206 | Small Cactus |
 | 207 | Metal Barrel |
-| 208 | Gnexus Dragon Head Controls |
+| 208 | Dragon Head Controls (Gnasty's World) |
 | 209 | Snowball Projectile |
 | 210 | Metalhead Pole Red Effect |
 | 211 | Green Ski Gnorc (Ice Cavern) |
 | 212 | Purple Ski Gnorc (Ice Cavern) |
 | 213 | Fodder (Bat - Ice Cavern) |
 | 214 | Blue Hat Gnorc (Peace Keepers) |
-| 215 | Tin Soldier Pieces?? |
+| 215 | Tin Soldier Pieces |
 | 216 | Red Hat Gnorc (Peace Keepers) |
-| 217 | unknown, near beginning |
+| 217 | Helper that starts the ending when Spyro has all 14000 gems |
 | 218 | Cauldron |
 | 222 | Tall Tree (Stone Hill) |
 | 223 | Wide Tree (Stone Hill) |
@@ -170,15 +170,15 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 227 | Kiss Fairy (High Caves) |
 | 229 | Fat Lady (Cliff Town) |
 | 230 | Vulture |
-| 231 | Armoured Ice Gnorc |
+| 231 | Armored Ice Gnorc |
 | 232 | Gnorc Copter Blades |
 | 234 | Barrier effect |
-| 236 | Fodder (Rats - Gnorc Gnexus) |
+| 236 | Fodder (Rats - Gnasty's World) |
 | 237 | Cannonball Projectile |
 | 238 | Fodder (Peace Keepers worlds) |
 | 239 | Tall Cactus |
 | 240 | Hanging Lamp |
-| 241 | Gold Kissy Fairy |
+| 241 | Gold Kiss Fairy |
 | 242 | Round Cactus |
 | 243 | Red Flag |
 | 250 | Crystal Dragon |
@@ -198,14 +198,14 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 268 | 8 model |
 | 269 | 9 model |
 | 270 | Druid |
-| 271 | Armoured Druid |
+| 271 | Armored Druid |
 | 272 | % text model |
 | 277 | / text model |
 | 278 | ? text model |
 | 283 | Storm Wizard |
-| 284 | Armoured Druid (Wizard Peak) |
+| 284 | Armored Druid (Wizard Peak) |
 | 285 | Ice Wizard (Wizard Peak) |
-| 286 | Ambient Noise Centre |
+| 286 | Ambient Noise Center |
 | 288 | Bird Feather |
 | 289 | Bird Feather |
 | 293 | Tree Tops Green Thief |
@@ -232,7 +232,7 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 323 | Fodder Respawner |
 | 326 | Ice Wizard (Alpine Ridge) |
 | 327 | . HUD Timer model |
-| 328 | Druid Moveable Geometry |
+| 328 | Druid Movable Geometry |
 | 329 | Spring Chest |
 | 331 | Dragon Pad (Artisans, Beast Makers, Gnasty's World) |
 | 332 | Dragon Pad (Peace Keepers worlds) |
@@ -280,15 +280,15 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 388 | Arch HUD model |
 | 389 | Glowing Chest HUD model |
 | 390 | Fan Chest |
-| 391 | Smoke Particle Emittor |
+| 391 | Smoke Particle Emitter |
 | 392 | Fan Chest Fan |
 | 393 | Plane Icon Flight HUD |
 | 394 | Copter Icon Flight HUD |
 | 395 | Matador Gnorc |
 | 396 | Boat Icon Flight HUD |
 | 397 | Lighthouse Light |
-| 398 | Portal Path Moby |
-| 399 | Lighthouse Light.. Lit? |
+| 398 | Portal Path |
+| 399 | Lighthouse Light (lit) |
 | 400 | Textured Water Splash |
 | 401 | Safe |
 | 402 | Firework Rocket |
@@ -300,7 +300,7 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 413 | Fodder (Chicken - Town Square) |
 | 414 | You're Toast Gnorc! Spyro |
 | 416 | Balloon |
-| 417 | Unclear, possibly breakable wall |
+| 417 | Breakable Wall |
 | 421 | Life Basket |
 | 422 | Life Basket Eyes |
 | 423 | Life Basket Fragment |
@@ -332,7 +332,7 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 449 | X model |
 | 450 | Y model |
 | 451 | Z model |
-| 453 | Duplicate of the Beast Makers Chicken? |
+| 453 | Fodder (Chicken - Beast Makers worlds), duplicate |
 | 454 | Breakable Fragment |
 | 455 | Breakable Fragment |
 | 456 | Breakable Fragment |
@@ -372,7 +372,7 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 507 | Water Splash (Yellow) |
 | 508 | Water Bubbles (Yellow) |
 
-## Spyro 2
+## S2
 
 | Class | Name | Levels |
 |---|---|---|
@@ -634,14 +634,14 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 455 | Wizard | Cloud Temples |
 | 456 | Wand | Cloud Temples |
 | 457 | Warlock | Cloud Temples |
-| 460 | [Power-up gate](58-behavior.md#power-up-gate-spyro-2) | 10 levels |
-| 461 | [Power-up gate](58-behavior.md#power-up-gate-spyro-2) | Colossus, Mystic Marsh |
-| 462 | [Power-up gate](58-behavior.md#power-up-gate-spyro-2) | Sunny Beach |
-| 463 | [Power-up gate](58-behavior.md#power-up-gate-spyro-2) | Skelos Badlands, Shady Oasis |
-| 464 | [Power-up gate](58-behavior.md#power-up-gate-spyro-2) | Crystal Glacier |
-| 465 | [Power-up gate](58-behavior.md#power-up-gate-spyro-2) | Zephyr |
-| 466 | [Power-up gate](58-behavior.md#power-up-gate-spyro-2) | Fracture Hills |
-| 467 | [Power-up gate](58-behavior.md#power-up-gate-spyro-2) | Aquaria Towers |
+| 460 | [Power-up gate](58-behavior.md#power-up-gate-s2) | 10 levels |
+| 461 | [Power-up gate](58-behavior.md#power-up-gate-s2) | Colossus, Mystic Marsh |
+| 462 | [Power-up gate](58-behavior.md#power-up-gate-s2) | Sunny Beach |
+| 463 | [Power-up gate](58-behavior.md#power-up-gate-s2) | Skelos Badlands, Shady Oasis |
+| 464 | [Power-up gate](58-behavior.md#power-up-gate-s2) | Crystal Glacier |
+| 465 | [Power-up gate](58-behavior.md#power-up-gate-s2) | Zephyr |
+| 466 | [Power-up gate](58-behavior.md#power-up-gate-s2) | Fracture Hills |
+| 467 | [Power-up gate](58-behavior.md#power-up-gate-s2) | Aquaria Towers |
 | 472 | Floor plate | Sunny Beach |
 | 476 | Soldier of Scorch with a gun | Scorch |
 | 479 | Stop sign | Breeze Harbor |
@@ -800,7 +800,7 @@ The names are derived from the look, the code and the names in the [dialogue](57
 | 1064 | Place of the sound of Robot Gulp's beam | Ripto's Arena |
 | 1065 | Helper that waits until an object is gone | Winter Tundra |
 
-## Spyro 3
+## S3
 
 [Gems, containers and eggs](56-items.md) has the data of the containers. A level includes its sublevels.
 

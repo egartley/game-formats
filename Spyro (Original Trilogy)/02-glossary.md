@@ -8,10 +8,12 @@
 | Class | Number that selects the model and the code of an object |
 | Entry | One file in the WAD |
 | Far, near | Distance from the camera. Many structures have different data for each. |
+| Fodder | Small animals that give butterflies |
 | Group (objects) | Objects that are active together |
 | Homeworld | A level that contains the portals to other levels |
-| Level index | Number of a level from 0, in the order of the WAD entries |
+| HUD | The counters and icons in front of the picture of the level |
 | Level | A WAD entry with the VRAM image, sound, level data, models and objects of one place |
+| Level index | Number of a level from 0, in the order of the WAD entries |
 | Object | A thing in a level with a class and a place |
 | Overlay | Code and data that the game loads behind the executable |
 | Pair | An offset and a size, two `u32` |
@@ -23,7 +25,7 @@
 | Section | A part of a subfile that starts with its size |
 | Sector | 0x800 bytes of file data on the disc |
 | Subfile | A part of a level that a pair in the level header describes |
-| Sublevel | A smaller place in a level of Spyro 3, with its own ground, models and scene |
+| Sublevel | A smaller place in a level of S3, with its own ground, models and scene |
 | Tick | One step of a cutscene |
 | VRAM | Video memory: 1024 × 512 values of 16 bits |
 | WAD | The archive `WAD.WAD` |

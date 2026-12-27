@@ -4,9 +4,9 @@ This reference describes the game data of all three games.
 
 | Short name | Game | Product code |
 |---|---|---|
-| Spyro 1 | Spyro the Dragon | SCUS-94228 |
-| Spyro 2 | Spyro 2: Ripto's Rage! | SCUS-94425 |
-| Spyro 3 | Spyro: Year of the Dragon | SCUS-94467 |
+| S1 | Spyro the Dragon | SCUS-94228 |
+| S2 | Spyro 2: Ripto's Rage! | SCUS-94425 |
+| S3 | Spyro: Year of the Dragon | SCUS-94467 |
 
 Review the [Conventions](01-conventions.md) and [Glossary](02-glossary.md) pages first.
 

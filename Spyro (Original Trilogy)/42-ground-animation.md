@@ -13,9 +13,9 @@ texture scroll, vertices, low vertices, colors and low colors. The list for the 
 | 0x01 | u8 | flags | Flags of the current step |
 | 0x02 | u8 | step | Current step |
 | 0x03 | u8 | time | Ticks to the next step |
-| 0x04 | u16 | ground_part | Spyro 1: part of the ground |
-| 0x04 | u8 | ground_part | Spyro 2 and 3: part of the ground |
-| 0x05 | u8 | first | Spyro 2 and 3: first vertex. 0 in color animations |
+| 0x04 | u16 | ground_part | S1: part of the ground |
+| 0x04 | u8 | ground_part | S2 and S3: part of the ground |
+| 0x05 | u8 | first | S2 and S3: first vertex. 0 in color animations |
 | 0x06 | u16 | frame_size | In bytes |
 | 0x08 | u32 | frames | Offset of the frames from the start of the animation: 12 + 8 × number of steps |
 | 0x0C | Step[] | | |
@@ -31,13 +31,13 @@ texture scroll, vertices, low vertices, colors and low colors. The list for the 
 | 0x04 | u8 | mix | 0: only `frame_a`. Else the part of `frame_b`, 256 = 1.0 |
 | 0x05 | u8 | frame_a | |
 | 0x06 | u8 | frame_b | |
-| 0x07 | u8 | hide | Spyro 1: 0. Spyro 2 and 3: not 0 in a vertex animation: this piece of the ground part is hidden in this step |
+| 0x07 | u8 | hide | S1: 0. S2 and S3: not 0 in a vertex animation: this piece of the ground part is hidden in this step |
 
 ### Frame
 
 | List | Contents |
 |---|---|
-| Vertices, low vertices | New values for `frame_size` / 4 vertices. The first is `first`, in Spyro 1 always 0 |
+| Vertices, low vertices | New values for `frame_size` / 4 vertices. The first is `first`, in S1 always 0 |
 | Low colors | `u8[3]` color, `u8` step. The target index increases by the step before the color is written. |
 | Colors | Near color and far color in the same form. The step of the near color is for both. |
 
@@ -59,8 +59,8 @@ This is the form of the lists of texture frames and texture scroll.
 | 0x03 | u8 | texture | Texture frames: the game copies the references of this texture to `texture` |
 | 0x03 | s8 | distance | Scroll: the game adds this to `position` (modulo 128) |
 
-Scroll moves the texture vertically: v = `position` / 2 for the near references, and `position` / 4 for the far references of Spyro 1 and for the first two
-references of Spyro 2 and Spyro 3. The lower half of a texture starts 32 below, modulo 64.
+Scroll moves the texture vertically: v = `position` / 2 for the near references, and `position` / 4 for the far references of S1 and for the first two
+references of S2 and S3. The lower half of a texture starts 32 below, modulo 64.
 
 ## Values
 

@@ -1,10 +1,10 @@
 # Visibility
 
 The visibility data tells which parts of the [ground](41-ground.md) and the [sky](43-sky.md) the game must draw for a position of the
-camera. Without data for a position, the game tests all parts. It is in the [level data](21-level-data.md), in Spyro 3 also in the
+camera. Without data for a position, the game tests all parts. It is in the [level data](21-level-data.md), in S3 also in the
 models.
 
-## Layout of Spyro 1
+## Layout of S1
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -18,7 +18,7 @@ models.
 A list is a series of `u8` numbers of parts. 0xFF ends the list. The [collision triangle](60-collision.md) below the camera has the
 number of the list.
 
-## Layout of Spyro 2 and Spyro 3
+## Layout of S2 and S3
 
 `ground_visibility` and `sky_visibility` have the same form: `u32 size`, then the root of a tree. A size of 8 or less means that there is
 no data.

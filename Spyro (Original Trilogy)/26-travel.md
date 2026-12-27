@@ -1,10 +1,10 @@
 # Travel scenes
 
-What Spyro 2 and Spyro 3 show while Spyro travels between two levels and the next level loads: the sky, and the gems that he collected.
+S2 and S3 show a travel scene while Spyro travels between two levels and the next level loads. It shows the sky, and the gems that he collected.
 
 ## Layout
 
-### Spyro 2
+### S2
 
 Entry 6 has 22 scenes of 0xA000 bytes. All offsets are from the start of the scene, except `gem` and `letters`.
 
@@ -14,12 +14,12 @@ Entry 6 has 22 scenes of 0xA000 bytes. All offsets are from the start of the sce
 | 0x04 | u32 | letters | Offset from byte 0x14. Static model, class 311: 14 parts, △ T O A L K B D E C H I P R. In the levels it has only the first 6. |
 | 0x08 | u32 | sky | [Sky](43-sky.md) without the size: background, count, offsets, parts |
 
-In front of each model are 20 bytes: 20, 20, 0, 20, 0. The game skips them. The two models are the same in all scenes. In Spyro 3, only the gem has these bytes.
+In front of each model are 20 bytes: 20, 20, 0, 20, 0. The game skips them. The two models are the same in all scenes. In S3, only the gem has these bytes.
 
 The text "△ TO TALK" above a character uses the first 6 letters. The other 8 are not used in this version of the game.
 The 13 letters are exactly those of TO TALK, PARLER, HABLAR, REDE and CHIEDI.
 
-### Spyro 3
+### S3
 
 Entry 97 has 28 scenes of 0xC000 bytes. All offsets are from the start of the scene, except `gem`.
 
@@ -35,7 +35,7 @@ Only the scenes 0, 7, 14 and 21 have the three animated models. In the others, a
 
 ## Values
 
-### Scenes of Spyro 2
+### Scenes of S2
 
 | [Level index](11-wad.md) | Scene |
 |---|---|
@@ -44,7 +44,7 @@ Only the scenes 0, 7, 14 and 21 have the three animated models. In the others, a
 | 22 to 26 | 17 to 21 |
 | Others: homeworlds, bosses, Dragon Shores | 0 |
 
-### Scenes of Spyro 3
+### Scenes of S3
 
 | [Level number](11-wad.md) | Scene |
 |---|---|
@@ -58,5 +58,5 @@ Only the scenes 0, 7, 14 and 21 have the three animated models. In the others, a
 
 - The sky is the same as in the level with that number or index.
 - From a homeworld, the game uses the scene of the level that Spyro goes to. From another level, it uses the scene of the level that he leaves.
-  Exception: level 50 of Spyro 3 counts as another level.
-- The gem of Spyro 2 and the models of Spyro 3 are the same as in the levels, except for the first two bytes of `sounds` of the gem.
+  Exception: level 50 of S3 counts as another level.
+- The gem of S2 and the models of S3 are the same as in the levels, except for the first two bytes of `sounds` of the gem.
