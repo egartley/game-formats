@@ -5,7 +5,9 @@ The characters are the baby dragons that come out of the eggs in S3. A level has
 
 ## Layout
 
-### Subfile 12 + i
+### Subfile
+
+Subfile `12 + i` belongs to the character `i`.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
@@ -14,7 +16,7 @@ The characters are the baby dragons that come out of the eggs in S3. A level has
 
 ## Rules
 
-- `i` is the number of the egg in the level. It is the first field of the [object data](55-objects.md#object-data) of the egg.
+- `i` is the number of the egg in the level. It is the first field of the [moby data](55-mobys.md#moby-data) of the egg.
 - The game loads the subfile when Spyro opens the egg: first `image`, then `model` at the same place in memory.
 - All textures of the model are inside `image`.
 

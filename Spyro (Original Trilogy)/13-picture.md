@@ -12,15 +12,15 @@ All header fields are **big-endian**.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u32 | width | In pixels |
-| 0x04 | u32 | height | In pixels |
+| 0x00 | u32 | width | Width of the picture in pixels |
+| 0x04 | u32 | height | Height of the picture in pixels |
 | 0x08 | u32 | zero_08 | 0 in all files |
 | 0x0C | u32 | zero_0C | 0 in all files |
-| 0x10 | u32 | colors | 0x100: 256 colors. 0x8000: 16 bits for each pixel. |
+| 0x10 | u32 | colors | 0x100 if the picture has a palette of 256 colors, 0x8000 if each pixel is a 16-bit color |
 | 0x14 | u32 | zero_14 | 0 in all files |
-| 0x18 | u32 | unknown_18 | 0xFFFFFFFF in all files. Not used. |
-| 0x1C | u16[256] | palette | Only if `colors` is 0x100 |
-| | u8[] or u16[] | pixels | `width × height` pixels, from left to right and from top to bottom |
+| 0x18 | u32 | unknown_18 | 0xFFFFFFFF in all files. The game does not read the header, so it does not use this field. |
+| 0x1C | u16[256] | palette | The 256 colors. Only if `colors` is 0x100 |
+| | u8[] or u16[] | pixels | `width × height` pixels: `u8` indexes into the palette, or `u16` colors. The order is from left to right and from top to bottom |
 
 The palette and the pixels are little-endian.
 
@@ -33,19 +33,19 @@ These entries have no header. The size is in the code.
 | Game | Entry | Pictures | Size | Description |
 |---|---|---|---|---|
 | S1 | 2 | 1 | 512 × 256 | Title graphics, copied to VRAM at x = 512, y = 0 |
-| S2 | 5 | 32 | 256 × 96 | Atlas pages, copied to VRAM at x = 512, y = 128 |
+| S2 | 5 | 32 | 256 × 96 | Pages of the guidebook in the pause menu, copied to VRAM at x = 512, y = 128 |
 | S2 | 7 | 1 | 512 × 216 | "Game over", copied to VRAM at x = 512, y = 0 |
 | S2 | 7, offset 0x36000 | 1 | 256 × 16 | "Press start", copied to VRAM at x = 512, y = 256 |
 | S2 | 9 | 18 | 384 × 120 | Loading screens |
 | S2 | 11 | 1 | 256 × 256 | Epilogue graphics, copied to VRAM at x = 512, y = 0 |
 
-The sizes are in 16-bit values. The atlas and title pictures contain images with 16 or 256 colors and their palettes.
+The sizes are in 16-bit values. The guidebook and title pictures contain images with 16 or 256 colors and their palettes.
 
 ### Logo pictures
 
-The pictures that S2 and S3 show at the start. All are 512 pixels wide, and the game puts the middle row at `y` of the screen.
+S2 and S3 show these pictures at the start. All are 512 pixels wide. The column "Middle" has the y on the screen where the game puts the middle row.
 
-| Picture | S2, entry 4 | S3 | Rows | y |
+| Picture | S2, entry 4 | S3 | Rows | Middle |
 |---|---|---|---|---|
 | Sony | Offset 0x0000 | Entry 3 | 32 | 120 |
 | Universal | Offset 0x2000 | Entry 4 | 96 | 88 |

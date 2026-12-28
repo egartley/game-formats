@@ -5,8 +5,8 @@ The character Spyro has his own model format, because his head (in S1 also a thi
 
 ## Layout
 
-The model has the header of an [animated model](51-animated-models.md): number of animations, sounds, `data`, offsets of the animations. Many
-offsets are 0xFFFFFFFF: these animations are in the levels. The faces and the colors are the same for all animations.
+The model has the header of an [animated model](51-animated-models.md): number of animations, sounds, `data`, offsets of the animations. The
+offset of an animation is 0xFFFFFFFF if the animation is not here but in the levels. The faces and the colors are the same for all animations.
 
 ### Animations in a level
 
@@ -15,27 +15,27 @@ They are the item with index 0 in the [model table](20-level.md) of the level. T
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | s32 | number | Number of the animation |
-| 0x04 | u32 | size | |
-| 0x08 | u8[size] | animation | |
+| 0x04 | u32 | size | Size of `animation` in bytes |
+| 0x08 | u8[size] | animation | The animation, in the format below |
 
 ### Animation of S1
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u16 | frames | |
-| 0x02 | u16 | colors | |
+| 0x00 | u16 | frames | Number of frames |
+| 0x02 | u16 | colors | Number of colors |
 | 0x04 | u8 | spyro | 1 |
 | 0x05 | u8[3] | zero_05 | 0 |
 | 0x08 | u8 | body_end | Number of vertices of the body |
 | 0x09 | u8 | part_2_end | Number of the vertex behind part 2 |
 | 0x0A | u8 | part_3_end | Number of all vertices |
-| 0x0B | u8 | depth_shift | |
+| 0x0B | u8 | depth_shift | Accuracy of the sort order |
 | 0x0C | u32 | zero_0C | 0 |
 | 0x10 | u32 | steps | Offset of the steps |
-| 0x14 | u32 | faces | From `data` of the shared model |
-| 0x18 | u32 | color_table | From `data` of the shared model |
+| 0x14 | u32 | faces | Offset of the faces from `data` of the shared model |
+| 0x18 | u32 | color_table | Offset of the colors from `data` of the shared model |
 | 0x1C | u32[2] | zero_1C | 0 |
-| 0x24 | u32[frames] | frames | Bits 0 to 20: offset. Bits 21, 22, 23: the first vertex of part 1, 2, 3 uses a value |
+| 0x24 | u32[frames] | frames | Bits 0 to 20 are the offset of the frame. Bits 21, 22 and 23 are for the parts 1, 2 and 3: 1 if the first vertex of the part uses a value, 0 if it uses a byte |
 
 The offsets of the steps and of the frames are from `data` in the shared model, and from the end of the header (0x24 + 4 × `frames`) in a level.
 
@@ -52,20 +52,20 @@ The offsets of the steps and of the frames are from `data` in the shared model, 
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u8 | frames | |
-| 0x01 | u8 | colors | |
+| 0x00 | u8 | frames | Number of frames |
+| 0x01 | u8 | colors | Number of colors |
 | 0x02 | u8 | body | Number of vertices of the body |
 | 0x03 | u8 | high | Number of all vertices. The others are the head. |
-| 0x04 | u32 | steps | From `data`. In a level: not used, the steps are behind the frames. |
-| 0x08 | u32 | faces | From `data` of the shared model |
-| 0x0C | u32 | color_table | From `data` of the shared model |
-| 0x10 | u32 | streams | From `data`. In a level: from the steps. |
-| 0x14 | Frame[frames] | | 20 bytes each |
+| 0x04 | u32 | steps | Offset of the steps from `data`. In a level the steps are directly behind the frames instead |
+| 0x08 | u32 | faces | Offset of the faces from `data` of the shared model |
+| 0x0C | u32 | color_table | Offset of the colors from `data` of the shared model |
+| 0x10 | u32 | streams | Offset of the vertices of all frames, from `data`. In a level it is from the steps |
+| 0x14 | Frame[frames] | | 20 bytes for each frame, see the next table |
 
 | Offset of the frame | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | u16 | offset | Of the values of the body, from `streams` |
-| 0x02 | u16 | flags | 1, 2: the first vertex of the body, of the head uses a value |
+| 0x02 | u16 | flags | Flag 1 if the first vertex of the body uses a value, flag 2 if the first vertex of the head uses a value |
 | 0x04 | u32 | offsets | From the values of the body: bits 0 to 9 values of the head, 10 to 19 bytes of the body, 20 to 29 bytes of the head |
 | 0x08 | u32 | joint | Position of the head in the body, same form as in S1 |
 | 0x0C | u8[8] | shadow | See [Shadow](#shadow) |
@@ -98,7 +98,8 @@ The shadow of Spyro is a flat shape around his origin. `shadow` has its radius i
 
 - The game mixes the radii of two frames in the same way as the vertices.
 - The shape has 16 points. Between two directions is a point with the average of the two radii.
-- In one state of the game all radii are × 3/4.
+- The game tests the ground at 8 points around Spyro, one point after the other. If the ground at one of them is too far above or below his feet, for
+  example at an edge, all radii are × 3/4.
 - The radii are a little smaller than the body: on average 0.9 of the distance of the farthest vertex to the front and to the back.
 
 ## Rules

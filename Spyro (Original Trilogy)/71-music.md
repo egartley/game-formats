@@ -13,7 +13,8 @@ The tables are in the executable, in the overlays and in the scenes.
 
 ### Music track, S1
 
-Track t is channel t % 8 of the file `PETEXA0.STR` + t / 8. It starts at the start of the file. The table has only the length (u32, in sectors).
+Each of the files `PETEXA0.STR` to `PETEXA5.STR` has 8 tracks. Track `t` is channel `t % 8` of the file with the number `t / 8`, without the fraction. It starts
+at the start of the file. The table has only the length of each track (u32, in sectors).
 A second table has the first sector of each file on the disc.
 
 ### Music track, S2 and S3 (8 bytes)
@@ -21,28 +22,28 @@ A second table has the first sector of each file on the disc.
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | u32 | sector | First sector in `SPEECH.STR` |
-| 0x04 | u16 | length | In sectors |
-| 0x06 | u16 | channel | |
+| 0x04 | u16 | length | Length in sectors |
+| 0x06 | u16 | channel | Number of the XA channel |
 
 ### Speech, S2 (8 bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | s16 | channel | |
-| 0x02 | u16 | length | In sectors |
+| 0x00 | s16 | channel | Number of the XA channel |
+| 0x02 | u16 | length | Length in sectors |
 | 0x04 | u32 | sector | First sector in `SPEECH.STR` |
 
-A text of an object uses a record if byte 1 of the text is 0x28. Byte 2 is then the number of the record + 1.
+A [text](57-dialogue.md#commands) of a moby uses a record if its first command, at byte 1, is 0x28. Byte 2 is then the number of the record + 1.
 
 ### Speech, S3 (12 bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u8 | speaker | Byte 0 of the object data. 0xFF: end of the table |
-| 0x01 | u8 | text | Number of the text: byte 2 of the object data |
-| 0x02 | s16 | channel | |
-| 0x04 | u16 | length | In sectors |
-| 0x06 | u16 | | 0 |
+| 0x00 | u8 | speaker | `speaker` of the [dialogue](57-dialogue.md) of the moby. 0xFF ends the table |
+| 0x01 | u8 | text | Number of the text: `current` of the dialogue |
+| 0x02 | s16 | channel | Number of the XA channel |
+| 0x04 | u16 | length | Length in sectors |
+| 0x06 | u16 | zero | Always 0 |
 | 0x08 | u32 | sector | First sector in `SPEECH.STR` |
 
 ## Rules

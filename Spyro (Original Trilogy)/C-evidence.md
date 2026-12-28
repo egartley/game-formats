@@ -1,7 +1,7 @@
 # Appendix C: Evidence
 
 Load address of all executables: 0x80010000. File offset = address − 0x80010000 + 0x800.
-Addresses marked "entry n" are in an [overlay](12-overlay.md) at its load address.
+A number in parentheses after an address is the entry of the [overlay](12-overlay.md) that contains the address.
 
 ## Disc
 
@@ -10,6 +10,9 @@ Addresses marked "entry n" are in an [overlay](12-overlay.md) at its load addres
 | The two copies of the XA subheader are the same | 458625 of 458625 sectors in 8 files |
 | Size of the `.STR` files is a multiple of 2336 | 8 of 8 files |
 | All sectors of a `.TRD` file are the same | 2 of 2 files |
+| All bytes of `3MN_BLNK.DAT` are 0 | 1 of 1 file |
+| S1: `submode` 0xE4 is in the last audio sector of each channel | 48 of 48 channels in 6 files |
+| S2 and S3: `submode` 0xE4 is only in the last sector of `SPEECH.STR` | 2 of 2 files |
 | Stereo sectors of `SPEECH.STR` without a track have channel 255 and the same silent data | 1947 of 1947, 2336 of 2336 |
 
 | Demo of another game | S1 | S2 | S3 |
@@ -68,13 +71,14 @@ In S2 and S3, 1947 and 2336 stereo sectors do not belong to a track. See Disc.
 | Subject | S1 | S2 | S3 |
 |---|---|---|---|
 | Start code, contains the load address | 0x8005B8E0 | 0x8005478C | 0x80059444 |
-| Decryption | | | 0x8002CA50, state 12 |
+| Decryption | | | 0x8002CA50, state 12. It tests the word at 0x08 and that the level number is below 60 |
 
 | Check | Result |
 |---|---|
 | Calls between the first and the last return are in the executable or in the overlay | 13195 of 13195 in 130 overlays |
 | The word `id` is different in all overlays of a game | 3 of 3 games |
 | Decrypted overlay contains function returns | 37 of 37 |
+| Word at 0x08 of an encrypted overlay is not 0, all bytes behind `end` are 0 | 37 of 37 |
 | Entry 15 of S2 is the same as the memory of the running game | 18944 of 18944 words |
 | Entry 99 of S3, decrypted, is the same as the memory of the running game | 25088 of 25088 words, in two different states of the game |
 
@@ -82,6 +86,7 @@ In S2 and S3, 1947 and 2336 stereo sectors do not belong to a track. See Disc.
 
 | Subject | Address (S3) |
 |---|---|
+| Effects of the wrong checksums | In the code of the class. Eggs, hits and flags: see the addresses below |
 | Checks at the start of the game | 0x8002AB38 |
 | One byte of the checksum | 0x8002AAFC |
 | Checks of the title | 0x80074DEC (entry 2), the checksums at 0x8007543C to 0x800755B4 |
@@ -94,13 +99,13 @@ In S2 and S3, 1947 and 2336 stereo sectors do not belong to a track. See Disc.
 | Flag for Zoe | 0x800715B3, set by class 252 (0x8007F630, entry 101), read by class 272 (0x800782EC, entry 99) |
 | Function that opens the menus | 0x8005663C. Class 575 writes `jr $ra` over it. |
 | Eggs of each level index | 0x80070300, one bit for each egg |
-| Collected objects of each level index | 0x80071AB0, 0x20 bytes for each level |
+| Collected mobys of each level index | 0x80071AB0, 0x20 bytes for each level |
 | Hits of Sparx | 0x80065834, 0x8006580C |
 | Second level check: pointer, checksum | 0x8006C54C, 0x8006C774. Set at 0x8002D02C and 0x8002D020 |
 | Flag: do not subtract the payments | 0x80071573. Read at 0x80079090 (entry 2), set at 0x80081B44 (entry 123), 0x80085B78 (139) and 0x80082180 (161), cleared with its block at 0x80078A64 (entry 2) |
 | Lowest height | Table 0x800676E8, used at 0x8003EAFC. Loss of a life: 0x800498C0 |
 | Change of the lowest height | 0x80081428 (entry 105), 0x80081A40 (entry 137). The loop writes 40 times to the first value, so only Sunrise Spring changes |
-| State of Spyro | 0x80070378: 3 falls, 7 hit, 8 no health, 10 at the surface of water, 11 and 12 under water |
+| State of Spyro | 0x80070378. The values: 3 if he falls, 7 if he is hit, 8 if he has no health, 10 at the surface of water, 11 and 12 under water |
 
 The part checks use the polynomial shifted by 16 bits. Some of their pointers are 0x1C4F to 0x80AD too low.
 
@@ -113,6 +118,7 @@ The part checks use the polynomial shifted by 16 bits. Some of their pointers ar
 | Instructions that write the pointer or the checksum of the second level check | 2, both in the level loader |
 | The pointer in the memory of the running game is still the start value | 2 of 2, 3539 and 1185 frames after the level started |
 | Instructions that use the polynomial, in all three forms | S1: 0, S2: 0, S3: 65. All belong to the checks above. |
+| Programs with the text "MODIFIED" of the console check | S1: 0, S2: 0, S3: 1 (entry 2) |
 
 Travel menu: 0x8005663C, kind 1. The flags of Midday Garden and Evening Lake are 0x80071586 and 0x80071587. The flying speeds are at 0x8006763C, 0x80067640 and 0x80067644,
 read for example at 0x80089600 (entry 105).
@@ -124,7 +130,7 @@ The effects of a wrong checksum come from the code. They were not tested in the 
 | Subject | Address |
 |---|---|
 | Compressed picture (S1) | 0x80017F24 |
-| Atlas pages (S2) | 0x8004DE1C |
+| Pages of the guidebook (S2, entry 5) | 0x8004DE1C |
 | Loading screens (S2) | 0x80019364 |
 | Epilogue graphics (S2, entry 10) | 0x8006D470 |
 | Logo pictures: decompress | 0x8001C454 (S2), 0x8004F820 (S3) |
@@ -137,11 +143,15 @@ The effects of a wrong checksum come from the code. They were not tested in the 
 | Check | Result |
 |---|---|
 | Pictures with a header fill the entry exactly | 30 of 30 entries |
+| The three `zero` fields and the bytes behind the pixels are 0 | 257 of 257 pictures |
+| Raw pictures of S1 and S2 have the size in the table | 6 of 6 entries |
 | Compressed picture ends inside the output, and the rest of the input is 0 | 1 of 1 |
 | Logo pictures have the size that the code expects, and the rest of the input is 0 | 8 of 8 |
 
 The logo pictures, the game over picture and the Japanese font were also inspected as pictures. No instruction of S2 uses the address of
 entry 3 in the table of the WAD.
+The overlay of entry 179 has the texts of the atlas and the epilogue, and its function 0x80075CA8 shows the pictures of entry 182 (inspected as pictures). The overlay of entry 180 has the
+texts of the memory card.
 The functions for the pictures with a header copy the data from 0x1C (and 0x21C behind the palette) with a fixed size. None of them reads the header.
 
 ## Level
@@ -152,6 +162,9 @@ The functions for the pictures with a header copy the data from 0x1C (and 0x21C 
 | Load a level of the credits | 0x8007AB00 (entry 82) | 0x8006D96C (entry 8) | 0x80074BA0 (entry 183) |
 | Load the title, intro and endings | 0x80014564 | | |
 | Load a dragon cutscene | 0x80014B70 | | |
+| Play it: clock and end; camera and places of the models | 0x800331AC, 0x8007ABAC (3); 0x8002BFE0 | | |
+| Such a scene: `camera` + 24 × `camera_count` = first `places`, only zeros behind `end` | 4 of 4 | | |
+| Such a scene: number of places = number of frames of the model | 39 of 39 | | |
 | Load a sublevel | | | 0x80052A84 |
 | Load a character (subfiles 12 to 17) | | | 0x80039974 |
 | Read the level data | 0x80012D58 | 0x8006FA98 (entry 2) | 0x800795BC (entry 70) |
@@ -171,6 +184,15 @@ The functions for the pictures with a header copy the data from 0x1C (and 0x21C 
 | Last class of the model list is 0 | 42 of 42 levels of S2, 58 of 58 of S3 |
 | Size of the free space for characters = size of the largest of subfiles 12 to 17 | 57 of 57 levels of S3 |
 | All numbers in the visibility lists are parts of the ground or the sky | 1454 of 1454 lists |
+| Models of the credits levels at index 0 are valid (entries 93 of S1, 188 of S2, 184 of S3), every byte that is not 0 has a meaning | 4 of 4 models |
+| Subfile 0 has 0x80000 bytes or more, except in the credits | 137 of 137 levels |
+| An image without a size has 0 in the first four fields and −1 in `pixels` | 68 of 95 images; the other 27 have pixels |
+| Camera of the credits, S1: `size` = 12 + 24 × `count` | 20 of 20 levels |
+| Camera of the credits, S2 and S3: `size` = 12 + 12 × number of steps. The number of steps is `count` in 6 levels of S2, `count` + 1 in 4 levels of S2 and 12 of S3 | 22 of 22 levels |
+
+The credits play the camera at 0x8007AE90 (S1, entry 82), 0x8006D96C (S2, entry 8) and 0x80074BA0 (S3, entry 183).
+The loaders of the credits read 0x60000 bytes and copy them to 512 × 384 values at x = 512, also in the first credits level: 0x8007AB80 (S1, entry 82), 0x8006D96C (S2, entry 8), 0x80074BA0 (S3, entry 183).
+The game tests the size of an image at 0x8002B31C (S3).
 
 ## Small sections
 
@@ -179,6 +201,7 @@ The functions for the pictures with a header copy the data from 0x1C (and 0x21C 
 | Move a group of ground parts | | 0x8003C310 | 0x800865F4 (entry 105) |
 | Address of `effects`, only written | | 0x800673F0 | 0x8006D064, copy 0x80071974 |
 | Mix the water color | | 0x80013A14 | 0x8001D274 |
+| Header textures of S1: the loader copies 0x10, 0x18 and 0x28, but not 0x20 | 0x80013B88 | | |
 | Camera below the water | | | 0x80013084 |
 | Angles of the camera: around the view axis 0x8006E03C, up or down 0x8006E03E, around the vertical axis 0x8006E040 | | | 0x80012168, 0x80012B34 |
 | Start a camera path, step it | | | 0x80013CC4, 0x800144B4 |
@@ -187,7 +210,7 @@ The functions for the pictures with a header copy the data from 0x1C (and 0x21C 
 | Show the controls | | | 0x80020790 |
 | Find a kind of screen picture, step it, draw it | | | 0x80027934, 0x80028378, 0x800289C8 |
 | Frame, digits | | | 0x8001FD00, 0x800291B8 |
-| Grid of objects | 0x800529CC | | |
+| Grid of mobys | 0x800529CC | | |
 | Number of the character for the controls: 6 submarine, 7 Sparx | | | 0x800473E4 |
 | Header textures: flame | 0x80058D64 | 0x80048F54 | 0x8002D314 |
 | Header textures: shadow | 0x80059F8C | 0x80049A4C | 0x8002DE1C |
@@ -215,6 +238,9 @@ The functions for the pictures with a header copy the data from 0x1C (and 0x21C 
 | Screen pictures are in `screen_textures` | | | 1383 of 1383 |
 | Screen textures have the second corner behind the first | | | 5336 of 5337 |
 | Grid has only zeros | 35 of 35 | | |
+| `kind` is −1 in the character records without a subfile | | | 306 of 306 |
+| `play` is 0 to 3 | | | 1383 of 1383 |
+| Word at 0x0C of the scene header: only the byte 0x0E is read | 0x800137A8 | 0x8001CAA0 | 0x8002BAEC |
 | Steps of a demo have status 0 and type 0x73 | | 4029 of 4029 | 5099 of 5099 |
 | Levels with a demo are those of the list | 4 of 4 | 6 of 6 | 7 of 7 |
 | `water`: same `value` and `size` at the same place in all parts | | 9124 of 9237 | 9682 of 9700 |
@@ -254,7 +280,19 @@ The models were also inspected in pictures.
 | Step the ground animations | 0x8002A6FC | 0x800225F8 | 0x80020E74 |
 | Set the first step | 0x8002B4AC | 0x800231F4 | 0x80021A70 |
 
-S3 was compared with S2 at the selection of parts, the vertices and the masks of the face words. They are the same there.
+All these functions of S3 have the same instructions as those of S2. Only addresses, and the place of a few instructions that load them, are different.
+
+| Fact | Address |
+|---|---|
+| S1: limit of the high faces, 0x8000 = 16 × 0x800 ground units. The only code that writes it | 0x80012CC4 |
+| Depth of a part | S1 0x80025B60, S2 0x80023DDC |
+| Depth of a low face | S1 0x80026458, S2 0x80028CD0 |
+| Depth of a high face, division | S1 0x80026CFC, S2 0x80024B88 |
+| Depth and colors of a face with flag 1000 | S2 0x80025878, 0x80025918 |
+| `near_colors` and `far_colors` | S1 0x80026DE0, S2 0x80024C80 |
+| `sort` of low quads and triangles | S1 0x80026504, 0x800266BC; S2 0x80028F48, 0x80029084 |
+| Extra triangles at a neighbor that is not divided | S1 0x80027BE4, S2 0x800262B4 |
+| Number of the animation in `animations` | S1 0x80025BC4, S2 0x80023E98 |
 
 | Check | S1 | S2 | S3 |
 |---|---|---|---|
@@ -268,6 +306,19 @@ S3 was compared with S2 at the selection of parts, the vertices and the masks of
 | Texture section has 184 or 48 bytes for each texture | 59 of 59 | 51 of 51 | 69 of 69 |
 | Texture references are squares of 16 or 32 texels | 75946 of 75946 | 19722 of 19722 | 23790 of 23790 |
 | Frames of a vertex or color animation fill it exactly | 739 of 739 | 577 of 577 | 742 of 742 |
+
+The part of S3 with a vertex outside its sphere is part 63 of entry 46. Its word at 0x04 is 0x5BC9. With the radius 0x1BC9, all vertices are inside.
+
+| Check | S1 | S2 | S3 |
+|---|---|---|---|
+| `options` | 0 in 9271 | 0, 128; 2 or 3 in 150 parts, all with flag 8000 | 0, 128 |
+| Bits 0 to 4 of the first word of a low face | 0, or 31 in 222 faces, all in parts with flag 8000 | | |
+| Bits of the low faces without a meaning are 0 | 120418 of 120418 | 130007 of 130007 | 219278 of 219278 |
+| Bits of the high triangles without a meaning are 0 | 43765 of 43765 | 46950 of 46950 | 56843 of 56843 |
+| Triangles: byte 0x04 is the same as byte 0x05 (S1), bit 0 of it is 0 (S2 and S3) | 43765 of 43765 | 46950 of 46950 | 56843 of 56843 |
+| Byte 3 of a color is 0 | 866487 of 866487 | 823008 of 823008 | 1200482 of 1200482 |
+| Parts with flag 1000 and faces: all `near_colors` are the same | | 270 of 270 | 254 of 254 |
+| Faces in these parts: both sides are visible | | 8647 of 8647 | 8820 of 8820 |
 
 Neighbors without the same edge in the file:
 
@@ -290,6 +341,18 @@ a vertex animation, 17 others with steep faces, 15 flat). Outside the credits le
 116, 118 and 138. All their 421 faces have ground below them. Of the parts with flag 1000, 64 of 259 (S2) and 72 of 250 (S3) have ground below all faces.
 
 The order of the texture parts comes from a comparison of the pixels with the whole texture, in a sample of levels of each game.
+
+Bits 12 to 15 of `page`:
+
+| Subject | S1 | S2 | S3 |
+|---|---|---|---|
+| Order of the corners of a divided face | 0x80027E9C, 0x8002845C, 0x80029290 | 0x80026554, 0x80026B54 | 0x80024D18, 0x80025318 |
+| Table: 8 bytes for each value | 0x8006D058, 16 values (bits 12 to 15) | 0x80062040, 8 values | 0x80065D08, 8 values |
+
+- S1: bit 15 is 1 in all squares of 32 texels and 0 in all squares of 16 texels (75946 of 75946). `v1` is the same as `v0` in all of them. 1286 references have a value in bits 12 to 14.
+- S2 and S3: bit 15 is the same in all six references of a texture (3287 of 3287, 3965 of 3965).
+- The pixels of the parts were compared with the whole texture for all eight ways to turn them. Where the result was clear, the best way was the one of the table: values 1, 2, 3, 5, 6 and 7. Value 4 has
+  too few parts for a comparison, so it comes from the table.
 
 ## Sky, portals and visibility
 
@@ -316,7 +379,7 @@ The code of S3 that draws the sky, draws the view and reads the visibility data 
 | Portal ends at the next one (S3: or before it) | 29 of 29 | 69 of 69 | 71 of 71 |
 | Meshes of the views have valid numbers | | 138 of 138 | 142 of 142 |
 | The view is the same as in the level with the number `level` | 29 of 29 | 31 of 31 | 35 of 35 |
-| `path` is an object of class 398 | 29 of 29 | | |
+| `path` is a moby of class 398 | 29 of 29 | | |
 | Nodes fill the visibility trees | | 45 of 45 | 83 of 83 |
 | Part numbers in the trees are valid | | 45 of 45 | 83 of 83 |
 | The ground part of a collision triangle is visible from its position, if the tree has the cell | | 98629 of 98641 | 125844 of 125918 |
@@ -325,6 +388,16 @@ Data behind the views of S3: 23 of the 26 different views have it, together 2669
 7717 pairs of vertices look like a face). 8 of the 23 views have the length of the view of level 15 (6604 bytes): levels 16, 21, 23, 25, 26, 32, 33 and 34. Their data is
 the same as the view of level 15 at the same offset: all bytes in 6 of them, all except the first 8 (33) and 128 (32) in the others. In the other 15 views, the largest vertex number is
 larger than or the same as in the new view, and the old faces are not in the new view (up to 2 are). The bytes were not found in another view.
+
+Portals, more facts:
+
+| Fact | Address or check |
+|---|---|
+| S1: distance to `points[0]`, colors at 0x3000 and 0x4000, levels 40 and 42 | 0x80050BD0, 0x8001364C |
+| S1: `path` below 0 | 0x80056F64. 0 of 29 portals |
+| S2: distance, 0x540 below point 2, light color | 0x8004C66C |
+| Point 2 is the highest | S2 39 of 39, S3 33 of 36 (2 in entry 58, 1 in entry 61) |
+| `two_sided` is 0 or 1 | S2 69 of 69, S3 71 of 71 |
 
 8 portals of S2 and 1 of S3 are not in the comparison of the views, because their level (a speedway) has no view of its own.
 
@@ -342,13 +415,17 @@ larger than or the same as in the new view, and the old faces are not in the new
 | Effect of the surface types on Spyro | 0x80056F64 | 0x8002AAFC | 0x8003FD58 |
 | Sound of the surface | | 0x80035D38 | 0x8004CCA0 |
 | Type of the surface | 0x80057380 | 0x8002B078 | 0x80040954 |
+| Type 7 in entry 156 (level number 42): no effect if the value is 0 | | | 0x8003FD58 |
+| Type 2 in entry 104 (level number 13): bit 2 of 0x80070300 (eggs of the level) or of 0x8006C7B4 | | | 0x8003FD58 |
+| Slippery slope: 0x8006A13C counts 1/60 second, limit 0x10 | | 0x8006E2FC (45), 0x8006F3DC (21) | |
+| Lowest height: 0x8007037C adds 1 for each step (0x8004BDF0), limit 90 | | | 0x8003EAFC |
 | Ladder: search for the types 8 and 12 | | 0x8002D328 | 0x80043194 |
 | Mirror image on ice | | 0x8002A4C8, 0x8004C534 | 0x8003F194, 0x8001EC5C |
 | Supercharge slope | 0x80040F68, 0x8003EA68 | | |
 | Set the state of Spyro. States of S2: 9 ice, 0x31 slippery slope, 0x3D supercharge, 0x1B high jump | 0x8003EA68 | 0x800351D8 | 0x8004BEF8 |
-| State code of a level, for example slippery slope (entry 45), ice (entry 21), ramp (entry 29), skateboard (entry 101) | | 0x8006E2FC, 0x8006F3DC, 0x8006EF64 | 0x8008E030, 0x8008F910 |
+| State code of a level, for example slippery slope, ice, ramp (S2), skateboard (S3) | | 0x8006E2FC (45), 0x8006F3DC (21), 0x8006EF64 (29) | 0x8008E030, 0x8008F910 (101) |
 | Powers with a time limit | | 0x80031EAC | 0x800489CC |
-| Object is visible with its ground part | | 0x8004399C | 0x800305BC |
+| Moby is visible with its ground part | | 0x8004399C | 0x800305BC |
 | Move the moving part | | 0x8004BE20 | |
 | Step the collision animations | 0x8002A6FC | 0x800225F8 | 0x80020E74 |
 
@@ -364,6 +441,8 @@ larger than or the same as in the new view, and the old faces are not in the new
 | Size of a surface is that of its type | 112 of 112 | 100 of 100 | 146 of 146 |
 | Ground part number is valid | | 133091 of 133091 | 171996 of 171996 |
 | Triangle with the water flag and a ground part number: the ground part has flag 1000 | | 17992 of 18084 | 14989 of 15961 |
+| Parts with flag 1000 that are not flat (more than 1 unit) | | 24 of 259 | 6 of 251 |
+| Triangles that move or have an animation, without the water flag, in a part with flag 1000 | | Entries 26 and 40 | Entry 118 |
 | Triangle without the water flag: the ground part does not have flag 1000 | | 101541 of 101541 | 147939 of 147939 |
 | Textures whose triangles all have, or all do not have, the water flag | | 769 of 770 | 1259 of 1259 |
 | Visibility list exists or is 0xFF | 34 of 35 | | |
@@ -396,34 +475,39 @@ Triangles that move or have an animation are not in the checks of cells, corners
 |---|---|---|---|
 | Table of the models by class, in memory | 0x80076378 | 0x80068C94 | 0x8006EE2C |
 | Load the shared models | 0x8005B7D8 | | 0x8002B5EC |
-| Select the visible objects, turn them | 0x8001F158 | 0x80043858 | 0x80030478 |
+| Select the visible mobys, turn them | 0x8001F158 | 0x80043858 | 0x80030478 |
 | Draw animated models | 0x8001F798, 0x80020F34 (shine) | 0x80044504 | 0x80031124 |
 | Draw static models | 0x80022A2C | 0x80046FD8 | 0x80033C5C |
 | Draw Spyro | 0x80023AC4 | 0x80041DBC | 0x8003CDA0 |
 | Draw the shadow of Spyro | 0x80059BC4 (inside) | 0x800496F0 (inside) | 0x8002D9BC |
 | Directions of the shadow: 16 pairs (z, x), 4096 = 1 | 0x8006E268 | 0x800632CC | 0x80068C0C |
 | Step the animations | 0x800522C0 | | 0x80055854 |
-| Collision of objects: triangles | 0x8004AE38 | 0x8003CE94 | 0x80018368 |
-| Collision of objects: shapes | 0x8004E3C8 | | 0x8001AD60 |
+| Collision of mobys: triangles | 0x8004AE38 | 0x8003CE94 | 0x80018368 |
+| Collision of mobys: shapes | 0x8004E3C8 | | 0x8001AD60 |
 | Corrections of the vertex steps | 0x8006D614 | 0x80062674 | 0x80066274 |
 | Color pairs | 0x8006E44C | 0x80064440 | 0x80066998 |
+| Materials | 0x8006E3D8, 24 of them | | |
+| Light of static models | 0x800770C8. Set by 0x80058C7C, turned by 0x80058CC0 | 0x80047010 | 0x80033C94 |
+| Light of draw mode 2 | | 0x800455E0 | 0x80032200 |
+| `time` + progress in the frame / 2 | | 0x800416A0 | 0x80055E84 |
+| Ground at 8 points for the shadow of Spyro | 0x80049FAC | 0x8002F7A8 | 0x800458F8 |
 | Reflection texture in memory | 0x800756F0 | 0x80066ED8 | 0x8006C4F4 |
 | Draw mode "water" | | | 0x80032AB8 |
 | Cutscene: header, chunk, movement | | 0x800739E0, 0x80073C64, 0x8007490C (entry 2) | |
 | Dragon cutscene | 0x80014B70 | | |
 
-The code of S3 that selects objects and draws static models and Spyro is the same as in S2, except for addresses. The code for animated models
+The code of S3 that selects mobys and draws static models and Spyro is the same as in S2, except for addresses. The code for animated models
 differs only in draw mode 0. The three tables of corrections are the same, and the color pairs of S2 and S3 are the same.
 
 | Check | S1 | S2 | S3 |
 |---|---|---|---|
-| Models where every byte that is not 0 has a known meaning | 1622 of 1622 | 1865 of 1873 | 2534 of 2534 |
-| Frames decoded, streams end where the format says | 66651 | 207851 | 105121 |
-| Vertex numbers of the faces are valid | 631974 of 631974 | 2751031 of 2751031 | 1856502 of 1856502 |
-| Color numbers are valid | 627890 of 627890 | 2713193 of 2713193 | 1775755 of 1775755 |
-| A patched face list has the same faces and vertices | 1854 of 1854 | 1189 of 1189 | 316 of 316 |
-| `radius` covers all vertices | 2878 of 2878 | 16840 of 16840 | 10398 of 10398 |
-| A sound of a frame is in `sounds` | 66646 of 66651 | 207851 of 207851 | 105119 of 105121 |
+| Models where every byte that is not 0 has a known meaning | 1624 of 1624 | 1866 of 1874 | 2535 of 2535 |
+| Frames decoded, streams end where the format says | 66669 | 207851 | 105121 |
+| Vertex numbers of the faces are valid | 632900 of 632900 | 2752509 of 2752509 | 1857980 of 1857980 |
+| Color numbers are valid | 628816 of 628816 | 2713193 of 2713193 | 1775755 of 1775755 |
+| A patched face list has the same faces and vertices | 1861 of 1861 | 1189 of 1189 | 316 of 316 |
+| `radius` covers all vertices | 2880 of 2880 | 16840 of 16840 | 10398 of 10398 |
+| A sound of a frame is in `sounds` | 66664 of 66669 | 207851 of 207851 | 105119 of 105121 |
 | Triangles of collision models have valid vertices | 2904 of 2904 | 4016 of 4016 | 6185 of 6185 |
 | Vertices of a collision model do not depend on others, in frames that use it | 873 of 873 | 2623 of 2644 | 6662 of 6871 |
 | Animations of Spyro in the levels fill their block | 181 of 181 | 321 of 321 | 292 of 292 |
@@ -431,25 +515,42 @@ differs only in draw mode 0. The three tables of corrections are the same, and t
 | Shadow of Spyro, front and back: correlation with the farthest vertex, all frames | 0.99 (5066 frames) | 0.98 (5050) | 0.98 (4182) |
 | Every byte that is not 0 in the chunks of a cutscene has a known meaning | | 58 of 58 | 20 of 20 |
 
+The table has the models of the credits levels too: entry 93 (S1), 188 (S2) and 184 (S3). The next counts are without them and without cutscenes.
+
+| Check | S1 | S2 | S3 |
+|---|---|---|---|
+| Triangles with flag 4 that have valid color numbers or a normal with a length of 120 to 134 | | 12822 of 12822 | 32173 of 32173 |
+| Those with valid color numbers | | 9664 | 29761 |
+| Parts where `bounds` are 5/16, 1, 19/32 and 25/32 of `bounds[1]`, with a difference of at most 2 | | 1194 of 1194 | 2509 of 2509 |
+| Animations where `time` increases by (`duration` + 1) / 2 in each frame | | 1636 of 1646 | 2973 of 2977 |
+| `low` = `high` | 2878 of 2878 | 96 of 2430 | 314 of 5600 |
+| Mobys with a negative `draw_range` in the file | 0 | 0 | 0 |
+
+Materials of S1: 0x80023104 makes the colors of the `normals`, 0x8002353C the color of a face with flag 1. The code for flag 2 (0x80023720) uses the
+color pairs. The bytes behind the 24 materials are another table (0x8006E438), which the code of some levels reads as single bytes. In the files,
+mobys whose model has faces with flag 1 and without flag 2 have `shine` = 2 (19 of 19). The code sets it for new mobys.
+
+`time`: only the overlays call the function that reads it, 168 times in S2 and 291 times in S3.
+
 The directions of the shadow are the same in all three games. The other 6 radii have a correlation of 0.79 to 0.95 with the vertices.
 
-Collision with vertices that depend on others: 21 frames of S2 and 209 of S3. The tests of triangles and shapes skip an object if
+Collision with vertices that depend on others: 21 frames of S2 and 209 of S3. The tests of triangles and shapes skip a moby if
 the pointer at 0x08 is 0 (S3: 0x8001AF08). Two functions set this pointer from the current frame: 0x80041438 and 0x80041538 with bit 0 (S2),
-0x80055C24 and 0x80055D24 with bit 0 (S3). The default branch of the function that makes an object calls the first one (entry 167: 0x80087ABC), and
+0x80055C24 and 0x80055D24 with bit 0 (S3). The default branch of the function that makes a moby calls the first one (entry 167: 0x80087ABC), and
 the function that sets the animation (0x80034F80) does not change the pointer.
 
 | Pointer | S2 | S3 |
 |---|---|---|
-| Set to 0 | 11 frames. Classes 160 (0x80078904) and 373 (0x8007A8DC) | 74 frames. 0x800391E8 (classes 107, 121, 177, 324, 595), 0x8008849C (entry 137), 0x8007F7A4 (entry 127, class 673), 0x8007FBD4 (entry 167, class 445) |
-| Not set to 0 | 4 frames. Class 33 (0x8007970C) | 81 frames. Class 753 (0x8007CF38), class 297 (state 6, in 0x80083760, entry 165), class 445 with animation 1 (0x8008CD50, entry 171) |
-| No code of the class or its level selects the animation, and the objects start with animation 0 | 6 frames. Classes 659, 688 | 54 frames. Classes 40, 140, 324 (animation 7), 445 (entry 166, animation 1), 746, 747, 757 |
+| Set to 0 | 11 frames. Classes 160 (0x80078904, entry 25) and 373 (0x8007A8DC, entry 65) | 74 frames. 0x800391E8 (classes 107, 121, 177, 324, 595), 0x8008849C (entry 137), 0x8007F7A4 (entry 127, class 673), 0x8007FBD4 (entry 167, class 445) |
+| Not set to 0 | 4 frames. Class 33 (0x8007970C, entry 21) | 81 frames. Class 753 (0x8007CF38, entry 167), class 297 (state 6, in 0x80083760, entry 165), class 445 with animation 1 (0x8008CD50, entry 171) |
+| No code of the class or its level selects the animation, and the mobys start with animation 0 | 6 frames. Classes 659, 688 | 54 frames. Classes 40, 140, 324 (animation 7), 445 (entry 166, animation 1), 746, 747, 757 |
 
 The effect in the running game was not tested.
 
-Angle of a reflection: 0x800222C0 (S1), 0x80045A60 (S2). The part that is the same for an object is made at 0x80022714 (S1), 0x8004565C
+Angle of a reflection: 0x800222C0 (S1), 0x80045A60 (S2). The part that is the same for a moby is made at 0x80022714 (S1), 0x8004565C
 (S2) and 0x8003227C (S3): (depth << shift) / 64 + camera angle / 8, the camera angle at 0x80076E20, 0x80067ECC and 0x8006E040 with 4096 for one turn.
 S1 has the axes of the world in the axes of the camera at 0x800770E0 (made by 0x80058BD8). S2 and S3 turn the vertex with the matrix
-of the object. It was not compared with a picture of the game.
+of the moby. It was not compared with a picture of the game.
 
 Bytes behind the colors of a cutscene model: the faces start at `color_table` + 8 × `colors` in all 557 + 159 animated models. The bytes were cut
 into pieces of 16 bytes with at least 8 different values. 5474 of 6092 pieces (S2) and 1930 of 2030 (S3) are also at another place of the
@@ -467,27 +568,31 @@ Their `radius` agrees with their vertices as in the other models of these entrie
 The 8 models of S2 with other bytes are in cutscenes. They have unused data. The kinds, sides and textures of the models were also inspected in pictures of
 some levels of each game.
 
-## Objects
+## Mobys
 
 | Subject | S1 | S2 | S3 |
 |---|---|---|---|
-| Pointer to the objects in memory | 0x80075828 | 0x80066F14 | 0x8006C550 |
-| Read the objects | 0x8001364C | 0x8001C734 | 0x8002B810 |
-| Select the active objects | 0x800521C0 | 0x8004055C | 0x80055680 |
+| Pointer to the mobys in memory | 0x80075828 | 0x80066F14 | 0x8006C550 |
+| Read the mobys | 0x8001364C | 0x8001C734 | 0x8002B810 |
+| Select the active mobys, also with their groups | 0x80051FEC | 0x80040E94 | 0x80055680 |
+| Select the mobys to draw | 0x800521C0 | | |
+| Put a moby in the grid of cells, take it out | 0x800526A8, 0x80052568 | 0x80041438 | 0x80055C24 |
+| Test a sphere against the mobys of the cells, set `hits` | 0x8004E3C8 | 0x8004055C | 0x8001BA30 |
+| Set `ground_part` when the level starts | | 0x8001C734 | 0x8002B810 |
 | Pointer to the groups | 0x800757F8 | 0x800670E0 | 0x8006C730 |
-| Set the model state of an object | 0x800526A8, 0x800529CC | 0x80041438 | 0x80055C24 |
+| Set the model state of a moby | 0x800526A8, 0x800529CC | 0x80041438 | 0x80055C24 |
 | Part and color of the gems | | 0x8006440C | 0x80066964 |
 
 | Check | S1 | S2 | S3 |
 |---|---|---|---|
-| `data` is in the section behind the objects or in the groups, and is in the list of pointers | 4877 of 4877 | 5200 of 5200 | 8386 of 8386 |
+| `data` is in the section behind the mobys or in the groups, and is in the list of pointers | 4877 of 4877 | 5200 of 5200 | 8386 of 8386 |
 | Animation and frame, or part, exist in the model of the class | 4347 of 4347 | 4418 of 4418 | 6957 of 6957 |
-| Object with a `group` is in the list of that group | 270 of 270 | 584 of 584 | 1839 of 1839 |
+| Moby with a `group` is in the list of that group | 270 of 270 | 584 of 584 | 1839 of 1839 |
 | `ground_part` is a part of the ground | 2436 of 2436 | | |
-| Object with collision below it is at most 1 ground unit above or below it | 3331 of 4308 | 3381 of 4386 | 4995 of 6622 |
+| Moby with collision below it is at most 1 ground unit above or below it | 3331 of 4308 | 3381 of 4386 | 4995 of 6622 |
 
-The rotation was compared with the matrices in the memory of the running game: 190 objects of S2 and 264 of S3 are the same (difference of at most
-12 / 4096). The 17 others were turning. The scale was tested with objects whose origin is above their lowest vertex: with the scale 1, 371 of 1232
+The rotation was compared with the matrices in the memory of the running game: 190 mobys of S2 and 264 of S3 are the same (difference of at most
+12 / 4096). The 17 others were turning. The scale was tested with mobys whose origin is above their lowest vertex: with the scale 1, 371 of 1232
 touch the collision. With half or twice the size, 72 and 40 do.
 
 ## Classes and items
@@ -498,17 +603,18 @@ has a table of functions: its address is the third word of the overlay.
 | Subject | S1 | S2 | S3 |
 |---|---|---|---|
 | Read the gems of a level | 0x8001C0E8 | 0x80039714 | 0x80029EF0 |
-| Drop the content | 0x8003ABC0 | 0x80039334 | 0x80036A68 |
+| Drop the content. S1: also the chance of a life or a butterfly. S2: `bounces` 3 or 0 | 0x8003ABC0 | 0x80039334 | 0x80036A68 |
 | Count a gem | | | 0x80036E60 |
 | Use `returns` when the level starts | 0x8001364C | 0x8001C734 | 0x8002B810 |
-| Store that an object was defeated | 0x8003B7C0 | 0x8004C3D4 | 0x8003BA00 |
+| Store that a moby was defeated | 0x8003B7C0 | 0x8004C3D4 | 0x8003BA00 |
 | Mark as collected | 0x8003B7C0 | | 0x80036E60 |
-| Flame | 0x80048D10 | | 0x800451C4 |
-| Charge | 0x8003FE40 | | 0x8004BEF8, 0x80041C20 |
-| Hit from above | | | 0x800494A8 |
+| Flame | 0x80048D10 | 0x8002F08C | 0x800451C4 |
+| Charge: mask 20000, fast charge 60000 | 0x8003FE40 | 0x800351D8, word 0x8006A128 | 0x8004BEF8, word 0x80070458 |
+| Hit from above | | 0x80032AB4 | 0x800494A8 |
+| Which character the player controls: 1 is Sheila | | | 0x80070574, set at 0x800473E4 |
 | Point in a box | 0x80038C4C | | |
-| Difficulty, counters of the eggs | | | 0x80050B90, 0x80050F18 |
-| Bit of the difficulty, content of collected objects | | | 0x8002B810 |
+| Difficulty, counters of the eggs. The time counts in 1/60 second (0x8006C5F4, 900 for 1), the pause without the controller is 0x8006C584 | | | 0x80050B90, 0x80050F18 |
+| Bit of the difficulty, content of collected mobys | | | 0x8002B810 |
 | Shake table of S1 | 0x8006E638 | | |
 | Seconds of the speedway: class 345 to 347 adds (class − 344) × 60 to the timer | 0x800804C4 (20) | | |
 | Timer of the speedway, shown divided by 60 | 0x80075840 | | |
@@ -536,19 +642,19 @@ Code of single classes, in the overlay of one level:
 | Gnasty Gnorc (161) | 0x8007E660 (76) | | |
 | Class 204 copies field 20 of a soldier (203) to its timer 14 | 0x80081DF8 (64) | | |
 | Class 271 writes field 2C of class 253 | 0x800860D8, 0x8008624C (36) | | |
-| Class 497: particles at object 30 | 0x800839C0 (42) | | |
+| Class 497: particles at moby 30 | 0x800839C0 (42) | | |
 | Class 73: start values 30 and 4C are copied to the timers 34 and 50 of its group | | 0x8007C354 (35) | |
-| Class 562: object 28 | | 0x80083014 (19) | |
+| Class 562: moby 28 | | 0x80083014 (19) | |
 | Class 999: waits for the hits of the surface, makes the pieces | | | 0x80082590 (105), 0x80083124 (119) |
 | Hits of a breakable surface: word 4 of the surface | | | 0x80042224, 0x80045754, 0x80049528 |
 | Class 1022: fields 44 and 48 | | | 0x80052918, 0x80053374 |
 | Class 993: ground animation for the first egg of a level | | | 0x8007ADE0 (101) |
-| Class of the ice around a frozen object | | | 0x8008838C (137) |
+| Class of the ice around a frozen moby | | | 0x8008838C (137) |
 | Memory for the wave of an explosion (class 1020) | | | 0x8008D8F0 (107), 0x8008958C (165), 0x80088E08 (161), 0x80091FDC (171) |
-| Class 91: object 04 | 0x8007F550 (58) | | |
+| Class 91: moby 04 | 0x8007F550 (58) | | |
 | Class 217: timer after 14000 gems | 0x800806CC (78) | | |
 | Class 250: fields 1C and 24 | 0x80082B5C (10) | | |
-| Class 339: list of objects at 14 | 0x80083DFC (10) | | |
+| Class 339: list of mobys at 14 | 0x80083DFC (10) | | |
 | Class 497: field 18 | 0x800837CC (42) | | |
 | Class 9: field 0C | 0x8007DDAC (12) | | |
 | Class 62: field 24 | 0x8007CDAC (62) | | |
@@ -579,7 +685,6 @@ Code of single classes, in the overlay of one level:
 | Class 440: fields 0C, 10 and 14 | | 0x8007DBC0 (23) | |
 | Class 443: field 08 | | 0x8007FFD4 (37) | |
 | Class 460: field 58 | | 0x80075600 (17) | |
-| Class 528: field 28 | | 0x8007C9D0 (61) | |
 | Class 559: field 18 | | 0x800772EC (17) | |
 | Class 711: field 14 | | 0x80078C48 (63) | |
 | Class 1043: field 00 | | 0x80081244 (59) | |
@@ -634,7 +739,56 @@ Code of single classes, in the overlay of one level:
 | Spike: textures 0 to 9 at 0xA8 of his data, read by class 994 | | | 0x80082E44 (131) |
 | Scorch: places at 0x60 of his data, read by class 697 | | | 0x8007E824 (149) |
 | Scorch: directions at 0xB8 of his data, read by class 707 and given to class 361 | | | 0x8007FC30, 0x8007B3B4, 0x8007B4CC (149) |
-| 220: makes 4 objects of class 221. No model has class 220. Class 221 has a model in both levels | | | 0x8007DF90 (159), 0x80082FE0 (165) |
+| Class 56: code of the class, start values. No creation in the overlay has this class | 0x8007E3C0, 0x80084F90 (60) | | |
+| Class 91 makes class 104, which makes the puffs of class 77 | 0x8007F550, 0x80080D60 (58) | | |
+| Trail of class 104: list of points, code that draws it | 0x80078658, 0x800189F0 | | |
+| Class 122 makes class 124 | 0x8008077C, 0x80080CA8 (60) | | |
+| Class 203 makes the six pieces of class 215 | 0x8008121C, 0x8007CA5C (64) | | |
+| Gnorcs that only a flame hurts (mask 90000): classes 66, 115, 147, 148, 166, 184, 198, 200, 467 | 0x8007EC70 (40), 0x8007DA98 (14), 0x8007ECAC (74), 0x8007F488 (74), 0x8007F9E8 (14), 0x80084470 (24), 0x8007F988 (28), 0x80080298 (72), 0x80083798 (48) | | |
+| Gnorcs that a flame does not hurt (mask A0000): classes 28, 35, 231 | 0x8007BAE8 (50), 0x8007C92C (48), 0x80080DDC (28) | | |
+| Gnorcs with a shield: classes 165, 186 | 0x8007EE48 (14), 0x80084B78 (24) | | |
+| Gnorcs with barrels: classes 199, 200, 201 | 0x8007FEA0 (72), 0x80080298 (72), 0x800806C4 (72) | | |
+| Classes 298, 161 | 0x80081768 (62), 0x8007E660 (76) | | |
+| Dogs and turtles change their class with the lamp: classes 50, 51, 53, 54, 122 | 0x8007C840 (60), 0x8007D210 (60), 0x8007DA80 (60), 0x8007DDD4 (60), 0x8008077C (60) | | |
+| Cannon shot changes the form: classes 92, 130 | 0x80080080 (58), 0x800840F0 (58) | | |
+| Classes 45 and 46: one code, the mask depends on the class | 0x8007C480 (66) | | |
+| Angle and number of the hits: classes 370, 371, 335 | 0x80081378 (30), 0x800821A0 (30), 0x80080814 (18) | | |
+| Hits of the classes 203, 305 (mask 80000) | 0x8008121C (64), 0x80085874 (38) | | |
+| Phases of Metalhead and the poles: classes 48, 65. Test if a group is gone | 0x8007CAD4 (54), 0x80080768 (54), 0x8003B0DC | | |
+| Big apes break a pole: classes 101, 170 | 0x8007E40C (52), 0x8007F5F0 (54) | | |
+| Hits that open the chests: classes 174, 194, 195, 312, 329, 390, 401 | 0x80084C68 (12), 0x800829FC (10), 0x80085630 (12), 0x80087EEC (24), 0x800851CC (16), 0x80085A74 (16), 0x80089388 (22) | | |
+| Hits on the targets of the flights: classes 78, 299, 308, 397, 407, 408 | 0x8007E018 (20), 0x8007FEF0 (20), 0x80080098 (20), 0x80081580 (32), 0x80081D10 (20), 0x80081E70 (20) | | |
+| Dragon pads set the new start point: classes 331, 332, 333 | 0x80083BB0 (10), 0x80088D40 (22), 0x80089A3C (34), 0x80059474 | | |
+| Entrances of the home worlds: classes 49, 208, 350 | 0x8007F3CC (10), 0x800816C0 (70), 0x8008460C (10) | | |
+| Orb, extra life or butterfly instead of a gem | 0x8003ABC0 | | |
+| Class of each character of a text | 0x80018054 to 0x80018134, 0x800181AC | | |
+| Splash and bubbles for each color of a liquid: classes 477, 363, 507 and 405, 364, 508 | 0x8006EA34 | | |
+| Chest and dragon at the counters: classes 471, 473, 506 | 0x8001973C, 0x8001A40C | | |
+| Seconds that a target adds: classes 345 to 347 | 0x800804C4 (20) | | |
+| Fairy who catches Spyro: class 109 | 0x8007FD9C (38) | | |
+| Class 197: made by class 186. Class 17: no code makes it | 0x80084B78 (24), 0x8007D79C (20) | | |
+| Pieces that jump and fall, for example | | class 24: 0x8007065C (36), class 146: 0x80075DC4 (64), class 274: 0x8007642C (40) | class 29: 0x8007AD10 (120), class 306: 0x80079088 (98), class 235: 0x80081DBC (104) |
+| Talismans: classes 109, 215 to 219 and classes 148, 212 to 214, 220 to 222, 252 | | 0x800719E4 (16), 0x80071D44 (34) | |
+| Class of the pieces from the moby data | | classes 525, 526 | classes 945, 965, 999 |
+| Balls that Spyro spits | | 0x80030720: classes 706, 624, 483, 504 | 0x80046A04: classes 483, 707 |
+| No code makes the class: only the setup of a new moby has the number, or no code has it | | class 111: 0x8007EAB4 (46); class 713: 0x8008837C (70) | class 989: 0x80083C9C (130); classes 293, 752 |
+| Classes 145, 146: made by class 106 | | | 0x80080AFC, 0x80080B28 (138) |
+| Class 681: made by the classes 368, 382 | | | 0x8007A45C, 0x8007C1C8 (150) |
+| Classes 400, 406; 403; 480; 802: code in the overlay of a cutscene | | | 0x800749E4 (19), 0x80074788 (19); 0x800747DC (61); 0x80074D94 (46); 0x80074788 (28) |
+| Mobys that burn: classes 157, 206, 336, 475. Lamps 129, 205 | 0x8007ED70 (14), 0x80085E94 (24), 0x80083D10 (10), 0x80087CA0 (46), 0x8007ECF0 (14), 0x8007FE28 (28) | | |
+| Class 466: runs into the trap, shocked by the floor, hit by a shot. Class 453 has the same code for the trap | 0x8008752C (46), 0x8008649C (52) | | |
+| Class 461 switches the electric floor: table of the floors, 1 = on | 0x800777C0 | | |
+| Class 28 closes the trap, class 487 | 0x8007BAE8 (50) | | |
+| Class 181 (key) moves to its lock, class 185: the moby with the number in field 28 | 0x80080590 (76) | | |
+| Content of a moby of class 351: dropped by the classes 314, 339, 371, 495 | 0x8007FCD8 (18), 0x80083DFC (10), 0x800821A0 (30), 0x80082824 (42) | | |
+| Class 1042 only calls the function that makes particles (0x800670FC). Class 1058: 10000 gems, ground animation 3 | | 0x8007E268 (51), 0x8007BC78 (69) | |
+| Classes 972, 981: test the mobys of the room or group, then start a ground animation. They make no mobys | | | 0x8008280C (151), 0x80082D50 (115) |
+| Class 625: the group has only mobys of class 551 | | | 0x80080F30 (151) |
+| Class 413 makes class 502 | 0x800865E4 (16) | | |
+| Sound and particles in the shape of a moby that goes away | 0x800385BC, 0x800530C0 | | |
+| Class 397 becomes class 399 | 0x80081580 (32) | | |
+| Class 225 aims at class 417. Class 417 starts ground animation 0 and makes the pieces 454, 455, 456 | 0x80086964, 0x80089668 (22) | | |
+| Class 220 makes 4 mobys of class 221. No model has class 220. Class 221 has a model in both levels | | | 0x8007DF90 (159), 0x80082FE0 (165) |
 
 | Check | S1 | S2 | S3 |
 |---|---|---|---|
@@ -643,11 +797,12 @@ Code of single classes, in the overlay of one level:
 | Owner of a spawn point exists | 253 of 253 | 190 of 190 | 575 of 575 |
 | `counter` is behind a spawn point and 0 | | 190 of 190 | 575 of 575 |
 | Data of a gem has 24 bytes | 1447 of 1447 | 1669 of 1669 | 2044 of 2044 |
-| `key` is an object of the class of the key | 13 of 13 | | 4 of 4 |
-| A path ends at the next object data | 21 of 21 | | |
+| `content` is 56 | 0 of 4877 | | |
+| `key` is a moby of the class of the key | 13 of 13 | | 4 of 4 |
+| A path ends at the next moby data | 21 of 21 | | |
 | Target of a rocket is a safe | 9 of 9 | | |
 | A path with values that the class does not read is a copy (184, 186, 286, 100, 101; 80, 182, 192, 392) | 21 of 21 | 11 of 11 | |
-| Value of a path is the point where the object goes away (518, 667) | | | 3 of 3 |
+| Value of a path is the point where the moby goes away (518, 667) | | | 3 of 3 |
 | Shake table is the same as in S1 | | 301 of 301 | 398 of 398 |
 | Class of a respawner is in the level | 19 of 19 | 23 of 23 | 31 of 32 (one is −1) |
 | Number of an egg is unique and below the number of eggs | | | 70 of 70 |
@@ -659,8 +814,11 @@ Code of single classes, in the overlay of one level:
 
 | Subject | S1 | S2 | S3 |
 |---|---|---|---|
-| Can Spyro talk to an object | | 0x8003A98C | 0x80037BBC |
+| Can Spyro talk to a moby | | 0x8003A98C | 0x80037BBC |
 | Start a talk, read the text | | | 0x800512E4 |
+| `start`: at any value except 0 the talk starts without the button | | 0x8003A98C | 0x80037BBC |
+| Number of steps since the level started | | 0x80067008 | 0x8006C640 |
+| Sergeant Tub (class 190): more than 3600 steps | | 0x800733A4 (41) | |
 | Commands before a text | | 0x8003A0D8 | 0x80037324 |
 | Command 3B: flag 0x8006C798, read at 0x80051C1C | | | 0x80037324 |
 | Commands after a text | | 0x8003A568 | 0x80037768 |
@@ -669,8 +827,8 @@ Code of single classes, in the overlay of one level:
 | `gives` as the number of a price | | class 119 | 0x8007ADE4 (entry 105) |
 | `gives` agrees with the menus of Moneybags | | 12 of 12 | 14 of 14 |
 | `gives` agrees with the commands 02 to 09 | | 231 of 231 | 296 of 296 |
-| Dialogue in the entries 37, 40 and 67: all texts are empty, and an object of the level has the same class, name, `speaker`, `gives` and number of texts | | | 20 of 20 |
-| Code that reads byte 1 (`gives`) of an object with dialogue | | classes 119, 174, 254, 329, all as a price | classes 180, 198, as a price |
+| Dialogue in the entries 37, 40 and 67: all texts are empty, and a moby of the level has the same class, name, `speaker`, `gives` and number of texts | | | 20 of 20 |
+| Code that reads byte 1 (`gives`) of a moby with dialogue | | classes 119, 174, 254, 329, all as a price | classes 180, 198, as a price |
 | Code that reads `id` | | none, in the shared functions and in the 65 classes | |
 | Speech records of entry 134, speaker 6 | | | Sectors 111158 (1568, channel 0) and 111164 (1664, channel 1). No other record has the same audio |
 | Command 01 gives the talisman | | 0x8003A0D8: flag 0x80066F44; 14 texts in 14 levels, 14 classes | |
@@ -683,14 +841,22 @@ Code of single classes, in the overlay of one level:
 | The same, more classes | | 0x80075B70 (entry 61, class 494) | 0x8007BEB4 (entry 147, class 135), 0x8007EAB0 (entry 99, class 432) |
 | A spirit changes to another path | | class 104 | |
 | Set `active` | | 0x80040E94 | 0x80055680 |
-| Sound only for an active object | | 0x80050648 | |
+| Sound only for an active moby | | 0x80050648 | |
 | Read `hit_angle` | | classes 122, 127 | 0x80038BF8, 0x80038F14 |
 | Wander | 0x80039AA8 | 0x800399C0 | 0x80037168 |
 | Spirits fly to the power-up gate | | 0x80037608 | |
 | Code of the power-up gate (entry 17) | | 0x80075600 | |
+| Count down the time of a power, by the time since the last step | | 0x80031EAC | 0x800489CC |
+| Usual speed 0x1900 of the high jump | | 0x8006EEEC (21) | |
+| Extra time of superfly on easy: bit 2 of 0x80070300 (eggs of the level) or of 0x8006C7B4 | | | 0x80079FBC (99) |
+| Name of a portal: angle of the camera, `both_sides` | | | 0x80080E80 (99) |
+| Use the gate of a sublevel; `state` and `flag`; state of Spyro | | | 0x80052918, 0x80053374 |
+| `value` of the kangaroo (class 26), Shorty (393), trolley (371), flying saucer (594) | | classes 26, 393, 371, 594 | |
+| Step of the hit block: bounce at a wall, `row`, `turn` | | | 0x80035194 |
+| Movement flags 8 and 17: only the function that follows a path | | | 0x80035A80 |
 | Start a ground animation | 0x8002B390, 0x8002B444 | 0x8002365C, 0x80023710 | 0x80021ED8 |
 | Count down a timer | 0x80037F90 | 0x80037EF0 | 0x800359A4 |
-| Fly away after a hit | 0x80039910 | 0x800379F4 | 0x80035030, 0x80035194 |
+| Fly away after a hit, `moby_radius` | 0x80039910, 0x80039688 | 0x800379F4 | 0x80035030, 0x80035194 |
 | Go to the fight of the homeworld: level number + 16 | | 0x8001A290 | |
 | A new shot takes a buffer of class 1031 | | 0x80083760 in entry 19, the same code in each level | |
 | Start a beam | | 0x800505B8 | 0x80050B00 |
@@ -699,17 +865,21 @@ Code of single classes, in the overlay of one level:
 | Movement flags | | | 0x80035EE0, 0x80038000 |
 | Fly with the flight block | | | pointer at 0x800743E8 |
 | Pointers to functions of the level, at the start of the overlay | | | 0x800742DC to 0x8007447C |
-| Objects of each group | | 0x800670E0 | 0x8006C730 |
+| Mobys of each group | | 0x800670E0 | 0x8006C730 |
 | Code of the power-up gate, portal, gate of a sublevel (S3) | | | classes 460, 988, 1022 |
 | Spirit of an enemy | | 0x80037608 | |
-| Active objects | 0x80051FEC | | |
 | Start a sound with `sound_range` | 0x80055A78 | | |
+| Time of the superflame from a moby: 0x80078768 loses the elapsed time in each step | classes 142, 227, 241 | | |
+| Time of a power that Sparx gets: set by class 382, counted by class 368 | | | classes 368, 382 |
+| Shared counter that gives a moby its number | | class 128 | class 1011 |
+| Shared words of the racers | | | classes 303, 610, 680, 718 |
+| Places on the model where fragments start (argument of the function that makes them) | | | classes 69, 140, 184, 254, 280, 291 |
 
-The types of the fields in Appendix F come from the code of each class. Then each type was tested with all objects of the class.
+The types of the fields in Appendix F come from the code of each class. Then each type was tested with all mobys of the class.
 
 | Check | S1 | S2 | S3 |
 |---|---|---|---|
-| `object`: the object exists, or −1 | 1408 of 1408 | 1609 of 1609 | 3505 of 3505 |
+| `moby`: the moby exists, or −1 | 1408 of 1408 | 1609 of 1609 | 3505 of 3505 |
 | Path: header and points are valid | 917 of 917 | 1049 of 1049 | 647 of 647 |
 | Way of a racer: the new path exists and has the point | | | 30 of 30 |
 | Path of a spirit: the last `value` names an earlier path and one of its points | | 99 of 99 | |
@@ -717,21 +887,23 @@ The types of the fields in Appendix F come from the code of each class. Then eac
 | Box: sizes and angle are valid | 370 of 370 | 245 of 245 | 2080 of 2080 |
 | Hit block: `effect` is −1 or a class, speeds, `radius` and `gravity` are in the usual range | | | 1437 of 1438 |
 | Wander: `zigzag`, `zigzag_step`, `zigzag_side` are 0. All 15 calls of the function are in the 8 classes with this block | 99 of 99 | | |
-| Hit block: `flags` is 1, `turn` is 0 | | | 1436 of 1436. One object of class 576 (entry 160) has zeros in place of the block |
+| Hit block: `flags` is 1, `turn` is 0 | | | 1436 of 1436. One moby of class 576 (entry 160) has zeros in place of the block |
 | Flight block: angles, `speed`, `turn` and `reach` are in the usual range | | | 91 of 91 |
+| Fence: order of the corners | | `side` 1: 15 clockwise. `side` 0: 8 counterclockwise | `side` 1: 41 clockwise. `side` 0: 44 clockwise, 8 counterclockwise |
+| Power-up gate: 0x5C (S2), 0x04 (S3) are 0 | | 25 of 25 | 12 of 12 |
 | Fence: each wall ends at the next corner, the normal has the length 1024, `distance` fits, all corners are inside `radius` | | 226 of 226 walls, 23 fences | 1115 of 1115 walls, 93 fences |
 | Texture of a beam: corners, palette and page are valid | | 55 of 55 | 68 of 68 |
-| Group: it has objects in the level | | 10 of 10 | 77 of 77 |
+| Group: it has mobys in the level | | 10 of 10 | 77 of 77 |
 | Dialogue: every prefix has exactly the size of its commands, all texts are ASCII | | 243, 768 texts | 330, 1244 texts |
-| A command leads to a text of the same object | | 755 of 757 | 920 of 940 |
-| Objects with dialogue where `last` is 0xFF | | 12 of 243 | |
+| A command leads to a text of the same moby | | 755 of 757 | 920 of 940 |
+| Mobys with dialogue where `last` is 0xFF | | 12 of 243 | |
 | A menu has a line for each option | | 80 of 80 | 98 of 104 |
 | A price exists | | 13 of 13 | 14 of 14 |
 | Speech of a text exists | | 678 of 678 | |
 | A speech record belongs to a text | | 563 of 564 | 733 of 735 |
 | Number of a crystal dragon is one of the cutscenes of the level | 79 of 79 | | |
 | Normal of a ring, an arch or a door has the length 1024 | 48 of 48 | 28 of 28 | |
-| The plane of an arch or a door goes through its object (distance below 70) | | 28 of 28 | |
+| The plane of an arch or a door goes through its moby (distance below 70) | | 28 of 28 | |
 | `level index` of a portal text is a level of that homeworld | 29 of 29 | | |
 | `level index` of the portal titles is 0 to 28, and all 29 levels have one | | 39 titles | |
 | Power-up gate: `path_count` is the number of offsets, the bytes up to 0x58 are 0 | | 25 of 25 | |
@@ -746,6 +918,9 @@ The types of the fields in Appendix F come from the code of each class. Then eac
 | Number of the cutscene (S2): code 0x80073E48 (entry 2), table 0x80064914 | 58 of 58 entries have a number |
 | Chunks cover the entry from `first_chunk` to its end | 78 of 78 |
 | `chunk_count` = `tick_count / 60`, rounded up | 78 of 78 |
+| Sound is behind the chunk header, the camera is behind the sound | 1742 of 1742 chunks |
+| Animated models without data in some chunks: these are the last chunks, and the number of animations is the number of chunks with data | 19 of 19 models |
+| Static models without data: they have none in all chunks | 6 of 6 models |
 | First model is behind `model_offsets`, offsets ascend to `models_end` | 78 of 78 |
 
 Dragon cutscenes: 0x80014CE0 copies the header to 0x80077030. No code reads the first word of the copy. It is 0 in 81 of 81 scenes.
@@ -763,14 +938,16 @@ Cutscenes of S2:
 
 ## Texture animation
 
-| Subject | S1 | S3 |
-|---|---|---|
-| Step the texture animations | 0x8002A6FC | 0x80020E74 |
+| Subject | S1 | S2 | S3 |
+|---|---|---|---|
+| Step the texture animations | 0x8002A6FC | 0x800225F8 | 0x80020E74 |
+| Time since the last step, a count of vertical blanks. The step function gets it as its parameter | 0x800756CC, count 0x80075760 (0x800542C8) | 0x80067018, count 0x80067160 (0x80012468) | 0x8006C648, count 0x8006C7CC |
 
 | Check | S1 | S2 | S3 |
 |---|---|---|---|
 | Texture frames: all textures exist | 44 of 44 | 2 of 2 | 18 of 18 |
 | Scroll: the texture exists, `position` is below 128 | 26 of 26 | 27 of 27 | 40 of 40 |
+| No step has flag 1: ground and textures | 52983 of 52983 | 40965 of 40965 | 34066 of 34066 |
 | `next` is a step of the animation | 1941 of 1941 | 1892 of 1892 | 4308 of 4308 |
 
 ## Sounds
@@ -785,6 +962,8 @@ Cutscenes of S2:
 |---|---|---|---|
 | Entry of `numbers` is a sound or 0xFF | 8960 of 8960 | 10752 of 10752 | 14848 of 14848 |
 | Blocks are valid up to the block with flag 1 | 2457 of 2457 | 2518 of 2518 | 3313 of 3313 |
+| `way` is 0 in all sounds but one, where it is 2 | 2457 | | |
+| `near` is not `far` | | 2518 of 2518 | 3313 of 3313 |
 | `loop` is the same as flag 2 of the last block | 2457 of 2457 | 2518 of 2518 | 3313 of 3313 |
 
 `volume` of a sound of S1: the code that starts a sound (0x80055A78) does not read it and uses the constants 0x2000 or 0x3CCC, or a value of the caller. The game also makes sounds
@@ -817,5 +996,5 @@ The sounds of the epilogue of S2 are read at 0x8006D3E0 and started at 0x8006D6E
 
 - The 20 bytes in front of a model: the code adds 0x14 to the offset (S2: 0x80071BD4, S3: 0x80076538 and 0x80078678). The same 20 bytes are at no other place in the WAD files
   of the three games: 44 times in entry 6 of S2 and 28 times in entry 97 of S3.
-- Letters: 0x8003ACD4 makes 7 objects of class 311. The table at 0x80063500 gives the parts 0, 1, 2, 1, 3, 4, 5. No other code that makes this class was found. In all 30 levels, the
+- Letters: 0x8003ACD4 makes 7 mobys of class 311. The table at 0x80063500 gives the parts 0, 1, 2, 1, 3, 4, 5. No other code that makes this class was found. In all 30 levels, the
   model has 6 parts.

@@ -11,15 +11,15 @@
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x000 | Pair[256] | entries | Entry n is at index n − 1 |
-| 0x800 | u8[] | data | |
+| 0x000 | Pair[256] | entries | Offset and size of each entry. Entry `n` is at index `n − 1`. |
+| 0x800 | u8[] | data | Contents of the entries |
 
 ### Pair (8 bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u32 | offset | From the start of the WAD, a multiple of 0x800 |
-| 0x04 | u32 | size | In bytes, a multiple of 0x800. 0 = the entry is empty. |
+| 0x00 | u32 | offset | Position of the entry from the start of the WAD, in bytes. A multiple of 0x800. |
+| 0x04 | u32 | size | Size of the entry in bytes, a multiple of 0x800. If the size is 0, the entry is empty and `offset` has no meaning. |
 
 ## Rules
 
@@ -28,31 +28,39 @@
 
 ### Entry numbers
 
-`i` is the level index, `c` is the number of a cutscene from 0 to 20, `p` is the number of a loading picture from 0.
+The formulas use these numbers:
+
+| Variable | Contents |
+|---|---|
+| `i` | Level index: 0 to 34 in S1, 0 to 28 in S2, 0 to 36 in S3 |
+| `k` | S2: number of a cutscene between the worlds, 0 to 10 |
+| `c` | S3: number of a cutscene, 0 to 20 |
+| `n` | Number of a credits level: 0 to 19 in S1, 0 to 9 in S2, 0 to 11 in S3 |
+| `p` | S3: number of a loading picture, 0 to 25. Entry 88 (17) is empty |
 
 | Data | S1 | S2 | S3 |
 |---|---|---|---|
-| Level | 11 + 2 × i | 16 + 2 × i | 98 + 2 × i |
-| Overlay of the level | 10 + 2 × i | 15 + 2 × i | 99 + 2 × i |
-| Level container of a cutscene | | 74 + 2 × k | 7 + 3 × c |
-| Overlay of a cutscene | | | 8 + 3 × c |
-| Cutscene | | See below | 9 + 3 × c |
-| Title | | 96 | 7 (cutscene 0) |
-| Level container of the credits | 83 + n | 188 + n | 184 + n |
-| Loading picture | | See [Picture](13-picture.md#raw-pictures) | 71 + p |
+| Level | `11 + 2 × i` | `16 + 2 × i` | `98 + 2 × i` |
+| Overlay of the level | `10 + 2 × i` | `15 + 2 × i` | `99 + 2 × i` |
+| Level container of a cutscene | | `74 + 2 × k` | `7 + 3 × c` |
+| Overlay of a cutscene | | | `8 + 3 × c` |
+| Cutscene | | See Cutscenes of S2 | `9 + 3 × c` |
+| Level container of the title | 4 to 7, also for the intro and the endings | 96 | 7 (cutscene 0) |
+| Level container of the credits | `83 + n` | `188 + n` | `184 + n` |
+| Loading picture | | See [Picture](13-picture.md#raw-pictures) | `71 + p`, and 178 |
 
 Cutscene 0 of S3 has no overlay. Cutscene 12 does not exist: its three entries are empty.
 
 ### Cutscenes of S2
 
-Entry 97 is the cutscene of the title. A table in the executable at 0x80064914 (`u8` for each level index) has the number `v` of the others. 255: none.
+Entry 97 is the cutscene of the title. A table in the executable at 0x80064914 (`u8` for each level index) has the number `v` of the others. It is 255 if the level has no cutscene.
 
 - Levels: `97 + v` is the cutscene before the level, `98 + v` is the one after it. The game plays the first one at the first visit and when the
   player asks for it. It plays the second one when Spyro leaves the level and has completed it during this visit.
 - Glimmer has `v` = 0. Entry 98 is the cutscene after it. It has no cutscene before it, because entry 97 is the title. If Spyro leaves Glimmer and was never in
   Summer Forest, the game plays the cutscene of level index 31 instead.
 - The homeworlds and the levels of the bosses also have 0, but no cutscene of this kind.
-- Level index 29 + k, `k` from 0 to 10: these levels only exist for their cutscene, `97 + v + language`. The values are 36, 41, 46 ... 86: each
+- The level indexes `29 + k` only exist for the cutscenes between the worlds. Their cutscene is entry `97 + v + language`, with `v = 36 + 5 × k`. So each
   one has five entries. Only the entries for language 0 (English) and 1 (French) are not empty. They have the same length, camera, music and effects, but other
   voices and movements of the models. The language is always 0 in this version of the game, so it never plays the entries `98 + v`.
 

@@ -51,13 +51,11 @@ This appendix lists the entries of each [WAD](11-wad.md). Entries that are not i
 | 1 | Compressed picture: logo of the publisher |
 | 2 | Raw picture: title graphics |
 | 3 | Overlay of the title |
-| 4 to 7 | Level container without an overlay |
+| 4 to 7 | Level containers of the title, the intro and the endings, without an overlay |
 | 8 | [Sky](43-sky.md) of the game-over screen. It has no field `size` |
 | 9 | [Shared models](50-models.md#shared-models) |
 | 82 | Overlay of the credits |
-| 83 to 92 | Level container without models |
-| 93 | Level container without an overlay |
-| 94 to 102 | Level container without models |
+| 83 to 102 | Level containers of the credits, without an overlay. Only entry 93 has models |
 
 ## S2
 
@@ -103,7 +101,7 @@ This appendix lists the entries of each [WAD](11-wad.md). Entries that are not i
 | 2 | Overlay of the title |
 | 3 | [Japanese font](13-picture.md#japanese-font). The game does not use it |
 | 4 | [Logo pictures](13-picture.md#logo-pictures) |
-| 5 | Raw pictures: atlas pages |
+| 5 | Raw pictures: pages of the guidebook |
 | 6 | [Travel scenes](26-travel.md) |
 | 7 | Raw pictures: game over |
 | 8 | Overlay of the credits |
@@ -116,7 +114,7 @@ This appendix lists the entries of each [WAD](11-wad.md). Entries that are not i
 | 74 to 94 | Level containers of the cutscenes between the worlds, without an overlay (even numbers) |
 | 96 | Level container of the title |
 | 97 to 184 | Cutscene (some numbers are empty) |
-| 188 to 197 | Level containers of the credits, without an overlay. Only entry 188 has models. |
+| 188 to 197 | Level containers of the credits, without an overlay. Only entry 188 has models |
 
 ## S3
 
@@ -174,8 +172,9 @@ This appendix lists the entries of each [WAD](11-wad.md). Entries that are not i
 | 71 to 96 | Picture: loading screen (some numbers are empty) |
 | 97 | [Travel scenes](26-travel.md) |
 | 178 | Picture: loading screen |
-| 179 to 180 | Overlay |
-| 181 | Pictures: small views of levels |
-| 182 | Pictures |
+| 179 | Overlay of the atlas and the epilogue |
+| 180 | Overlay of the screens that save and load a game |
+| 181 | Pictures: small views of levels, for the atlas |
+| 182 | Pictures of the epilogue |
 | 183 | Overlay of the credits |
-| 184 to 195 | Level containers of the credits, without an overlay. Only entry 184 has models. |
+| 184 to 195 | Level containers of the credits, without an overlay. Only entry 184 has models |

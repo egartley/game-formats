@@ -6,16 +6,16 @@ for the title, cutscenes and credits.
 | Subpage | Subject |
 |---|---|
 | [21 Level data](21-level-data.md) | Sections of subfile 1: textures, ground, collision, sky, portals, sounds |
-| [22 Scene](22-scene.md) | Sections of subfile 3: start position, ground animations, objects |
+| [22 Scene](22-scene.md) | Sections of subfile 3: start position, ground animations, mobys |
 
 ## Layout
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x000 | Pair[] | subfiles | See Subfiles |
-| | s32[64] | model_offsets | From the start of the level |
+| 0x000 | Pair[] | subfiles | Offset and size of each subfile, see Subfiles |
+| | s32[64] | model_offsets | Offset of each model from the start of the level |
 | | s16[64] | model_classes | Class of the model at the same index |
-| 0x800 | u8[] | data | |
+| 0x800 | u8[] | data | The subfiles |
 
 `Pair` is an offset from the start of the level and a size, as in the [WAD](11-wad.md#pair-8-bytes).
 
@@ -43,9 +43,9 @@ In S3, subfile 2 of a level that is not a credits level has more data than the m
 
 | Type | Name | Description |
 |---|---|---|
-| u32 | size | From here to the end of the models |
+| u32 | size | Number of bytes from the start of this field to the end of the models |
 | Section | ground_visibility | See [Visibility](45-visibility.md) |
-| Section | sky_visibility | |
+| Section | sky_visibility | See [Visibility](45-visibility.md) |
 | s32 | marker | −2. Only in 7 levels, see below |
 | Section | collision | [Collision](60-collision.md) of the level. Only after `marker` |
 | u8[] | models | `model_offsets` points here |
@@ -60,13 +60,14 @@ empty (size 4). In all other levels, the models start directly behind `sky_visib
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u32 | x | Position in the VRAM |
-| 0x04 | u32 | y | |
-| 0x08 | u32 | width | In values of 16 bits. 0: no image |
-| 0x0C | u32 | height | |
-| 0x10 | s32 | pixels | Offset of the pixels from this field. −1: no image |
+| 0x00 | u32 | x | x of the image in the VRAM |
+| 0x04 | u32 | y | y of the image in the VRAM |
+| 0x08 | u32 | width | Width in values of 16 bits |
+| 0x0C | u32 | height | Height in rows |
+| 0x10 | s32 | pixels | Offset of the pixels from this field |
 
-The game replaces a part of the VRAM with this image when the player enters the level or sublevel.
+The game replaces a part of the VRAM with this image when the player enters the level or sublevel. If there is no image, the first four fields are 0 and
+`pixels` is −1. The game tests `width` and `height`.
 
 ### Sublevel
 
@@ -75,13 +76,13 @@ A sublevel of S3 has two subfiles: 4 and 5, 6 and 7, or 8 and 9. The second is a
 | Type | Name | Description |
 |---|---|---|
 | Section | models | The offsets in `model_offsets` are from byte 4 of the subfile |
-| s32[64] | model_offsets | |
-| s16[64] | model_classes | |
+| s32[64] | model_offsets | Offset of each model |
+| s16[64] | model_classes | Class of the model at the same index |
 | Section | ground | As in [Level data](21-level-data.md) |
 | Section | ground_visibility | See [Visibility](45-visibility.md) |
-| Section | sky_visibility | |
-| Section | effects | |
-| Section | collision | |
+| Section | sky_visibility | See [Visibility](45-visibility.md) |
+| Section | effects | See [Effects](21-level-data.md#effects) |
+| Section | collision | See [Collision](60-collision.md) |
 | Image | image | See Image |
 
 The textures, sky, portals and sounds are those of the level.
@@ -89,17 +90,17 @@ The textures, sky, portals and sounds are those of the level.
 ## Rules
 
 - The subfiles cover the level from 0x800 to its end without a gap. Subfile 0 is always first.
-- A subfile with the size 0 is empty. Exception: in some credits levels of S1 the size of subfile 0 is 0, but
+- A subfile with the size 0 is empty. Exception: in the entries 84 to 92 and 94 to 102 of S1 (credits), the size of subfile 0 is 0, but
   its data is there. It ends at the offset of subfile 1.
-- Index 0 of the model tables is the [animations of Spyro](53-spyro.md#animations-in-a-level). Exception: in entries 4 to 7 of S1 it is a model. The list of models ends at the first offset from index 1 that is 0 or negative.
+- Index 0 of the model tables is the [animations of Spyro](53-spyro.md#animations-in-a-level). Exceptions: it is a model in the entries 4 to 7 and 93 of S1, 188 of S2 and 184 of S3. The list of models ends at the first offset from index 1 that is 0 or negative.
 - In S2 and S3, the last offset of the list is the end of the models, not a model. Its class is 0.
 - In entry 71 of S1, subfile 2 starts with 200000 bytes that are 0. The models start behind them. No offset points to these bytes.
 
 ### VRAM image
 
-- In most levels, the first 0x80000 bytes of subfile 0 are the right half of the VRAM (x = 512 to 1023), 512 values in each row.
+- In all levels except those of the credits, the first 0x80000 bytes of subfile 0 are the right half of the VRAM (x = 512 to 1023), 512 values in each row.
 - In the credits levels, the image has 0x60000 bytes: x = 512 to 1023, y = 0 to 383.
-- The rest of subfile 0 is sound data, except the picture of the pause menu in S2. In S1, the game copies it to sound memory at 0x1010.
+- The rest of subfile 0 is sound data, except the picture of the pause menu in S2. In S1, the game copies the sound data to sound memory at 0x1010.
 - The samples have the form of [Sounds](70-sounds.md#samples).
 - In S2, the game copies the picture of the pause menu to sound memory at 0x7A000 and the sound data to 0x1010.
 

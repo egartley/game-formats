@@ -1,7 +1,8 @@
 # Cutscene
 
 S2 and S3 have cutscenes in the [WAD](11-wad.md). A cutscene contains [models](50-models.md) and a series of chunks. A chunk has the
-sound, the camera and the movements for two seconds. S1 has other formats for its cutscenes.
+sound, the camera and the movements for two seconds. S1 has other formats for its cutscenes: see [Dragon cutscenes](#dragon-cutscenes-s1) and the
+[title, intro and endings](22-scene.md#scene-of-the-title-intro-and-endings-s1).
 
 - **Tick:** 1/30 second.
 
@@ -9,17 +10,17 @@ sound, the camera and the movements for two seconds. S1 has other formats for it
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u32 | tick_count | Length |
+| 0x00 | u32 | tick_count | Length of the cutscene in ticks |
 | 0x04 | u32 | chunk_count | `tick_count / 60`, rounded up |
-| 0x08 | u32 | model_count | |
-| 0x0C | u32 | first_chunk | Same as `chunk_offsets[0]` |
-| 0x10 | u32 | buffer_size | Not less than the largest chunk |
-| 0x14 | u32[chunk_count] | chunk_offsets | Multiples of 0x800 |
-| | u32[chunk_count] | chunk_sizes | Multiples of 0x800 |
-| | u32 | models_end | Offset of the end of the models. The game uses the space behind them for the objects. |
-| | u32[model_count] | model_offsets | In ascending order |
+| 0x08 | u32 | model_count | Number of models |
+| 0x0C | u32 | first_chunk | Offset of the first chunk, the same as `chunk_offsets[0]` |
+| 0x10 | u32 | buffer_size | Size of the memory for a chunk. It is not less than the largest chunk. |
+| 0x14 | u32[chunk_count] | chunk_offsets | Offset of each chunk, a multiple of 0x800 |
+| | u32[chunk_count] | chunk_sizes | Size of each chunk, a multiple of 0x800 |
+| | u32 | models_end | Offset of the end of the models. The game uses the space behind them for the [mobys](55-mobys.md). |
+| | u32[model_count] | model_offsets | Offset of each model, in ascending order |
 | | u8[] | models | [Static](52-static-models.md) and [animated](51-animated-models.md) models |
-| | u8[] | chunks | |
+| | u8[] | chunks | See Chunk |
 
 All offsets are from the start of the cutscene.
 
@@ -30,20 +31,20 @@ A chunk has 60 ticks. All offsets are from the start of the chunk.
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | u32 | sound | Offset of the sound. The sound starts behind this header. |
-| 0x04 | u32 | sound_size | 0x6270. Less in the last chunk of some cutscenes |
-| 0x08 | u32 | camera | |
-| 0x0C | u32[model_count] | models | Offset of the data of each model |
+| 0x04 | u32 | sound_size | Size of the sound in bytes: 0x6270, which is 60 ticks. It is less in the last chunk of some cutscenes. |
+| 0x08 | u32 | camera | Offset of the 60 camera steps. They start behind the sound. |
+| 0x0C | u32[model_count] | models | Offset of the data of each model. It is 0 if the model has no data in this chunk. |
 | | u8[] | | Sound: blocks of 16 bytes as the sound hardware uses them, one channel, 22050 Hz |
 | | Camera[60] | | 12 bytes for each tick |
 
-`Camera` is `u16 position[3]` (position units / 4) and `s16 angles[3]`.
+`Camera` is `u16 position[3]` and `s16 angles[3]`, as in the [camera paths](21-level-data.md#camera-paths) of a level.
 
 The data of an animated model starts with a word for each frame: the place of the model. Bits 20 to 29 are x, 10 to 19 y, 0 to 9 z, all in 256 position
-units. Then follow the streams, the steps and the header of an animation. The data of a static model is not used.
+units. Then follow the streams, the steps and the header of an animation. The game does not use the data of a static model.
 
 ### Animated models of a cutscene
 
-Animation i of a model belongs to chunk i. If the model has fewer animations, it is not visible in the other chunks. There are these differences from
+Animation `i` of a model belongs to chunk `i`. If the model has fewer animations, it is not visible in the other chunks. There are these differences from
 [other models](51-animated-models.md#animation-of-s2-and-s3):
 
 | Field | Base |
@@ -52,7 +53,7 @@ Animation i of a model belongs to chunk i. If the model has fewer animations, it
 | `faces`, `color_table`, `patch_table` | Start of the model |
 | `low_faces`, `low_colors`, `collision` | The game does not use them |
 
-Behind the colors are 4 × `colors` bytes without a use. They are old data from the memory of the tool that made the file: most of it is a copy of
+Behind the colors are `4 × colors` bytes without a use. They are old data from the memory of the tool that made the file: most of it is a copy of
 the streams and steps of an animation in the same file. The faces start behind these bytes.
 
 ## Rules
@@ -86,10 +87,10 @@ Subfiles 4 to 9 of a [level](20-level.md) are the scenes with the dragons that S
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u32 | zero_00 | 0 in all files. Not used |
-| 0x04 | Pair | sound | |
+| 0x00 | u32 | zero_00 | 0 in all files. The game does not use it. |
+| 0x04 | Pair | sound | Sound data |
 | 0x0C | Pair | model_1 | [Animated model](51-animated-models.md) |
 | 0x14 | Pair | model_2 | Animated model |
-| 0x1C | Pair | camera | 24 bytes for each step: `s32 position[3], s32 angles[3]`. One turn is 4096. |
+| 0x1C | Pair | camera | Camera steps of 24 bytes: `s32 position[3], s32 angles[3]`. One turn is 4096. |
 
-A `Pair` is an offset from the start of the subfile and a size.
+A `Pair` is an offset from the start of the subfile and a size. The four parts follow each other without a gap.
