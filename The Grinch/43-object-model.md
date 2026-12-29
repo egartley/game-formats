@@ -13,9 +13,9 @@ An empty model has 8 bytes.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u8 | private | 1 = private vertex slots. 0 = slots that models share. |
+| 0x00 | u8 | private | 1 if the vertex slots are private. 0 if models share the slots. |
 | 0x01 | u8 | zero | 0 in the file. The game uses it. |
-| 0x02 | u16 | group_count | Number of vertex groups. 0 = empty model. |
+| 0x02 | u16 | group_count | Number of vertex groups. An empty model has 0. |
 | 0x04 | u32 | polygons | Offset of the polygon block |
 | 0x08 | Group[group_count] | groups | |
 
@@ -52,7 +52,7 @@ An empty model has 8 bytes.
 |---|---|---|---|
 | 0x00 | u16 | flags | See [Polygon flags](41-polygons.md#polygon-flags) |
 | 0x02 | u16 | size | Size of this polygon in bytes |
-| 0x04 | u8[4] or u16[4] | slots | Triangle: the last one is not used |
+| 0x04 | u8[4] or u16[4] | slots | Triangle: the game does not read the last one |
 | | [Color](41-polygons.md#color-4-bytes)[] | colors | 1, 3 or 4 colors |
 | | [Texture entry](41-polygons.md#texture-entry-12-bytes) | texture | Only with flag 0004 |
 
@@ -60,7 +60,8 @@ An empty model has 8 bytes.
 
 - Each skeleton node moves one vertex group.
 - The game puts each transformed vertex in its slot. Polygons use slot numbers, not vertex numbers.
-- Joint: if a vertex has bit 15 and an earlier group used the slot, the game uses the average of the two points on the screen.
+- Joint: if a vertex has bit 15, the slot already has a point from an earlier vertex. The game puts the average of the two points in the
+  slot. It uses the positions on the screen and the depths.
 - A model with shared slots can use vertices of a different model.
 
 ## Example

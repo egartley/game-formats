@@ -9,8 +9,8 @@ An animation moves the nodes of a skeleton. It is a list of frames. Each frame c
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u16 | unknown_00 | 0x50 in all files |
-| 0x02 | u8 | duration | Time of one frame in 1/60 second: 1, 2, 4 or 6. The game uses ticks: `duration / 2`, minimum 1. |
+| 0x00 | u16 | unknown_00 | 0x50 in all files. The game does not read it. |
+| 0x02 | u8 | duration | Time of one frame in 1/60 second: 1, 2, 4 or 6. The game uses ticks: `duration / 2`. The value 1 occurs only in animations with one frame. |
 | 0x03 | u8 | zero | 0 |
 | 0x04 | u16 | frame_count | Includes the end frame |
 | 0x06 | u16 | zero | 0 |
@@ -20,9 +20,9 @@ An animation moves the nodes of a skeleton. It is a list of frames. Each frame c
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u16 | length | Length of the frame in u16, minus 2. Different in animations with one frame. Not used. |
+| 0x00 | u16 | length | Length of the frame in u16, minus 2. Different in animations with one frame. The game does not read it. |
 | 0x02 | u16 | op_count | |
-| 0x04 | u32 | number | Frame number, from 0 or from 1 |
+| 0x04 | u32 | number | Frame number, from 0 or from 1. The game does not use it to play the animation. |
 | 0x08 | Op[op_count] | ops | |
 
 ### Op
@@ -32,8 +32,8 @@ An op is one u16, then operands.
 | Bits | Contents |
 |---|---|
 | 0 to 7 | Node number, from 1, in the order of creation |
-| 8 to 11 | Type |
-| 12 to 15 | Flags |
+| 8 to 11 | [Type](#op-types) |
+| 12 to 15 | Flags. Their meaning depends on the type. |
 
 ## Values
 
@@ -45,19 +45,19 @@ The size of the operands is in u16.
 |---|---|---|---|
 | 100 | See Parts | 2 to 9 | Set the parts that the flags select |
 | 200 | u16 group | 1 | Set the vertex group |
-| 300 | u16 parent | 1 | Set the parent node. 0 = none. |
+| 300 | u16 parent | 1 | Set the parent node. A node with parent 0 has the object as its parent. |
 | 400 | Packed rotation, packed position | 4 | Set rotation and position. Scale = 1.0. |
-| 600 | Unknown | 2 | Event. No file uses it. |
+| 600 | u16 value, u16 | 2 | Put a value in the node. No file uses it. |
 | 700 | Packed rotation, packed position | 4 | Set rotation and position |
 | 800 | | 0 | Create, delete, show or hide a node |
 | 900 | See Bounding box | 7 or 4 | Set the bounding box |
 | A00 | | 0 | This node becomes the reference node |
 | B00 | See Parts | 2 to 5 | Add to the parts that the flags select |
-| C00 | u8 group, u8 parent | 1 | As 800. Also set the vertex group and the parent. Parent 0 = the object. |
+| C00 | u8 group, u8 parent | 1 | As 800. Also set the vertex group and the parent. A node with parent 0 has the object as its parent. |
 | D00 | See Parts | 0 to 9 | As 100, but first reset all parts |
 | E00 | Packed rotation | 2 | Set the rotation |
 
-The ops 100, 200, 400, B00 and D00 also show a hidden node.
+The ops 100, 200, 400, B00, C00 and D00 also show a hidden node.
 
 ### Parts (types 100, B00, D00)
 

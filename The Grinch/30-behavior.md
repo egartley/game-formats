@@ -41,7 +41,7 @@ Each condition starts with a u16. Its low byte contains control bits:
 | 08 | rule | Start of a rule. If the rule before it succeeded, the list ends here. |
 | 10 | independent rule | Start of a rule that runs in all cases |
 | 20 | nested rule | Start of a rule that runs only if the rule before it is true |
-| 40 | call | The result is always true. Used by ops 5D, 5E and 60. |
+| 40 | call | Test this condition only if the result is true, as with 01. Then the result is always true. Used by ops 5D, 5E and 60. |
 
 - Rules with bit 08 are an "if, else if" chain.
 - Actions follow the conditions. They run if the rule is true.
@@ -50,7 +50,7 @@ Each condition starts with a u16. Its low byte contains control bits:
 
 ## Events
 
-A list can return an event. The event starts a [transition](24-states.md#transition-op-31-12-bytes) of the object.
+A list can return an event with op 4E, or with [op 56](31-commands.md#compound-action-op-56). The list then ends. The event starts a [transition](24-states.md#transition-op-31-12-bytes) of the object.
 
 | Value | Meaning |
 |---|---|
@@ -58,7 +58,13 @@ A list can return an event. The event starts a [transition](24-states.md#transit
 | 01000000 | Start the current step of the transition again |
 | 02000000 | Previous step of the transition |
 | 20000000 | Next step of the transition |
+| `04000000 + n` | Step `n` of the transition, from 0 |
+| 08000000 | Internal: an attack [hit](25-state-movement.md#victim) the object |
+| 10000000 | Internal: the object has no health |
 | 80000000 | No event. The list ends. |
+
+If a list runs another list on the same object (op 5D with reference 0C), an event of the second list also ends the first
+list. In the files, op 4E has only event numbers and 80000000.
 
 ## Example
 

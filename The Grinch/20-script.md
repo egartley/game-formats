@@ -46,23 +46,89 @@ The level script is member 1 of an archive. It is a sequence of byte codes. The 
 
 ### Operand sizes
 
-Sizes are in bytes.
+The size of an operand depends on the group and the op. The object groups are 07, 08, 09, 0A and 63.
+An op that is not in this table has no operand and no effect. In the files, this is only op 62, in the groups 20 and 63.
 
-| Group | Op: size |
-|---|---|
-| 00 | 01: 8, 02: 8, 04: 12, 43: 12, 4B: 56, 4C: 56 |
-| 05 | 06: 3 |
-| 07, 08, 09, 0A, 63 | 0B: 4, 0C: 4, 0F: 2, 10: 12, 11: 6, 12: 12, 13: 1, 15: 1, 16: 28, 19: 4, 1A: 4, 1B: 6, 1C: 8, 1D: 4, 1E: 2, 1F: 1, 27: 4, 2F: 48, 31: 12, 37: 10, 38: 2, 39: 12, 40: 20, 41: 6, 45: 2, 61: 14, 65: 2, and the behavior ops |
-| 20 | 10: 12, 11: 6, 12: 12, 21: 4, 24: 8, 38: 2, 42: 1 |
-| 22 | 0D: 12, 24: 8, 25: 8, 26: 4, 27: 4, 3E: 12, 3F: 8, and the behavior ops |
-| 28 | 29: 8 |
-| 35 | 36: 8 |
-| 3A | 2A: 8, 3C: 14, 3D: 36, 66: 3 |
-| 46 | 47: 8 |
-| 48 | 49: 56 |
-| [Behavior ops](31-commands.md) | 4D: 2, 4E: 4, 4F: 8, 50: 8, 51: 8, 52: 8, 53: 6, 54: 12, 55: 12, 56: 16, 57: 20, 58: 8, 59: 4, 5A: 8, 5B: 8, 5C: 2, 5D: 8, 5E: 12, 5F: 16, 60: 8 |
+| Group | Op | Size in bytes |
+|---|---|---|
+| 00 | 01 | 8 |
+| 00 | 02 | 8 |
+| 00 | 04 | 12 |
+| 00 | 43 | 12 |
+| 00 | 4B | 56 |
+| 00 | 4C | 56 |
+| 05 | 06 | 3 |
+| Object groups | 0B | 4 |
+| Object groups | 0C | 4 |
+| Object groups | 0F | 2 |
+| Object groups | 10 | 12 |
+| Object groups | 11 | 6 |
+| Object groups | 12 | 12 |
+| Object groups | 13 | 1 |
+| Object groups | 15 | 1 |
+| Object groups | 16 | 28 |
+| Object groups | 19 | 4 |
+| Object groups | 1A | 4 |
+| Object groups | 1B | 6 |
+| Object groups | 1C | 8 |
+| Object groups | 1D | 4 |
+| Object groups | 1E | 2 |
+| Object groups | 1F | 1 |
+| Object groups | 27 | 4 |
+| Object groups | 2F | 48 |
+| Object groups | 31 | 12 |
+| Object groups | 37 | 10 |
+| Object groups | 38 | 2 |
+| Object groups | 39 | 12 |
+| Object groups | 40 | 20 |
+| Object groups | 41 | 6 |
+| Object groups | 45 | 2 |
+| Object groups | 61 | 14 |
+| Object groups | 65 | 2 |
+| 20 | 10 | 12 |
+| 20 | 11 | 6 |
+| 20 | 12 | 12 |
+| 20 | 21 | 4 |
+| 20 | 24 | 8 |
+| 20 | 38 | 2 |
+| 20 | 42 | 1 |
+| 22 | 0D | 12 |
+| 22 | 24 | 8 |
+| 22 | 25 | 8 |
+| 22 | 26 | 4 |
+| 22 | 27 | 4 |
+| 22 | 3E | 12 |
+| 22 | 3F | 8 |
+| 28 | 29 | 8 |
+| 35 | 36 | 8 |
+| 3A | 2A | 8 |
+| 3A | 3C | 14 |
+| 3A | 3D | 36 |
+| 3A | 66 | 3 |
+| 46 | 47 | 8 |
+| 48 | 49 | 56 |
+| Object groups and 22 | 4D | 2 |
+| Object groups and 22 | 4E | 4 |
+| Object groups and 22 | 4F | 8 |
+| Object groups and 22 | 50 | 8 |
+| Object groups and 22 | 51 | 8 |
+| Object groups and 22 | 52 | 8 |
+| Object groups and 22 | 53 | 6 |
+| Object groups and 22 | 54 | 12 |
+| Object groups and 22 | 55 | 12 |
+| Object groups and 22 | 56 | 16 |
+| Object groups and 22 | 57 | 20 |
+| Object groups and 22 | 58 | 8 |
+| Object groups and 22 | 59 | 4 |
+| Object groups and 22 | 5A | 8 |
+| Object groups and 22 | 5B | 8 |
+| Object groups and 22 | 5C | 2 |
+| Object groups and 22 | 5D | 8 |
+| Object groups and 22 | 5E | 12 |
+| Object groups and 22 | 5F | 16 |
+| Object groups and 22 | 60 | 8 |
 
-An op that is not in this table has no operand and no effect. Op 62 is the only example in the files (groups 20 and 63).
+[Commands](31-commands.md) describes the ops 4D to 60.
 
 ## Rules
 

@@ -1,6 +1,6 @@
 # LZSS
 
-Each member of a [BZZ archive](11-bzz.md) is one LZSS stream. The method and the count are the only header.
+Each member of a [BZZ archive](11-bzz.md) is one LZSS stream. The header has only the method and the count.
 
 ## Layout
 
@@ -8,14 +8,14 @@ Each member of a [BZZ archive](11-bzz.md) is one LZSS stream. The method and the
 |---|---|---|---|
 | 0x00 | u8 | method | 0x0B in all files |
 | 0x01 | u24, big-endian | count | Number of tokens, minus 1 |
-| 0x04 | | | Groups of tokens |
+| 0x04 | Group[] | groups | Up to the last token |
 
 ### Method
 
 | Bits | Meaning | Value for 0x0B |
 |---|---|---|
-| 0 to 2 | 7 − number of length bits | 3, that is 4 length bits |
-| 3 to 4 | Shift of the long lengths | 1 |
+| 0 to 2 | `7 − n`, where `n` is the number of length bits in a match | 3, thus `n` is 4 |
+| 3 to 4 | Shift `s` of the long lengths | 1 |
 
 ### Group
 
@@ -28,7 +28,7 @@ Each member of a [BZZ archive](11-bzz.md) is one LZSS stream. The method and the
 
 | Flag | Size | Meaning |
 |---|---|---|
-| 1 | 1 byte | Literal: copy this byte to the output |
+| 1 | u8 | Literal: copy this byte to the output |
 | 0 | u16, big-endian | Match: copy bytes from the output |
 
 For method 0x0B, a match has these fields:
@@ -36,7 +36,7 @@ For method 0x0B, a match has these fields:
 | Bits | Contents |
 |---|---|
 | 0 to 3 | Length code |
-| 4 to 15 | Distance back from the end of the output |
+| 4 to 15 | Distance in bytes, back from the end of the output |
 
 ## Values
 
@@ -48,20 +48,19 @@ Lengths for method 0x0B:
 
 ### Lengths for all methods
 
-With `n` length bits and shift `s`:
+The limit `t` separates the short and the long lengths. It is `(2^n − 1) / 2`, rounded down, or 0x13 if `n` is 5 or more.
 
-| Step | Rule |
+| Case | Length |
 |---|---|
-| Limit | t = (2^n − 1) / 2, rounded down. With 5 or more length bits: t = 0x13. |
-| Code ≤ t | Length = code + 3 |
-| Code > t | Length = ((code − t) << s) + t + 3 |
+| `code ≤ t` | `code + 3` |
+| `code > t` | `((code − t) << s) + t + 3` |
 
 All files use method 0x0B.
 
 ## Rules
 
 - The copy goes byte by byte. A match can use bytes that it writes itself: distance 1 repeats the last byte.
-- In some streams, the last token is missing. Stop at the end of the input.
+- In some streams, the last token is missing or not complete. Stop at the end of the input.
 
 ## Example
 

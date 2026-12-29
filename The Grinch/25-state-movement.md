@@ -32,20 +32,20 @@ s16[9] at offset 0x1C of the state.
 ### Values from variables
 
 If a value is positive and flag 4000 or 2000 is set in it, the game reads it from a level variable.
-The number of the variable is `value & 0x1FFF`.
+The number `n` of the variable is `value & 0x1FFF`.
 
 | Value | Use | Result |
 |---|---|---|
-| 0, 3, 5 | Wanted speed | L[n], signed |
-| 0, 3 | Launch, flag 4000 | L[n] × 4 |
-| 3 | Height of a jump, flag 4000 | L[n] × 16 |
-| 0, 3 | Launch and height of a jump, flag 2000 | L[n] × speed factor. [Action](33-actions.md) 58 sets the factor. |
-| 1 | Friction, only flag 4000 | L[n] × 32 |
-| 4 | Path | L[n] |
-| 6 | Range | L[n] × 16 |
+| 0, 3, 5 | Wanted speed | `L[n]`, signed |
+| 0, 3 | Launch, flag 4000 | `L[n] × 4` |
+| 3 | Height of a jump, flag 4000 | `L[n] × 16` |
+| 0, 3 | Launch and height of a jump, flag 2000 | `L[n] × speed factor`. [Action](33-actions.md) 58 sets the factor. |
+| 1 | Friction, only flag 4000 | `L[n] × 32` |
+| 4 | Path | `L[n]` |
+| 6 | Range | `L[n] × 16` |
 
 In some states of `WFFC01` the friction is 0x7D00. Flag 4000 is set in this value, so the game reads memory after the variables.
-Probably the author meant 32000 (guess).
+The number is 32000, which is probably the intended friction (guess).
 
 ## Start of a state
 
@@ -76,8 +76,6 @@ The game calculates the speed that moves the object to the middle of `target`.
 The highest point of the jump is `up` above that middle. If the object is already higher than this point, it jumps `up` higher.
 If the game does not find `target`, the object starts with the speed `forward` and `up`.
 
-Flag 100 in `flags_2` includes the speed of the target in the calculation. No file uses it.
-
 ## Wanted speed
 
 The game calculates the wanted speed again in each tick, in the axes of the object, and turns it with the object.
@@ -105,7 +103,7 @@ The game calculates the wanted speed again in each tick, in the axes of the obje
 ### Rise and swing
 
 The object hangs below a point that is 200 above it. It rises with `up`, and the stick tilts it around this point.
-The players use it, and an object in `MGCR01`.
+Only the players use it.
 
 ### Speed in the air
 
@@ -140,7 +138,7 @@ Flag 80000000 in `flags_0` also switches gravity off. It is the flag of objects 
 | flags_1 | 200000 | Also turn up and down to `target` (only with 1000). Do not turn back to upright. |
 | flags_1 | 4 | Stand at a right angle to the ground |
 
-- The object turns by a part of the remaining angle in each tick: 1/64, or 1 / 2^(n + 2) with flag 20.
+- The object turns by a part of the remaining angle in each tick: 1/64, or `1 / 2^(n + 2)` with flag 20.
   `n` is the turn speed (op 1D of the [object](23-objects.md#behavior)), and 2 if that is 0.
 - If the angles x and z are not 0, the object slowly turns back to upright. Flags 4 and 200000 in `flags_1` prevent this.
 
@@ -176,7 +174,7 @@ Flag 80000000 in `flags_1`. Only the players use it.
 | flags_2 | 1 | Swim. The object stays below the surface of the water, without gravity. | `WLUW01` |
 | flags_2 | 2 | With 1: dive. The stick turns the object in all directions. | `WLUW01` |
 | flags_2 | 4 | With 1: turn the front up, at most 45° | `WLUW01` |
-| flags_2 | 8 | The stick turns the object around all axes (guess: a sled in the air) | `WRSX01` |
+| flags_2 | 8 | The stick leans the object to the side and turns its front up or down, both at most 45°. The lean turns the object around y. | `WRSX01` |
 | flags_2 | 80 | Bicycle: the stick leans the object, and the lean turns it. The angle x follows the ground. | `WRBIKE01` |
 
 ## Attack
@@ -232,14 +230,24 @@ The code has these flags, but no file uses them.
 | Word | Flag | Description |
 |---|---|---|
 | flags_0 | 20, 40 | Pick up an object. Release it. |
+| flags_0 | 20000 | An object that this object carries can attack with the sphere and the line |
+| flags_0 | 10000000 | The object bounces from the surfaces that it hits. `bounce` of the [object](23-objects.md) gives the strength. |
 | flags_1 | 2 | Look for an object to pick up. Sets 200000 in `status_0`. |
 | flags_1 | 40 | The direction is at most `range` × 32 from the direction of the camera |
 | flags_1 | 400 | Turn by at most the turn speed in each tick |
-| flags_1 | 200 | The look-around view can start (guess) |
+| flags_1 | 200 | The camera can follow this object instead of the active player (guess) |
 | flags_1 | 40000 | Release the object that it carries, with a different status flag |
 | flags_1 | 800000 | [Zones](23-objects.md#zones) test this object |
-| flags_2 | 20 | Limits the speed to `range` × 16 |
+| flags_2 | 20 | Limits the speed to `range × 16` |
+| flags_2 | 40 | With flag 100 in `flags_1`: the object also turns up and down to the path |
+| flags_2 | 100 | A launch in the direction of `target`, or a jump to it, includes the speed of the target |
+| flags_2 | 800 | The left and right buttons turn the object |
+| flags_2 | 1000 | The stick leans the object and turns its front up or down. The lean turns the object around y. |
+| flags_2 | 4000 | With flag 80 in `flags_1`: turn by at most 0x50 in each tick |
 | flags_2 | 20000 | No shadow |
+| flags_2 | 40000 | With flag 20 in `flags_0`: find the object, but do not pick it up (guess) |
+| flags_2 | 80000 | With flag 20 in `flags_0`: look for the object at the reference node, not in front of this object |
+| flags_2 | 100000 | With flag 20 in `flags_0`: changes the search for the object (guess) |
 
 ## Example
 

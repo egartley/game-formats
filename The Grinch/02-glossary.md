@@ -3,11 +3,13 @@
 | Term | Meaning |
 |---|---|
 | Action | A part of a rule that does something |
+| Active player | One of the two players. Object references 0 and 1 select it. |
 | Archive | A BZZ file |
 | Bank | A set of sounds with a header and samples |
 | Condition | A part of a rule that is true or false |
 | Emitter | The settings that make particles |
 | Event | A number that starts a transition |
+| Fade color | The color to which the screen fades, usually black |
 | Far polygon | A simple polygon for a large distance |
 | Fog row | A copy of the colors of a texture, mixed with the fog color |
 | Frame | One step of an animation |
@@ -24,10 +26,13 @@
 | Near polygon | A detailed polygon for a small distance |
 | Node | An element of an octree or of a skeleton |
 | Object | An item, character, zone or controller in a level |
+| Object reference | A number that selects an object in the rules |
 | Octree | A tree that divides a cube into 8 parts at each step |
 | Op | A command code, with its operands |
 | Operand | Data that belongs to an op |
+| Path | A line of points that a camera or an object follows |
 | Portal | An opening through which a different section is visible |
+| Projectile | An object that flies and causes damage at a hit |
 | Reference node | A skeleton node that marks a position |
 | Resource | A model, animation or sprite with an id |
 | Rule | Conditions, and the actions that follow them |

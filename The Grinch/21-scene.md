@@ -8,7 +8,7 @@ Each archive has this group two times, with the same contents.
 
 | Op | Operand | Description |
 |---|---|---|
-| 2A | s16[3], u16 | Start position of the camera. The game does not use the u16. |
+| 2A | s16[3], u16 | Start position of the camera x, y, z. The u16 is 0x8000 in all files and is not used. |
 | 3C | DrawSettings | Distances for world sections |
 | 3D | PoolSizes | Sizes of the memory pools |
 | 66 | u8[3] | Red, green, blue of the fog color. The game uses it when it loads the [textures](40-textures.md#fog-rows). 0x84, 0x84, 0x84 in all archives except `WRSX01`, which has 0, 0, 0. |
@@ -43,10 +43,10 @@ Each value is a number of records, unless the description says bytes.
 | 0x14 | u32 | Bytes for the GPU packets of one frame, rounded down to a multiple of 8 | |
 | 0x18 | u16 | Depth list entries | 0x08 |
 | 0x1A | u16 | Surface marks, such as footprints (guess) | 0x28 |
-| 0x1C | u16 | unknown_1c | 0xA0 |
-| 0x1E | u16 | Trail effects | 0x14 |
+| 0x1C | u16 | [Collision shapes](B-runtime.md#collision-shape-0xa0-bytes) of objects | 0xA0 |
+| 0x1E | u16 | Objects that follow a [path](25-state-movement.md#path) | 0x14 |
 | 0x20 | u16 | Active objects | |
-| 0x22 | u16 | Not used | |
+| 0x22 | u16 | 0 in all files. Not used. | |
 
 ## World section (group 20)
 
@@ -59,8 +59,8 @@ A world section is one part of the level geometry. Each group places one world m
 | 11 | u16[3] | Rotation x, y, z |
 | 12 | u32[3] | Scale x, y, z |
 | 10 | s32[3] | Position x, y, z |
-| 38 | u16 | Depth bias of the player in this section. 0 in most sections. |
-| 42 | s8 | Not used. 1 in all sections. |
+| 38 | u16 | Depth bias of the player in this section. The game uses only the low byte. 0, except in section 1 of `WVDT01` (0x19) and section 2 of `WFFC01` (0x28). |
+| 42 | s8 | 1 in all sections. Not used. |
 | 62 | | No effect |
 
 ## Data references

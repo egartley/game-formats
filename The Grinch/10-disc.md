@@ -10,8 +10,8 @@
 | `LEVEL/*/CC/*.BZZ` | Cutscene stages (guess) |
 | `CC/*.BZZ` | Introduction, end and credits |
 | `TITLE/*.BZZ` | Title screen, language selection |
-| `LOADING/*.BZZ` | Screens at the start of the game |
-| `TIM/*.TIM` | Images for the status display, and a floor texture |
+| `LOADING/*.BZZ` | Three screens that the game shows one after the other when it starts |
+| `TIM/*.TIM` | [Images](#images) of blueprints, and one floor texture |
 | `XA/MUSIC.XA` | [Music](#music) |
 | `XA/SPEECHES.XA` | [Speech and streamed animations](51-streams.md) |
 | `DUMMY.DAT` | 33516000 zero bytes |
@@ -45,7 +45,8 @@ The name of a level file is an area code, then a level code. The area names are 
 ## Level numbers
 
 The game does not use file names. The executable has a table of 70 files at 0x800839E4.
-Each entry is `u32 first_sector, u32 size`. The level number is the index in this table. An entry of zeros is not used.
+Each entry is `u32 first_sector, u32 size`. The level number is the index in this table.
+The numbers that are not in the next table have no file: their entry has only zeros.
 
 | Number | File | First sector | Size |
 |---|---|---|---|
@@ -96,13 +97,38 @@ Each entry is `u32 first_sector, u32 size`. The level number is the index in thi
 - [Behavior lists](30-behavior.md) use the level number to go to a level (op 56 with flag 1000, action 77).
 - The sizes of the XA files are for 2336 bytes in each sector.
 
+## Images
+
+The TIM files are standard TIM images.
+
+| File | Size in pixels | Colors |
+|---|---|---|
+| `FLOOR` | 64 × 64 | 256 |
+| `BI`, `BPRINT`, `GC`, `LS`, `MM`, `OCD`, `REL`, `RS`, `SG` | 192 × 96 | 16 |
+
+The images of 192 × 96 are blueprints. All images use the same position (64, 0) in video memory.
+A second table at 0x80083C1C gives the place of 8 images on the disc. Its entries have the same form as in the table of files.
+`FLOOR` and `LS` are not in this table.
+
+| Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| File | `BI` | `REL` | `RS` | `SG` | `OCD` | `MM` | `GC` | `BPRINT` |
+
 ## Music
 
-`XA/MUSIC.XA` contains 24 tracks in 6 groups. The four tracks of a group are mixed in the same sectors, and each has its own XA audio channel.
+`XA/MUSIC.XA` contains 24 tracks in 6 groups. The sectors of the four tracks of a group alternate, and each track has its own XA audio channel.
 
 - Track numbers start at 2. Action 7E uses these numbers.
-- Group = (track − 2) / 4. Channel = (track − 2) modulo 4.
-- Two tables in the executable give the lengths: 0x80085790 for groups, in sectors, and 0x800857A0 for tracks, in units of 4 sectors.
+- `group = (track − 2) / 4`, rounded down. `channel = (track − 2) mod 4`.
+- Two tables of u16 in the executable give the lengths:
+
+| Table | Index | Unit |
+|---|---|---|
+| 0x80085790 | `group + 2` | Sectors |
+| 0x800857A0 | `track` | 4 sectors |
+
+- The first sector of a group is the sum of the lengths of all groups before it.
+- The game plays 75 sectors in each second.
 
 | Track | Group | Channel | First sector of the group | Sectors | Seconds |
 |---|---|---|---|---|---|

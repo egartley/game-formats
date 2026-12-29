@@ -70,6 +70,23 @@ the state, 1 in `flags_2` of the state.
 If two or more polygons block an object, it moves along the line between them. If this line is not steep and the object
 falls, the object stands there.
 
+## Other objects
+
+In each search, the game finds at most 25 objects near the moving object. Both objects must have flag 100 in `flags_0`.
+In these cases the two objects do not stop each other. They only touch, and the game calculates this after the movement:
+
+| Case | Exception |
+|---|---|
+| The moving object has 02000000 in `flags_0` | The other object has 40000000 in `flags_0` |
+| The other object has 02000000 or 400 in `flags_0` | |
+| One is a player, the other has 400000 in `flags_2` | |
+| The state of the moving object has 2000 in `flags_1`, the other object has 10000000 in `flags_0` | |
+
+For a touch, an object with flag 400 in `flags_0` is a sphere. Its radius is the largest half size of its box.
+
+The game keeps the [shape](B-runtime.md#collision-shape-0xa0-bytes) of an object and calculates it again only after the object
+moves or turns, or after 02000000 or 40000000 in its `flags_0` changes. If all records are in use, the game takes the record that it did not use for the longest time.
+
 ## Friction
 
 `f = surface friction × state friction / 0x1000 + object friction`, limited to 0 to 0x1000.
@@ -140,7 +157,7 @@ Surface flag 80. When the game draws the shadow of an object with flag 200 in `f
 Only the players in `WFCC01`, `WFFC01`, `WVCH01` and `WVCT01` have this flag, and some other objects in `WVCH01`.
 These are the levels with such surfaces.
 
-- On a surface with flag 80, the object and its children get flag 1000 in `status_2`. Their brightness changes in 8 steps (guess: they become darker).
+- On a surface with flag 80, the object and its children get flag 1000 in `status_2`. In 8 steps, their colors change to a mix of half the color and half the fade color. The fade color is usually black, so they become darker.
 - `WFFC01` tests this flag together with "can see". The player can hide in the shade.
 
 ## Camera
@@ -151,7 +168,7 @@ The camera moves as a sphere. It uses the same search, without an object.
 |---|---|---|
 | 2 | Ignored | Ignored |
 | 4 | Solid | Solid |
-| 10 | Ignored | Solid. The camera then uses the middle of this polygon, to go around it (guess). |
+| 10 | Ignored | Solid. The camera keeps the normal and the middle of this polygon, probably to go around it (guess). |
 | 20, 100 | Ignored | Ignored |
 | 1000 to 8000 | Solid | Ignored |
 

@@ -26,14 +26,14 @@ A sample ends where the next one starts.
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | u8 | priority | 0 in all files |
-| 0x01 | u8 | flags | 4 = reverb. 0 in all files. |
+| 0x01 | u8 | flags | Flag 4: reverb. 0 in all files. |
 | 0x02 | u16 | volume | |
-| 0x04 | u16 | pan | Not used |
-| 0x06 | u16 | unknown_06 | Not used |
+| 0x04 | u16 | pan | The game does not use it |
+| 0x06 | u16 | unknown_06 | The game does not read it |
 | 0x08 | u16 | pitch | 0x1000 = 44100 Hz |
 | 0x0A | u16 | adsr_1 | Value for the sound processor (SPU) |
 | 0x0C | u16 | adsr_2 | Value for the SPU |
-| 0x0E | s16 | sample | Sample number, −1 = none |
+| 0x0E | s16 | sample | Sample number. A tone without a sample has −1. |
 
 ## Rules
 

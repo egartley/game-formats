@@ -25,9 +25,9 @@ The game reads it from the disc during playback.
 |---|---|---|---|
 | 0x00 | u16 | frame_count | There is no end frame |
 | 0x02 | u16 | ticks | Ticks for each frame. 1 in all streams. |
-| 0x04 | u16 | buffer_size | Size of the buffer in sectors |
+| 0x04 | u16 | buffer_size | Size of the buffer in sectors. More than 10 stops the stream. |
 | 0x06 | u16 | data_sectors | 1 |
-| 0x08 | u16 | sector_rate | 75 sectors in each second |
+| 0x08 | u16 | sector_rate | 75 sectors in each second. The game does not read it. |
 | 0x0A | u16 | frame_rate | Frames for each data sector × 4096. 0x3333 = 3.2. |
 | 0x0C | StreamFrame[frame_count] | frames | |
 
@@ -38,7 +38,7 @@ This gives 75 / 8 × 3.2 = 30 frames in each second.
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | u16 | size | Size of the frame and its padding in bytes |
-| 0x02 | u16 | checksum | Sum of the first 4 and the last 4 of these bytes |
+| 0x02 | u16 | checksum | Sum of the first 4 and the last 4 of these bytes. If it is wrong, the game stops the stream. |
 | 0x04 | [Frame](50-animation.md#frame) | frame | Zeros fill it to a multiple of 4 bytes |
 
 ## Rules

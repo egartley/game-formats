@@ -55,7 +55,7 @@ A command can use only one of these flags. If there are more, the game uses the 
 | 800 | Path distance = `b` |
 | 1000 | Path height = `b` |
 | 2000 | Path flags = `b` |
-| 4000 | The path mode follows object `b`. 0 = the player. No file uses it. |
+| 4000 | The path mode follows object `b`, or the player if `b` is 0. No file uses it. |
 | 8000 | Near distance = `b` |
 | 10000 | Side force = `b`. No file uses it. |
 | 20000 | Height = `b` |

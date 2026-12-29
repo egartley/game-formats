@@ -11,11 +11,11 @@ Credit for reverse-engineering the format:
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x000 | u32 | version | 1 in all files |
-| 0x004 | u32 | reservation | Distance in memory from the start of member 1 to the work area of member 4, in bytes |
+| 0x000 | u32 | compressed | 1 in all files. If the value is 0, the game does not decompress the members that it loads after member 3. |
+| 0x004 | u32 | reservation | Distance in memory from the start of member 1 to the start of member 3, in bytes. More than the size of member 1 after decompression. |
 | 0x008 | u32 | count | Number of members |
 | 0x00C | Member[count] | members | Member table |
-| | | | Zeros up to 0x7FC |
+| | | | 0 in all bytes up to 0x7FC |
 | 0x7FC | s32 | checksum | Sum of the bytes 0x000 to 0x7FB, each read as s8 |
 | 0x800 | | | Member data, in table order |
 
@@ -24,7 +24,7 @@ Credit for reverse-engineering the format:
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | u32 | type | See Member types |
-| 0x04 | u32 | packed_size | Compressed size in bytes |
+| 0x04 | u32 | packed_size | Compressed size in bytes, a multiple of 4 |
 | 0x08 | u32 | padded_size | `packed_size`, rounded up to a multiple of 0x800 |
 
 ## Values
@@ -41,7 +41,7 @@ Credit for reverse-engineering the format:
 | 7 | German speech | 2 |
 | 8 | Spanish speech | 3 |
 | 9 | Italian speech | 4 |
-| A | Speech in an unknown language | 5 |
+| A | Japanese speech. The game has no Japanese text. | 5 |
 | B | Same data as type 6 | 6 |
 
 ### Member order
@@ -53,9 +53,11 @@ Credit for reverse-engineering the format:
 
 ## Rules
 
-- Each member is one [LZSS](12-lzss.md) stream. Zeros fill the space after it.
-- The game does not load an archive if the checksum is incorrect.
-- The game loads only the speech member of the current language setting.
+- Each member is one [LZSS](12-lzss.md) stream. It can end up to 3 bytes before `packed_size`. These bytes can have any value.
+- Zeros fill the space from `packed_size` to `padded_size`.
+- If the checksum is incorrect, the game loads the archive again, until it is correct.
+- The game loads only the speech member of the current language setting. A setting of more than 6 becomes 0.
+- In `CCMCCAVE`, all speech members have the same data.
 - `MGBB01.BZZ` has 0x6000 zero bytes after the last member.
 
 ## Example
@@ -63,7 +65,7 @@ Credit for reverse-engineering the format:
 `LEVEL/WV/WVDT01.BZZ`:
 
 ```
-000  01 00 00 00                            version      1
+000  01 00 00 00                            compressed   1
 004  40 0D 03 00                            reservation  0x30D40
 008  0A 00 00 00                            count        10
 00C  01 00 00 00  70 BB 00 00  00 C0 00 00  type 1, packed 0xBB70,  padded 0xC000
@@ -73,7 +75,3 @@ Credit for reverse-engineering the format:
 800  0B 00 77 C2 ...                        member 1, LZSS stream
 C800                                        member 3
 ```
-
-## Unknown
-
-See [Appendix D](D-unknown.md#bzz-archive).

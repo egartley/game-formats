@@ -34,20 +34,20 @@ The level script gives the offset and size of the data in the other archive entr
 | [Conventions](01-conventions.md) | Number types, scales, axes, evidence | |
 | [Glossary](02-glossary.md) | Terms | |
 | [Disc](10-disc.md) | Files, level numbers, music | |
-| [BZZ archive](11-bzz.md) | Container of all level data | LZSS |
-| [Level script](20-script.md) | Member 1 | Scene, Resources, Objects, States (with Movement) |
-| [Behavior](30-behavior.md) | Rules that control objects | Commands, Conditions, Actions, Variables, Camera |
-| [World model](42-world-model.md) | Level geometry | Polygons, Textures, Sky |
-| [Object model](43-object-model.md) | Characters and items | Polygons, Textures, Sprites (with Particles) |
-| [Animation](50-animation.md) | Skeletons and movement | Streams |
-| [Collision](60-collision.md) | Collision mesh | Movement |
-| [Sound bank](70-sound-bank.md) | Effects and speech | Sound script |
+| [BZZ archive](11-bzz.md) | Container of all level data | [LZSS](12-lzss.md) |
+| [Level script](20-script.md) | Member 1 | [Scene](21-scene.md), [Resources](22-resources.md), [Objects](23-objects.md), [States](24-states.md), [Movement of states](25-state-movement.md) |
+| [Behavior](30-behavior.md) | Rules that control objects | [Commands](31-commands.md), [Conditions](32-conditions.md), [Actions](33-actions.md), [Variables](34-variables.md), [Camera](35-camera.md) |
+| [World model](42-world-model.md) | Level geometry | [Polygons](41-polygons.md), [Textures](40-textures.md), [Sky](46-sky.md) |
+| [Object model](43-object-model.md) | Characters and items | [Sprites](44-sprites.md), [Particles](45-particles.md) |
+| [Animation](50-animation.md) | Skeletons and movement | [Streams](51-streams.md) |
+| [Collision](60-collision.md) | Collision mesh | [Movement and collision](61-movement.md) |
+| [Sound bank](70-sound-bank.md) | Effects and speech | [Sound script](71-sound-script.md) |
 | [Text](72-text.md) | Strings in five languages | |
-| [Recorded input](73-input.md) | Controller data (demos) | |
+| [Recorded input](73-input.md) | Controller data | |
 
 ## Appendices
 
-| Appendix | Subject |
+| Page | Subject |
 |---|---|
 | [A: Archives](A-archives.md) | Contents of each archive |
 | [B: Run-time structures](B-runtime.md) | Structures in memory |

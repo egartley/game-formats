@@ -21,7 +21,7 @@
 | Angle | 0x1000 | One full turn |
 | Scale | 0x1000 | 1.0 |
 | Normal | 0x4000 | 1.0 |
-| Friction | 0x1000 | Normal friction |
+| Friction | 0x1000 | 1.0, the normal friction |
 | Color on a texture | 0x80 | No change |
 | Tick | 1 | 1/30 second |
 
@@ -31,7 +31,7 @@ The axes are right-handed. **Y points down**, so the top of a box has the smalle
 
 ## Evidence
 
-All facts are confirmed in the game code or in the data. The tag **(guess)** marks a fact that is probable, but not confirmed.
+A statement without a tag is confirmed in the game code or by a check of all files. The tag **(guess)** marks a statement that is probable, but not confirmed.
 [Appendix C](C-evidence.md) gives the code addresses and the data checks.
 
 ## Unknown fields

@@ -4,26 +4,18 @@
 
 | Subject | Question |
 |---|---|
-| `LS.TIM` | It is not in the image table. Is it used? |
+| `LS.TIM`, `FLOOR.TIM` | They are not in the image table, and the game does not use file names. Are they used? |
 | Level codes | Names of the levels that have no name in Appendix A |
-
-## BZZ archive
-
-| Subject | Question |
-|---|---|
-| Member type A | Which language is it? |
 
 ## Level script
 
 | Subject | Question |
 |---|---|
-| Scene settings, pool 0x1C | What are the records of 0xA0 bytes? |
-| Object types 03, 04, 0A, 1F, 23 | Purpose |
-| Object flags | All flags that are not in the table |
-| Zone flag 100 (`flags_0`) | Purpose |
-| Activity | All flags that are not in the table |
-| State flag 1 (`flags_1`) | Purpose. The code that moves objects does not read it. |
-| Play flag 40 | Purpose |
+| Object flags 10000, 20000, 01000000 (`flags_2`) | What do they change for climbing, attached objects and pushed objects? No file uses them. |
+| Object flags 4 (`flags_1`), 100, 8000 (`flags_2`) | The game does not read them. What did they mean? |
+| Zone flag 100 (`flags_0`), activity flag 100 | The game does not read them. What did they mean? |
+| State flag 1 (`flags_1`) | Purpose. No code that tests this flag is known. |
+| State flag 100000 (`flags_2`) | What does it change in the search for an object to pick up? No file uses it. |
 
 ## Behavior
 
@@ -33,54 +25,48 @@
 | Paths of `WRSX01` | States use path 87. What are 88, 89 and 91 for? |
 | Camera path 272 | A command in `MGPR01` uses it, but the archive does not have it. Why? |
 | Op 5E | Flags 4, 8, 20, 80, 200, 400, 1000, 20000. No file uses them. |
-| Actions 65, 70 | Is the effect a trail or a beam? |
-| Action 88 | Meaning of the total |
-| Action 51, condition 42 | Meaning of the bits |
-| Status words | Meaning of most bits of `status_0`, `status_1`, `status_2` |
-| Variables | Meaning of all other variables |
+| Conditions 1E, 22, 23 | Purpose. No file uses them. |
+| `status_0`, flags 800, 20000000 | Purpose. The code clears or tests them, but does not set them. |
+| `status_1`, flag 80000 | Purpose. The camera code tests it, but no code sets it. |
+| `status_1`, flag 400000 | Rules set and clear it with a change of the player, but nothing tests it. What did it mean? |
+| G[62] | Purpose. The game keeps it when it clears the saved variables. |
+| G[75] bit 40, G[87], G[90], G[92] | Exact meaning of the values |
+| G[83], bits 1, 4, 10, 20 | Which items are they? |
+| G[104] to G[107] | Which object does each bit mean? |
+| Level variables | Meaning of the variables that are not in the [table](34-variables.md#level-variables). It is different in each level. |
 
 ## Graphics
 
 | Subject | Question |
 |---|---|
-| Polygon flags 0100 (world) and 8000 (object) | Purpose |
 | Portal `unknown_00` | Purpose |
-| Picture `flags`, `unknown_04` | Purpose of bit 0 and of `unknown_04`. Is bit 3 the semi-transparent flag? |
-| Emitter setting 13 | Purpose |
-| [Missing images](40-textures.md#missing-images) | Why did the build of the game omit them? |
+| Picture `flags`, `unknown_04` | Purpose of bit 0 and of `unknown_04` |
 | Clear color | Which color is visible behind an open part of a sky? |
 
 ## Animation
 
 | Subject | Question |
 |---|---|
-| `unknown_00` | Purpose of the value 0x50 |
-| Op 600 | Which event is it? No file uses it. |
+| `unknown_00` | Purpose of the value 0x50. The game does not read it. |
+| Op 600 | Which value does it put in the node? No file uses it. |
 
 ## Sound
 
 | Subject | Question |
 |---|---|
-| Sound flags 1000, 2000 | Purpose |
-| Member type A | See [BZZ archive](#bzz-archive) |
+| Sound flag 1000 | The game does not read it. What did the build tool mean? |
 
 ## Text
 
 | Subject | Question |
 |---|---|
 | Command 10 | Meaning of the flags |
-| Command 1C | Effect of values more than 50 |
 | Command 19 | Purpose of the layer |
-| Fonts | Which code selects the font of template 104? |
 
 ## Collision
 
 | Subject | Question |
 |---|---|
-| Node `unknown_03` | Values in some roots: 0x3C, 0x4A, 0x5A, 0x6C, 0x75, 0x80, 0xCD. The game does not read them. Possibly not initialized (guess). |
-| Polygon `unknown_14` | The game does not read them. Which measure is it? |
-| Surface `unknown_02` | The game does not read it. Different from `friction` in `WDOPP01`, `CCWFCA`, `WFCA01`, `WLCC01`, `WRSX01`, `WVCH01`, one surface each. |
-| Surface `unknown_06` | The game does not read it |
+| Polygon `unknown_14` | The game does not read it. Which measure did the build tool store? See [Rules](60-collision.md#rules). |
 | Flags 20000, 80000 | The code and the scripts do not test them. What did the build tool mean? |
-| Shade | How does the brightness value change the colors? |
 | `MGPR01`, `WDIPP01` | Some polygons are in many more leaves than they touch |

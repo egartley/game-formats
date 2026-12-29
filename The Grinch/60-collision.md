@@ -11,29 +11,29 @@ All archives have a mesh, except the three `LOADING` archives.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u16 | node_count | 1 + 8 × number of inner nodes. Includes empty children. |
-| 0x02 | u16 | polygon_count | |
+| 0x00 | u16 | node_count | 1 + 8 × the number of inner nodes. Includes empty children. Not used. |
+| 0x02 | u16 | polygon_count | Number of polygons. Not used. |
 | 0x04 | u32 | surfaces | Offset of the surfaces |
-| 0x08 | u32 | surface_count | |
+| 0x08 | u32 | surface_count | Number of surfaces |
 | 0x0C | u32 | vertices | Offset of the vertices |
 | 0x10 | u32 | polygons | Offset of the polygons |
 | 0x14 | s16[3] | corner | Minimum x, maximum y, minimum z of the root cube |
-| 0x1A | u16 | zero | 0 |
-| 0x1C | u32 | edge | Edge length of the root cube |
+| 0x1A | u16 | zero | 0 in all files. Not used. |
+| 0x1C | u32 | edge | Edge length of the root cube, in world units |
 | 0x20 | Node[] | nodes | Octree. The first node is the root. |
 
-The order in the file is header, nodes, polygons, vertices, surfaces.
+The offsets are from the start of the mesh. The order in the file is header, nodes, polygons, vertices, surfaces.
 
 ### Node
 
-An inner node has 20 bytes. A leaf has 6 + 2 × `count` bytes, rounded up to a word.
+An inner node has 20 bytes. A leaf has `6 + 2 × count` bytes, rounded up to a word.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u16 | parent | Node index. 0xFFFF = root. Not used. |
-| 0x02 | u8 | type | 0 = leaf, 1 = inner node |
-| 0x03 | u8 | unknown_03 | 0, except in some roots. Not used. |
-| 0x04 | u16[8] | children | Inner node: node indexes, 0 = empty |
+| 0x00 | u16 | parent | Index of the parent node, 0xFFFF in the root. Not used. |
+| 0x02 | u8 | type | 1 if the node is an inner node, 0 if it is a leaf |
+| 0x03 | u8 | unknown_03 | 0, except in the root of some meshes. Not used. |
+| 0x04 | u16[8] | children | Inner node: index of each child node, 0 if the child is empty. See Child number. |
 | 0x04 | u16 | count | Leaf: number of polygons |
 | 0x06 | u16[count] | polygons | Leaf: polygon indexes |
 
@@ -42,40 +42,40 @@ An inner node has 20 bytes. A leaf has 6 + 2 × `count` bytes, rounded up to a w
 | Node | word | 0x20 |
 | Polygon | word | First polygon |
 
-### Polygon (24 + 8 × `count` bytes)
+### Polygon (24 + 8 × count bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | s16[3] | normal | 0x4000 = 1.0. A floor has a negative y. |
-| 0x06 | s16 | surface | Surface number |
-| 0x08 | s32 | distance | `normal · p + distance = 0` for a point p on the plane |
-| 0x0C | s16[3] | center | Bounding sphere |
-| 0x12 | s16 | radius | Bounding sphere |
-| 0x14 | u16 | unknown_14 | Not used. Large in narrow polygons, see Rules. |
-| 0x16 | u16 | count | Number of vertices, 3 to 12. The game uses bit 15 at run time. |
-| 0x18 | Edge[count] | edges | |
+| 0x00 | s16[3] | normal | Unit vector, 0x4000 = 1.0. A floor has a negative y. |
+| 0x06 | s16 | surface | Number of the surface, from 0 |
+| 0x08 | s32 | distance | `normal · p + distance = 0` for each point `p` on the plane |
+| 0x0C | s16[3] | center | x, y, z of the center of the bounding sphere |
+| 0x12 | s16 | radius | Radius of the bounding sphere |
+| 0x14 | u16 | unknown_14 | Not used. Usually larger in narrower polygons, see Rules. |
+| 0x16 | u16 | count | Number of edges, 3 to 12. At run time, the game sets bit 15 to mark a polygon that it already tested. |
+| 0x18 | Edge[count] | edges | In order around the polygon |
 
 ### Edge (8 bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | s16[3] | normal | Points out of the polygon, in its plane. 0x4000 = 1.0. |
-| 0x06 | s16 | vertex | Vertex number. The edge goes from this vertex to the next one. |
+| 0x00 | s16[3] | normal | Unit vector in the plane of the polygon, 0x4000 = 1.0. Points out of the polygon. |
+| 0x06 | s16 | vertex | Number of the first vertex of the edge, from 0. The edge ends at the first vertex of the next edge. |
 
 ### Vertex (8 bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | s16[3] | position | x, y, z |
-| 0x06 | s16 | zero | 0 |
+| 0x06 | s16 | zero | 0 in all files |
 
 ### Surface (12 bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u16 | friction | 0x1000 = normal |
-| 0x02 | u16 | unknown_02 | Not used. Same as `friction` in most surfaces. |
-| 0x04 | u16 | id | Used by scripts. Not unique. |
+| 0x00 | u16 | friction | Multiplies the friction of the state of an object, 0x1000 = 1.0. See [Friction](61-movement.md#friction). |
+| 0x02 | u16 | unknown_02 | Not used. Same as `friction`, except in one surface of `CCWFCA`, `WDOPP01`, `WFCA01`, `WLCC01`, `WRSX01` and `WVCH01`. |
+| 0x04 | u16 | id | Scripts use it to find a surface. Not unique. |
 | 0x06 | u16 | unknown_06 | Not used. Same as `id` in all surfaces. |
 | 0x08 | u32 | flags | See Surface flags |
 
@@ -95,6 +95,7 @@ The child number is the sum of these values:
 
 - **Movement:** effect on a moving object. The links go to the details.
 - **Line query option:** a line query ignores the surface, unless the query has this option.
+- A surface with `flags` 0 is solid for all objects.
 
 | Flag | Movement | Line query option |
 |---|---|---|
@@ -113,22 +114,22 @@ The child number is the sum of these values:
 | 4000 | Solid only for objects with object flag 40000000 | 40 |
 | 8000 | Solid only for objects with object flag 80000000 | 80 |
 | 10000 | Snow. Only scripts test it, for the sound and effect of footsteps. | |
-| 20000 | Not used by the code or the scripts. On usual floors in `WDOPP01` and three `WL` levels. | |
-| 80000 | Not used by the code or the scripts | |
+| 20000 | Not used by the code or the scripts. Mostly on normal floors, in `WDOPP01`, `WLCC01`, `WLMC01` and `WLSC01`. | |
+| 80000 | Not used by the code or the scripts. On a slide in `WLMC01` and a wall in `WLSC01`. | |
 
 ## Rules
 
-- The center of the root cube is (x + edge/2, y − edge/2, z + edge/2), where x, y, z is `corner`.
+- The center of the root cube is `(x + edge / 2, y − edge / 2, z + edge / 2)`, where x, y, z is `corner`.
 - One polygon can be in more than one leaf.
 - [Movement and collision](61-movement.md#polygons) gives the limits of the normal y for a ground, a slope and a ceiling.
-- `unknown_14` × the smallest width of the polygon is not more than about 0x8000 in almost all polygons. The value can be 0. It is probably a measure of precision from the build tool (guess).
-- If one of the flags 1000 to 8000 is set, movement ignores flag 4.
+- `unknown_14 × width` is usually less than 33500, where `width` is the smallest width of the polygon. The value can be 0.
+  It is probably a measure of precision from the build tool (guess).
+- If one of the flags 1000 to 8000 is set, flag 4 has no effect on the movement of objects.
 - A line query needs only one of its options 10 to 80 to be equal to one of the surface flags 1000 to 8000.
 - The players have object flag 10000000. To let a player through, scripts change surface flag 1000 to 8000.
 - Objects collide with [simple shapes](61-movement.md#shapes), not with their models.
-- The friction of a surface multiplies the friction of the object on it.
 - Scripts can test the flags and id of a surface, and can change its flags and friction.
-- These archives contain the same 0xF8-byte dummy mesh: `CCEND2`, `CCEND3`, `CCINTRO2`, `CCINTRO3`, `CCINTRO4`, `CCWVPO`.
+- These archives contain the same dummy mesh of 0xF8 bytes: `CCEND2`, `CCEND3`, `CCINTRO2`, `CCINTRO3`, `CCINTRO4`, `CCWVPO`.
 - The flags are 0x3E4CCCCD in the dummy mesh and in one surface of `WDCA01`. This is the 32-bit float 0.2, not a set of flags (guess).
 
 ## Example

@@ -25,12 +25,12 @@ A sky has three [resources](22-resources.md):
 | Projection distance | 400. Zoom has no effect. |
 | Draw distance | 64000 |
 | Fog | None |
-| Drawing order | As all other polygons, but moved back by 128 |
+| Drawing order | As a [world section](42-world-model.md#drawing-order): moved back by 128 |
 
 ### Differences from other world models
 
 - No textures. All polygons have one color for each vertex.
-- No far polygons and no portals.
+- No far polygons and no portals. The count of the portal list is 0.
 - Almost all polygons face the camera. Only `MGCR01`, `MGPR01` and `WRSX01` have polygons that are visible from both sides.
 - Only `WRBIKE01` and `WRSX01` use the depth bias, to separate layers that are near each other.
 
@@ -40,7 +40,7 @@ Most domes are closed around the camera. These are not:
 
 | Archive | Opening |
 |---|---|
-| `MGPR01` | The dome covers only a quarter of the view, on one side |
+| `MGPR01` | The dome covers only one side: almost half of the horizon, from about 45 degrees below it to 40 degrees above it |
 | `WDOPP01` | More than 45 degrees below the horizon |
 | `CCINTRO3`, `MCCAVE01` | A round hole on one side, probably always behind the level (guess) |
 

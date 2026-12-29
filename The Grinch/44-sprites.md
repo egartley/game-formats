@@ -1,6 +1,6 @@
 # Sprites
 
-A sprite [resource](22-resources.md) (kind 17) is a set of flat pictures. Shadows, particles, text and marks on the ground use sprites.
+A sprite [resource](22-resources.md) (kind 17) is a set of flat pictures. Shadows, particles, text, marks on the ground and [animated textures](40-textures.md#animated-textures) use sprites.
 
 [Particles](45-particles.md) describes the effects that use sprites.
 
@@ -20,13 +20,13 @@ A sprite is an [object model](43-object-model.md) whose polygon block contains o
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | u16 | number | `count` to 1 |
-| 0x02 | u8 | flags | 1 or 9. Bit 3: semi-transparent (guess). All pictures with a blend mode other than 0 have it. |
+| 0x02 | u8 | flags | 1 or 9. Bit 3: semi-transparent. All pictures with a blend mode other than 0 have it. |
 | 0x03 | u8 | command | 0x64, the GPU command for a rectangle |
-| 0x04 | u16 | unknown_04 | 0 in most pictures |
+| 0x04 | u16 | unknown_04 | 0 in most pictures. The others have one value for each archive. The code that draws sprites does not read it. |
 | 0x06 | u16 | tpage | As in a [texture entry](41-polygons.md#texture-entry-12-bytes) |
 | 0x08 | u8[2] | uv | u, v of the top left corner |
 | 0x0A | u16 | clut | As in a texture entry |
-| 0x0C | u16 | width | In pixels. 0 = empty picture. |
+| 0x0C | u16 | width | In pixels. An empty picture has 0. |
 | 0x0E | u16 | height | In pixels |
 
 - A picture is always one whole [texture image](40-textures.md).

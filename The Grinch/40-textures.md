@@ -33,29 +33,38 @@ This page gives only the differences and the use in the game.
 
 ### Fog rows
 
-Row r of h rows is a mix of the first row and the fog color. The fog color is op 66 of the [scene settings](21-scene.md#scene-settings-group-3a).
+Each row is a mix of the first row and the fog color. In the table, `r` is the row and `h` is the number of rows. The fog color is op 66 of the [scene settings](21-scene.md#scene-settings-group-3a).
 
 | Row | Part of fog color |
 |---|---|
 | 0 | 0 |
-| r | r / h + 1 / 16, maximum 1 |
+| `r` | `r / h + 1 / 16` |
+
+With more than 16 rows, the part of the last rows is a little more than 1. The game limits each color component to its range.
+Transparent colors do not change.
 
 ### Position
 
 A polygon gives the position with a texture page and a color table address. See [Texture entry](41-polygons.md#texture-entry-12-bytes).
-Archives of levels load 192 × 96 images (status display) to the position (64, 0) many times. The last one stays.
+Archives of levels load 192 × 96 images ([blueprints](44-sprites.md)) to the position (64, 0) many times. The last one stays.
 
-### Missing images
+### Animated textures
 
-Some polygons use an image that no archive member contains. The image and its color table are always missing together.
-Their positions in video memory are free: no other image of the archive uses them.
+Some polygons use a position in video memory where member 3 loads no image. The game copies an image to this position at run time.
+An [object](23-objects.md) of type 02 or 14 controls the copy:
 
-- World sections and object models have such polygons.
-- In world sections, the near image is missing. For some of these polygons, the far image is also missing.
-- The far images that are present show normal pictures. Thus the near images had contents, and the build of the game omitted them (guess).
-- Many of these polygons are near the floor or in objects that are present from the start. The player can see them.
-- The game does not clear the texture area when it loads an archive. These polygons show the data that earlier archives left there.
-- The three screens at the start of the game fill the full texture area. Where no later archive wrote, the last screen leaves black.
+| Data | Source |
+|---|---|
+| Position of the image and of its color table | Ops 0B and 0C of the object. They agree with the texture entries of the polygons. |
+| Pictures | The [sprite](44-sprites.md) of the object, its resource of kind 17. All pictures of the sprite have the same size. |
+| Order and time, type 02 | The [states](24-states.md) of the object. Each state selects a [sprite animation](44-sprites.md#sprite-animation). |
+| Order and time, type 14 | Op 41 of the object. In the files, the game copies only the first picture. |
+
+- The game copies the image, then one row of colors: 16 or 256, from the color depth of the picture.
+- A polygon can use only a part of the image.
+- World sections and object models have such polygons. In a world section, the near image is always a copy.
+  The far image is an image from member 3 for most of these polygons, and the same copy for the others.
+- A program that shows a level without behavior can show the picture with which the object starts. For type 02, this is the first frame of the sprite animation of the start state.
 
 ## Example
 
