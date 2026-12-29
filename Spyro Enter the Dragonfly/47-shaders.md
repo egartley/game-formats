@@ -12,25 +12,25 @@ texture and one framebuffer blend. See [Meshes](40-meshes.md) and
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | argb | AmbientColor | |
-| 0x10 | argb | Color | |
-| 0x20 | argb | SpecularColor | |
-| 0x30 | argb | IncandescenceColor | |
-| 0x40 | f32 | Transparency | |
-| 0x44 | f32 | Reflectivity | |
-| 0x48 | f32 | Eccentricity | |
-| 0x4C | f32 | SpecularRollOff | |
-| 0x50 | f32 | GlowIntensity | |
-| 0x54 | f32 | RefractionIndex | |
+| 0x00 | argb | AmbientColor | Material value of the modeling tool. The drawing code does not read it. |
+| 0x10 | argb | Color | Material value of the modeling tool. The drawing code does not read it. |
+| 0x20 | argb | SpecularColor | Color of the light spot. See [Highlight textures](#highlight-textures). |
+| 0x30 | argb | IncandescenceColor | Material value of the modeling tool. The drawing code does not read it. |
+| 0x40 | f32 | Transparency | Material value of the modeling tool. The drawing code does not read it. |
+| 0x44 | f32 | Reflectivity | Material value of the modeling tool. The drawing code does not read it. |
+| 0x48 | f32 | Eccentricity | Size of the light spot. See [Highlight textures](#highlight-textures). |
+| 0x4C | f32 | SpecularRollOff | Brightness of the light spot. See [Highlight textures](#highlight-textures). |
+| 0x50 | f32 | GlowIntensity | Material value of the modeling tool. The drawing code does not read it. 0 in all files. |
+| 0x54 | f32 | RefractionIndex | Material value of the modeling tool. The drawing code does not read it. |
 | 0x58 | s32 | NumberRenderPasses | 0 to 4 |
-| 0x5C | RenderPass[NumberRenderPasses] | RenderPasses | |
-| | ref | HighlightTexture | |
-| | bool | Reflective | |
-| | bool | ReflectsLights | |
-| | bool | ReflectsEnvironment | |
-| | bool | Refractive | See Screen copy |
-| | bool | HasGlow | |
-| | bool | HasTransparency | |
+| 0x5C | RenderPass[NumberRenderPasses] | RenderPasses | The passes, in the order in which the game draws them |
+| | ref | HighlightTexture | The [highlight texture](45-texture-node.md#highlight-textures) of the shader. See [Highlight textures](#highlight-textures). |
+| | bool | Reflective | False in all files |
+| | bool | ReflectsLights | Selects the draw phase. See [Render mask of a mesh](#render-mask-of-a-mesh). |
+| | bool | ReflectsEnvironment | False in all files |
+| | bool | Refractive | See [Screen copy](#screen-copy) |
+| | bool | HasGlow | Selects the draw phase. See [Render mask of a mesh](#render-mask-of-a-mesh). |
+| | bool | HasTransparency | Selects the draw phase. See [Render mask of a mesh](#render-mask-of-a-mesh). |
 
 Offsets are from the end of the `c6Base` fields.
 
@@ -39,10 +39,10 @@ Offsets are from the end of the `c6Base` fields.
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | s32 | NumberBlendStages | 1 in all files |
-| 0x04 | Stage[NumberBlendStages] | Stages | |
-| | enum | BlendOperation | Framebuffer blend. See Blend operations. |
+| 0x04 | Stage[NumberBlendStages] | Stages | Texture and stage operations |
+| | enum | BlendOperation | Framebuffer blend. See [Blend operations](#blend-operations). |
 | | bool[4] | PixelWriteMask | Write red, green, blue, alpha |
-| | bool | FogEnabled | See [Lighting and fog](48-lighting.md#fog) |
+| | bool | FogEnabled | The pass gets [fog](48-lighting.md#fog) |
 | | bool | LightPass | Not used |
 
 ### Stage (116 bytes)
@@ -50,30 +50,32 @@ Offsets are from the end of the `c6Base` fields.
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | ref | Texture | A `c6Texture`. Not 0 in all files. |
-| 0x04 | Op | ColorOp | |
-| 0x12 | Op | AlphaOp | |
-| 0x20 | enum | TexCoordGenFunction | See Texture coordinate generators |
+| 0x04 | Op | ColorOp | Calculates the color. See [Stage operations](#stage-operations). |
+| 0x12 | Op | AlphaOp | Calculates the alpha. See [Stage operations](#stage-operations). |
+| 0x20 | enum | TexCoordGenFunction | See [Texture coordinate generators](#texture-coordinate-generators) |
 | 0x24 | mat4 | TexCoordTransform | Identity in all files |
-| 0x64 | argb | ConstantColor | |
+| 0x64 | argb | ConstantColor | No stage operation in the files uses it |
 
 ### Op (14 bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | enum | Arg1 | See Blend arguments |
+| 0x00 | enum | Arg1 | See [Blend arguments](#blend-arguments) |
 | 0x04 | bool | Invert1 | False in all files |
-| 0x05 | enum | BlendOp | See Blend operations |
-| 0x09 | enum | Arg2 | |
+| 0x05 | enum | BlendOp | See [Blend operations](#blend-operations) |
+| 0x09 | enum | Arg2 | See [Blend arguments](#blend-arguments) |
 | 0x0D | bool | Invert2 | False in all files |
 
 ### c6SpecularEnvNode (c6Transform + 5 + 8 × count bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | s32 | NumberSpecularShaders | |
-| 0x04 | ref[NumberSpecularShaders] | SpecularShaders | |
-| | ref[NumberSpecularShaders] | SpecularHighlightTextures | |
-| | bool | Default | |
+| 0x00 | s32 | NumberSpecularShaders | Number of shaders in the list |
+| 0x04 | ref[NumberSpecularShaders] | SpecularShaders | Shaders of the same graph |
+| | ref[NumberSpecularShaders] | SpecularHighlightTextures | The `HighlightTexture` of each shader |
+| | bool | Default | The game draws one light spot in each texture. See [Highlight textures](#highlight-textures). |
+
+Offsets are from the end of the `c6Transform` fields.
 
 ## Values
 
@@ -84,7 +86,7 @@ Offsets are from the end of the `c6Base` fields.
 | 0 | None |
 | 1 | PreviousStage |
 | 2 | ConstantColor |
-| 3 | IteratedDiffuseColor: the vertex color after lighting |
+| 3 | IteratedDiffuseColor, the vertex color after lighting |
 | 4 | IteratedSpecularColor |
 | 5 | TextureColor |
 | 6 | ConstantAlpha |
@@ -106,7 +108,7 @@ The stage operations in the files, as (`Arg1`, `BlendOp`, `Arg2`):
 ### Blend operations
 
 The same enumeration is used by `BlendOp` in a stage and by `BlendOperation` in a pass. For a pass, the game sets the
-GS ALPHA register: `out = (A − B) × C + D`. `Cs` and `As` are the color and alpha of the pass, and `Cd` and `Ad` are
+GS ALPHA register, which calculates `out = (A − B) × C + D`. `Cs` and `As` are the color and alpha of the pass, and `Cd` and `Ad` are
 the color and alpha in the framebuffer. Alpha 0x80 = 1.0.
 
 | Value | Name | Pass result |
@@ -116,7 +118,7 @@ the color and alpha in the framebuffer. Alpha 0x80 = 1.0.
 | 5 | SignedAdd2x | `(Cd − Cs) × 255 / 128`. No file uses it. |
 | 6 | Subtract | `Cd − Cs`. No file uses it. |
 | 8 | Modulate | `Cs × Ad`. No file uses it. |
-| 9 | Modulate2x | `Cs`. See Rules. |
+| 9 | Modulate2x | `Cs`. See [Passes](#passes). |
 | 12 | BlendOnTextureAlpha | `(Cs − Cd) × As + Cd`. No file uses it. |
 | 15 | BlendOnSourceAlpha | `(Cs − Cd) × As + Cd` |
 | 28 | SrcPlusDstXSrcAlpha | `Cd × As + Cs`. No file uses it. |
@@ -137,7 +139,7 @@ The other names of the enumeration are 0 None, 2 UseArg2, 4 SignedAdd, 7 AddSmoo
 | Value | Name | VU mode |
 |---|---|---|
 | 0 | None. No file uses it. | 0 |
-| 1 | UseTexCoord0: the texture coordinates of the mesh | 1 |
+| 1 | UseTexCoord0, the texture coordinates of the mesh | 1 |
 | 2 | UseTexCoord1. No file uses it. | 5 |
 | 19 | PerspectiveProjection. No file uses it. | 3 |
 | 20 | SphereReflectionMap | 2 |
@@ -166,7 +168,7 @@ All other values give VU mode 0. Their names are in the executable table `c6TexC
 
 ### Generated coordinates
 
-`N` is the normal in view space, with length 1. X points right, Y up and Z to the camera. `sx` and `sy` are the position of
+`N` is the normal in view space, with length 1. x points right, y points up and z points to the camera. `sx` and `sy` are the position of
 the vertex on the screen, from −1 (left, bottom) to 1 (right, top).
 
 | VU mode | u | v |
@@ -190,22 +192,55 @@ the vertex on the screen, from −1 (left, bottom) to 1 (right, top).
   some levels uses this. The effect is a refraction that depends on the normal.
 - The game copies the screen while it draws the scene: after the first phases, and again before the phase for 0x100.
 
+### Highlight textures
+
+- Many shaders have a reflection pass with `SphereReflectionMap` and a
+  [highlight texture](45-texture-node.md#highlight-textures). The game draws the pixels of this texture at run time. Thus the
+  pixels in the PXT file are only a placeholder.
+- The `c6SpecularEnvNode` of the graph lists these shaders. For each shader, the game clears an area of the framebuffer to
+  black, draws one light spot near the center, and copies the area to the highlight texture. It does this one time.
+- The color of the spot is `min(0.5, 0.8 × SpecularRollOff^1.5 × SpecularColor)` for each channel.
+- The size of the spot is proportional to `Eccentricity^1.5`.
+- If `Default` is false, the game draws no spot. Only one node in the files has this value.
+
 ### Main pass
 
-A renderer that draws only one pass can use this rule (guess: it is not a rule of the game). The main pass is the
-first pass with `TexCoordGenFunction` 0 or 1 and with at least one of red, green and blue in `PixelWriteMask`.
+The game has no main pass. For a renderer that draws only one pass, a good selection is the first pass with
+`TexCoordGenFunction` 0 or 1 and with at least one of red, green and blue in `PixelWriteMask`.
+
+### Render mask of a mesh
+
+When the game connects a mesh to its shaders, it replaces the [`RenderMask`](21-base-classes.md#render-mask) of the mesh. It
+uses the first row that applies to the shader:
+
+| Shader | New mask |
+|---|---|
+| `ReflectsLights` true | 0x40 |
+| `Refractive` true, or first pass with generator 30 | 0x100 |
+| `HasGlow` true | 0x80 |
+| `HasTransparency` true | 8 |
+
+- If no row applies, the shader does not change the mask. The mask from the file is 4 in all meshes.
+- If a mesh has more than one shader, the last shader with a row gives the mask.
+- All shaders in the files whose first pass blends with the framebuffer have one of these rows.
 
 ### Draw order
 
-- `c6SceneGraph::Render` draws the shaders in phases. Each phase sets a render mask. A shader takes part in a phase if
-  the OR of the `RenderMask` values of its meshes has a bit in common with that mask.
-- The first phase includes bit 4. It draws with depth write on and alpha test ALWAYS.
-- The phase for bit 0x40 uses alpha test GEQUAL 0x40, writes only the framebuffer when the test fails, and writes
-  depth.
-- The phases for 0x8A and 0x10 draw with depth write off. The phases for 0x100 and 0x20 come later.
+- The game draws the shaders in phases. Each phase has a render mask. A shader takes part in a phase if the OR of the
+  masks of its meshes has a bit in common with the mask of the phase.
+- The phases, in the order of drawing:
+
+| Phase mask | Depth write | Alpha test | Contents |
+|---|---|---|---|
+| All bits except 0x1FA | On | ALWAYS | Opaque meshes (mask 4) |
+| 0x40 | On | GEQUAL 0x40 | Meshes with `ReflectsLights` |
+| 0x8A | Off | ALWAYS | Meshes with `HasTransparency` or `HasGlow`, and particles (mask 2) |
+| 0x10 | Off | ALWAYS | Nothing from the files |
+| 0x100 | On | ALWAYS | Meshes that use the screen copy |
+| 0x20 | On | GEQUAL 0x40 | Nothing from the files |
+
+- If the alpha test GEQUAL 0x40 fails, the GS writes the color but not the depth.
 - The game sorts the shader list once, by the texture of the first pass. It does not sort by depth.
-- All visible level meshes have `RenderMask` 4. Thus all level shaders draw in the first phase, with depth write on and
-  no alpha test, also when they blend.
 
 ## Example
 
@@ -244,7 +279,3 @@ The shader `test_lambert3` in `logos.mrb` (`LOGO.CNK`). Offsets are from the sta
 ```
 
 Both textures name the same PXT file, `E6583DCC.PXT`.
-
-## Unknown
-
-See [Appendix D](D-unknown.md#shaders).

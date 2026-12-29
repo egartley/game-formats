@@ -10,26 +10,26 @@ and [Shaders](47-shaders.md) for the passes that use the texture.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | enum | Format | See Format |
+| 0x00 | enum | Format | See [Format](#format) |
 | 0x04 | u32 | BytesPerPixel | 4 in all files |
-| 0x08 | s32 | Width | |
-| 0x0C | s32 | Height | |
-| 0x10 | vec2 | UVOffset | See UV transform |
-| 0x18 | vec2 | UVScale | |
-| 0x20 | f32 | UVRotate | Radians |
-| 0x24 | bool | UseOffsetScale | |
-| 0x25 | f32 | AnimationCycleRate | Animation cycles in each second. See Flipbooks. |
+| 0x08 | s32 | Width | Width in pixels |
+| 0x0C | s32 | Height | Height in pixels |
+| 0x10 | vec2 | UVOffset | See [UV transform](#uv-transform) |
+| 0x18 | vec2 | UVScale | See [UV transform](#uv-transform) |
+| 0x20 | f32 | UVRotate | Angle in radians. See [UV transform](#uv-transform). |
+| 0x24 | bool | UseOffsetScale | The game applies the UV transform |
+| 0x25 | f32 | AnimationCycleRate | Animation cycles in each second. See [Flipbooks](#flipbooks). |
 | 0x29 | s32 | AnimationFrame | 0 in all files |
 | 0x2D | s32 | NumberAnimationPixelMaps | Number of PixelMaps. Usually 1. |
-| 0x31 | bool | WrapU | See Sampler |
-| 0x32 | bool | WrapV | |
-| 0x33 | enum | MinFilterMode | See Sampler |
-| 0x37 | enum | MagFilterMode | |
-| 0x3B | bool | MipMapped | |
-| 0x3C | bool | Refresh | |
-| 0x3D | bool | IsManaged | |
-| 0x3E | bool | IsHighlight | See Rules |
-| 0x3F | PixelMap[NumberAnimationPixelMaps] | PixelMaps | |
+| 0x31 | bool | WrapU | See [Sampler](#sampler) |
+| 0x32 | bool | WrapV | See [Sampler](#sampler) |
+| 0x33 | enum | MinFilterMode | See [Sampler](#sampler) |
+| 0x37 | enum | MagFilterMode | See [Sampler](#sampler) |
+| 0x3B | bool | MipMapped | The texture has more than one level |
+| 0x3C | bool | Refresh | The game uploads the pixels again at the next use of the texture. Then it sets the field to false. |
+| 0x3D | bool | IsManaged | The node uses the loaded PXT file directly. If false, the node gets its own copy of the pixels. |
+| 0x3E | bool | IsHighlight | See [Highlight textures](#highlight-textures) |
+| 0x3F | PixelMap[NumberAnimationPixelMaps] | PixelMaps | The textures. More than one is a flipbook. |
 
 Offsets are from the end of the `c6Base` fields.
 
@@ -42,19 +42,45 @@ Offsets are from the end of the `c6Base` fields.
 | | u16 | Height | Equal to `Height` of the texture node |
 | | u16 | NumQWords | Size of the PXT file / 16 |
 | | u32 | TotalMainMem | Size of the PXT file in bytes |
-| | u16 | TotalGsMem | unknown |
+| | u16 | TotalGsMem | VRAM size of the palette and all levels, in blocks of 256 bytes |
 | | u32[7] | MipGifTagOffset | Offset in the PXT file of the setup GIF tag of each level. 0 after the last level. |
-| | u64 | tex0 | GS TEX0 register. See GS registers. |
+| | u64 | tex0 | GS TEX0 register. See [GS registers](#gs-registers). |
 | | u64 | tex1 | GS TEX1 register |
 | | u64 | miptbp1 | GS MIPTBP1 register |
 | | u64 | miptbp2 | GS MIPTBP2 register |
 | | u64 | clamp | GS CLAMP register |
-| | u16[7] | MipGsOffset | unknown |
+| | u16[7] | MipGsOffset | VRAM address of each level from the start of the texture, in blocks of 256 bytes. 0 after the last level. |
 | | u8 | NumMipLevels | Number of levels in the PXT file |
 | | bool | HasPalette | True if the PXT file has a palette |
 | | bool | OnVram | False in all files |
 
 The game reads each `u64` register as four `u16` values, low first. The result is the same as one little-endian `u64`.
+
+### PXH file (128 bytes)
+
+The font and the pictures of the buttons have no texture node. Each of them has a PXH file with the same name as its PXT file, for
+example `circle.pxh` and `circle.pxt`. A PXH file has the fields of a PixelMap without the name, at aligned offsets.
+
+| Offset | Type | Name | Description |
+|---|---|---|---|
+| 0x00 | u16 | Width | Width in pixels |
+| 0x02 | u16 | Height | Height in pixels |
+| 0x04 | u16 | NumQWords | Size of the PXT file / 16 |
+| 0x06 | u8[2] | zero | 0 |
+| 0x08 | u32 | TotalMainMem | Size of the PXT file in bytes |
+| 0x0C | u16 | TotalGsMem | As in the PixelMap |
+| 0x0E | u8[2] | zero | 0 |
+| 0x10 | u32[7] | MipGifTagOffset | As in the PixelMap |
+| 0x2C | u8[4] | zero | 0 |
+| 0x30 | u64 | tex0 | GS TEX0 register |
+| 0x38 | u64 | tex1 | GS TEX1 register |
+| 0x40 | u64 | miptbp1 | GS MIPTBP1 register |
+| 0x48 | u64 | miptbp2 | GS MIPTBP2 register |
+| 0x50 | u64 | clamp | GS CLAMP register |
+| 0x58 | u16[7] | MipGsOffset | As in the PixelMap |
+| 0x66 | u8 | NumMipLevels | 1 in all files |
+| 0x67 | bool | HasPalette | True in all files |
+| 0x68 | u8[24] | zero | 0 |
 
 ## Values
 
@@ -62,10 +88,10 @@ The game reads each `u64` register as four `u16` values, low first. The result i
 
 | Value | Name |
 |---|---|
-| 18 | ARGB8888 |
-| 22 | No name in the executable's table |
+| 18 | ARGB8888. All T8 and CT32 textures. |
+| 22 | All T4 textures. The executable has no name for this value. |
 
-The format of the pixels is in the PXT file, not in this field.
+The PXT file gives the exact format of the pixels.
 
 ### Sampler
 
@@ -98,14 +124,15 @@ Only the fields that a reader needs are in this table.
 | `tex0` | 20–25 | PSM: 0x00 CT32, 0x13 T8, 0x14 T4 |
 | `tex0` | 26–29 | TW: log2 of the width |
 | `tex0` | 30–33 | TH: log2 of the height |
-| `tex0` | 34 | TCC: 1 = use texture alpha |
-| `tex0` | 35–36 | TFX: 0 = MODULATE |
-| `tex0` | 51–54 | CPSM: palette format. 0 = CT32. |
-| `tex0` | 55 | CSM: 0 = CSM1 |
-| `clamp` | 0–1 | WMS: 0 = repeat, 1 = clamp |
-| `clamp` | 2–3 | WMT: 0 = repeat, 1 = clamp |
+| `tex0` | 34 | TCC: 1 is use texture alpha |
+| `tex0` | 35–36 | TFX: 0 is MODULATE |
+| `tex0` | 51–54 | CPSM: palette format. 0 is CT32. |
+| `tex0` | 55 | CSM: 0 is CSM1 |
+| `clamp` | 0–1 | WMS: 0 is repeat, 1 is clamp |
+| `clamp` | 2–3 | WMT: 0 is repeat, 1 is clamp |
 
-All T4 and T8 textures have CPSM CT32 and CSM1. All textures have TCC 1 and TFX MODULATE.
+All T4 and T8 textures have CPSM CT32 and CSM1. All textures have TCC 1 and TFX MODULATE. The VRAM addresses in `tex0`
+are 0 in all files. When the game uploads the texture, it writes the addresses in `tex0`, `miptbp1` and `miptbp2`.
 
 ## Rules
 
@@ -123,13 +150,15 @@ All T4 and T8 textures have CPSM CT32 and CSM1. All textures have TCC 1 and TFX 
 
 - A texture with more than one PixelMap is a flipbook. Flipbooks have 14, 15, 16 or 25 frames.
 - The frame at time `t` is `trunc(n × AnimationCycleRate × (t − t0)) mod n`. `n` is `NumberAnimationPixelMaps`.
-- `t0` is a global time of the engine, not a field of the node. Its value is not known. Any constant gives the
-  correct rate.
+- `t0` is the `StartTime` of the node that the game loaded last, from any graph. The game keeps it in one global variable. Any
+  constant gives the correct rate.
 
 ### Highlight textures
 
 - Some textures have `IsHighlight` true. These also have `Refresh` true and `IsManaged` false. Their PixelMaps have
   `HasPalette` false.
+- The game draws the pixels of these textures at run time and then sets `Refresh` to true. See
+  [Highlight textures](47-shaders.md#highlight-textures) of the shaders.
 - All other textures have `IsHighlight` false, `Refresh` false and `IsManaged` true.
 
 ## Example
@@ -168,7 +197,3 @@ shows the fields before `Format`. Offsets are from the start of the file.
 ```
 
 The PXT file `df56e20c.pxt` is a T8 texture of 64 × 64 with one level. Its level 0 setup tag is at offset 0x470.
-
-## Unknown
-
-See [Appendix D](D-unknown.md#texture-node).

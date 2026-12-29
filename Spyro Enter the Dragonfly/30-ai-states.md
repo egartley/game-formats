@@ -15,13 +15,13 @@ Enemies use it, and also doors, buttons, characters that talk, and other entitie
 |---|---|---|
 | `Startup_State` | word | Name of the first state |
 | `Startup_Health` | number | Health at the start. 1 if the entry is absent. |
-| `Move_Control` | section | See Movement limits |
+| `Move_Control` | section | [Movement limits](#movement-limits) |
 | `AI_State_Control` | section | A state. One section for each state. |
-| `Never_Prune` | | See Distance in Rules |
+| `Never_Prune` | | The game updates the entity in each frame. See Distance in [Rules](#rules). |
 | `CountableEnemy`, `CountableEnemy2`, `CountableEnemy3` | world flag | Adds the flag to the first, second or third [counter](14-world-definition.md#counters) of the level |
 | `Flagged_Anim` | string, world flag | Animation that replaces `State_Anim` while the world flag is on. Only in states with `Allow_Flagged_Anim`. |
 | `CollideNPE_Ignore` | | The entity goes through other entities. See [Collision](61-entity-collision.md#collision-between-entities). |
-| `Spawn_Pool` | section | `EDF`, `Max_Count`: entities that `Spawn_Control` can create (guess) |
+| `Spawn_Pool` | section | Entities that the game creates with the level, for `Spawn_Control`. `EDF` is the file and `Max_Count` the number of entities. |
 | `Boss_Control` | section | Points of a boss level |
 
 ### State
@@ -30,13 +30,13 @@ Enemies use it, and also doors, buttons, characters that talk, and other entitie
 |---|---|---|
 | `State_Name` | word | Name of the state. Not case-sensitive. |
 | `State_Anim` | string | Animation name in the [AGR file](27-agr.md) |
-| `State_AnimTweak` | number | Speed of the animation (guess) |
-| `Conditions_Control` | section | Tests that must pass before the state can start. See Conditions. |
-| `State_Control` | section | Exits of the state: `State_Flow` entries. See State flows. |
-| `Movement_Control` | section | See Movement |
-| `Vulnerabilities_Control` | section | Attacks that take health in this state. See Attack flags. |
+| `State_AnimTweak` | number | Factor for the speed of the animation |
+| `Conditions_Control` | section | Tests that must pass before the state can start. See [Conditions](#conditions). |
+| `State_Control` | section | Exits of the state: `State_Flow` entries. See [State flows](#state-flows). |
+| `Movement_Control` | section | [Movement](#movement) |
+| `Vulnerabilities_Control` | section | Attacks that take health in this state. See [Attack flags](#attack-flags). |
 | `INVISIBLE` | | The entity is not visible in this state |
-| `FORCE_CAMERA_LOOK` | | The player stops, and the camera looks at the entity (guess) |
+| `FORCE_CAMERA_LOOK` | | While the state is active, the player stops and the camera looks at the entity |
 | other sections | section | See [AI actions](32-ai-actions.md) |
 
 ## State flows
@@ -46,7 +46,7 @@ Enemies use it, and also doors, buttons, characters that talk, and other entitie
 | Number | Time of the test | Description |
 |---|---|---|
 | 0 | Each update | The state changes at once, in the middle of the animation |
-| 1 | End of a cycle | |
+| 1 | End of a cycle | The game always tests the flow |
 | 2 or more | End of a cycle | The game tests the flow with a chance of 1 in this number |
 | −1 | End of a cycle | Fallback. The game does not test the conditions of the next state. |
 
@@ -92,12 +92,12 @@ All entries of `Conditions_Control` must pass. Distances are in world units. Ran
 | `Time_limit` | seconds | The current state is active for at least this time. The game counts from the start of the current state. |
 | `Health` | min, max | The health of the entity is in the range |
 | `Num_times` | min, max | Not a test. Number of cycles of the state. See Order of the tests. |
-| `Horiz_Range` | min, max | The distance to the player in X and Z is in the range. `0 0`: no test. |
-| `Vert_Range` | min, max | The Y of the player minus the Y of the entity is in the range. `0 0`: no test. |
-| `Yaw_Range` | min, max | The angle between the front of the entity and the direction to the player, around Y, in degrees. `0 0`: no test. |
+| `Horiz_Range` | min, max | The distance to the player in x and z is in the range. `0 0` disables the test. |
+| `Vert_Range` | min, max | The y of the player minus the y of the entity is in the range. `0 0` disables the test. |
+| `Yaw_Range` | min, max | The angle between the front of the entity and the direction to the player, around the y axis, in degrees. `0 0` disables the test. |
 | `Outer_Yaw_Range` | 0, angle | The same angle is at least `angle`: the player is not in front |
 | `Pitch_Range` | min, max | Like `Yaw_Range`, for the vertical direction. `0 0` in all files. |
-| `Target_Range` | min, max | The distance to the target in X and Z is in the range. Fails if there is no target. |
+| `Target_Range` | min, max | The distance to the target in x and z is in the range. Fails if there is no target. |
 | `On_Damaged` | | The entity lost health since the start of the cycle |
 | `On_Killed` | | The health became 0. No file uses it. |
 | `On_Spyro_Damaged` | | The entity hurt the player since the start of the cycle |
@@ -127,10 +127,10 @@ the bit is `level × 256 + number`. If the first number is 10 or more, it is the
 
 | Keyword | Values | Description |
 |---|---|---|
-| `Turn_Rate` | number | Maximum turn, in degrees per second. 0: no turn. |
+| `Turn_Rate` | number | Maximum turn, in degrees per second. If it is 0, the entity does not turn. |
 | `Max_Speed` | number | World units per second |
 | `Acceleration`, `Deceleration` | number | World units per second, per second |
-| `Gravity`, `Vertical_velocity` | number | Vertical motion (guess) |
+| `Gravity`, `Vertical_velocity` | number | Meaning unknown. The movement of the entity does not use them. |
 | `Turn_To` | word | The player is the goal. The entity turns to it and moves to it. The game ignores the word. |
 | `Turn_From` | word | The goal is in the direction away from the player |
 | `Run_On_Spline_From` | word | Follows the path. See Path modes. |
@@ -160,7 +160,7 @@ the bit is `level × 256 + number`. If the first number is 10 or more, it is the
 - `ToAndFro`, `Loop` and `Player_Character` do not change the end of a cycle. The cycle ends with the animation.
 
 `Patrol_Control` makes the entity move to random points near its position at the start of the state. The game selects the
-distance in X and in Z from `Horiz_Range` and the distance in Y from `Vert_Range`, each with a random sign.
+distance in x and in z from `Horiz_Range` and the distance in y from `Vert_Range`, each with a random sign.
 
 ### Movement limits
 
@@ -169,12 +169,12 @@ distance in X and in Z from `Horiz_Range` and the distance in Y from `Vert_Range
 | Keyword | Values | Description |
 |---|---|---|
 | `Movement_Type` | word | `Biped`, `Quad` or `Air`. The game pulls `Biped` and `Quad` down with 981 units per second, per second. |
-| `Horiz_Limit` | number | Maximum distance from the start position in X and Z. 0: no limit. |
-| `Vert_Limit` | number | Maximum distance from the start position in Y. 0: no limit. |
+| `Horiz_Limit` | number | Maximum distance from the start position in x and z. If it is 0, there is no limit. |
+| `Vert_Limit` | number | Maximum distance from the start position in y. If it is 0, there is no limit. |
 | `Yaw_Limit`, `Pitch_Limit` | number | 0 in all files |
 | `Spline` | string | Name of the curve node of the path |
-| `AttachedTo` | 2 strings | The entity follows a different entity (guess) |
-| `Offset` | 3 numbers | Position relative to the entity in `AttachedTo` (guess) |
+| `AttachedTo` | 2 strings | The entity stays beside a different entity, always on the side of the player, and faces the player. The values are the EDF file of the other entity and a node in it. The files have `-` as the node. |
+| `Offset` | 3 numbers | Only for `AttachedTo`. The third number is the horizontal distance to the other entity in units. The game does not use the first two. |
 
 ## Attack flags
 

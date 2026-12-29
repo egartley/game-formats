@@ -60,37 +60,39 @@ Some sections have their own page:
 | [Minigames](29-minigames.md) | `Minigame` |
 | [Projectiles and shrapnel](33-projectiles.md) | `ProjectileInfo`, `IndvShrapDef` |
 
-The meanings of the entries in this table are from the names and the values (guess).
+The code of the game confirms `Type`, `RespawnDistance`, `Collision` and `Force`. The meanings of the other entries are from
+their names and values (guess).
 
 | Keyword | Values | Description |
 |---|---|---|
-| `Type` | word | See Entity type |
+| `Type` | word | [Entity type](#entity-type) |
 | `Geometry_File` | string | MRB file of the model |
 | `AGRFile` | string | [AGR file](27-agr.md): the animations of the model |
 | `Shadow_Name` | string | MRB file of the shadow |
-| `RespawnDistance` | number | Distance in meters. If the player is farther away, an entity with a stopped [state machine](30-ai-states.md#rules) starts again. If absent, it does not start again (guess). |
+| `RespawnDistance` | number | Distance in meters. If the player is farther away, an entity with a stopped [state machine](30-ai-states.md#rules) starts again. |
 | `NO_RESPAWN` | | The entity does not come back after it dies |
 | `INVISIBLE`, `INACTIVE` | | Start state. In an `AI_State_Control` section, `INVISIBLE` applies only to that state. |
 | `WorldFlag`, `Encounter_WorldFlag` | 2 numbers | [World flag](30-ai-states.md#world-flag): level and number |
-| `Collision` | section | `Primitive`: `Box`, `Cylinder`, `Sphere`, `Pill` or `Mesh`. `ID`: number. `NPE_Radius`: radius in meters for tests against other entities. The size comes from the model. See [Entity collision](61-entity-collision.md). |
+| `Collision` | section | Collision shape. `Primitive` is `Box`, `Cylinder`, `Sphere`, `Pill` or `Mesh`, and `ID` is a number. `NPE_Radius` is the radius in meters for tests against other entities. The size of the shape comes from the model. See [Entity collision](61-entity-collision.md). |
 | `NO_BSP_COLLISION` | | The entity does not use the level BSP when it searches for the ground. Used by enemies. |
 | `ClipEffectDef` | line | Index, MRB file of the effect, node to attach it to (`NONE`, `ROOT` or a node name), [sound](72-sound-users.md) ID |
-| `SoundFX` | section | `OnDie`: [sound](72-sound-users.md) ID, when a container breaks or an item is collected |
+| `SoundFX` | section | `OnDie` is the [sound](72-sound-users.md) ID when a container breaks or an item is collected |
 | `ClipEffect` | string, section | Name of the animation that starts the effects. Each line of the section: index from `ClipEffectDef`, delay, surface. The surface is `ALL`, `GROUND`, `ICE`, `ICY SLIDE`, `WATER` or `LAVA` (see [Collision](60-collision.md#polygon-id)): the effect starts only on that surface. |
-| `GemInfo` | section | `Value`: value of the gem. `Tilt`: angle in degrees. `Sparkle`: MRB file. |
-| `Dragonfly` | section | `Waypoints`: name of the path. `Range`, `Speed`. `CaughtFlag`, `FoundFlag`, `OnFlag`: world flags. |
+| `GemInfo` | section | `Value` is the value of the gem, `Tilt` an angle in degrees and `Sparkle` an MRB file |
+| `Dragonfly` | section | `Waypoints` is the name of the path. `Range` and `Speed` are numbers. `CaughtFlag`, `FoundFlag` and `OnFlag` are world flags. |
 | `AnimTweak` | string, number | Name of an animation of the player or of Sparx, and a factor for its speed |
 | `ClipEffectAGR` | number, section | Like `ClipEffect`, but with the number of the animation |
-| `Destruction_Mask` | section | List of [attack keywords](32-ai-actions.md) that destroy a container. `All`: every attack. |
+| `Destruction_Mask` | section | List of [attack keywords](32-ai-actions.md) that destroy a container. `All` stands for every attack. |
 | `Die_Flag` | 2 numbers | World flag that is set when the container breaks |
 | `Treasure` | string | EDF file of the entity that comes out of the container |
 | `Shrapnel_File` | string | [Shrapnel file](33-projectiles.md#shrapnel) when the entity breaks |
 | `Poof_Off_Effect`, `Poof_Off_Effect_Clip` | string, number | Effect MRB when the entity disappears, and its animation |
 | `Collection_Sparkle`, `Collection_Sparkle_Clip` | string, number | Effect MRB when a gem is collected, and its animation |
-| `ConversationTag` | section | A message that appears one time. `ScriptFileName`: [conversation script](31-conversation-scripts.md). `Activation_WorldFlag`: starts it. `Completion_WorldFlag`: it is done. |
+| `ConversationTag` | section | A message that appears one time. `ScriptFileName` is the [conversation script](31-conversation-scripts.md). `Activation_WorldFlag` starts it. The game sets `Completion_WorldFlag` when it is done. |
 | `Script` | string | Conversation script of a character |
-| `Laser` | section | Laser of an enemy. `Geometry_File`: model of the beam. `Node`, `End_Node`: its ends. `FX`: effect at the end. |
-| `MantaNet` | section | Net that an enemy throws: `Geometry_File`, `AGRFile`, `Node`, `Poof_Off_Effect` |
+| `Laser` | section | Laser of an enemy. `Geometry_File` is the model of the beam, `Node` and `End_Node` are its ends, and `FX` is the effect at the end. |
+| `MantaNet` | section | Net that an enemy throws. It has the entries `Geometry_File`, `AGRFile`, `Node` and `Poof_Off_Effect`. |
+| `Projectile` | string | [Projectile file](33-projectiles.md) of the entity |
 | `MaxForward`, `ForwardAccel` | number | Speed and acceleration of the player, Sparx or a vehicle, in meters per second |
 | `MaxTurn` | number | Turn speed in degrees per second |
 | `DistAboveGround`, `VerticalRange` | number | Height above the ground, and range of the height, of Sparx or a vehicle, in meters |
@@ -100,7 +102,7 @@ The meanings of the entries in this table are from the names and the values (gue
 | `ALLOW_ON_PLATFORM`, `DETECT_PLATFORM` | | The entity can be on a platform, or searches for one |
 | `FIXED_BBOX` | | The bounding box does not follow the animation |
 | `WeaponRack` | section | Breaths of the player: a list of `Weapon` with a name |
-| `Force` | | Not used. The game ignores it. |
+| `Force` | | A `SparxConv` entity shows its message also when a setting in the saved game turns these messages off |
 
 ## Other files
 
@@ -108,10 +110,10 @@ Entity types 11, 20 and 21 use files with the same syntax, but with one section 
 
 | Entity type | Section | Entries |
 |---|---|---|
-| 20 | `ClumpInfo` | `MRB`: model. `Name`. `NumXDir`, `NumZDir`: number of copies in X and Z (5 and 5 in all files). `DeltaX`, `DeltaZ`: distance between copies (guess). |
+| 20 | `ClumpInfo` | `MRB` is the model and `Name` the name. `NumXDir` and `NumZDir` are the number of copies in x and z (5 and 5 in all files). `DeltaX` and `DeltaZ` are the distances between copies in units. |
 | 21 | `SoundTrigger` | `SoundID`, `ActivationDistance` in units. See [Sound trigger](72-sound-users.md#sound-trigger). |
 | 21 | `FogTrigger` | `NodeName`, `ActivationDistance` |
-| 21 | `LightTrigger` | `NodeName`, `LightKitName`, `ActivationDistance` (guess). No custom node uses it. |
+| 21 | `LightTrigger` | `NodeName`, `LightKitName`, `ActivationDistance`. No file uses it. |
 | 21 | `WaterRippleTrigger` | `RippleSize`, `RippleInterval`, `ActivationDistance` |
 | 11 | `ProjectileInfo` | See [Projectiles](33-projectiles.md) |
 

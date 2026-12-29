@@ -31,7 +31,7 @@ A projectile file has one or more `ProjectileInfo` sections and no `Type`.
 | `RADIAL` | | Launches all free copies at equal angles about the vertical axis |
 | `TRACK_TARGET` | 0 to 3 numbers | Follows a target: full angle of the search cone in degrees, distance in meters, time in seconds. Defaults 90, 50, 10000. |
 | `TrackNode` | string | Flies to this node of the level. The string has the names of two nodes: `parent/child`. |
-| `ALWAYS_ON` | | Unknown |
+| `ALWAYS_ON` | | The projectile is visible at every distance. Without it, a projectile that is more than about 14,142 units from the player is not visible. |
 
 The game selects a random value from each range. `ArcRange` and `SpreadRange` apply only to a launch with a direction, not to a launch from
 the node of a vehicle. A projectile that follows a target has no gravity.
@@ -54,7 +54,7 @@ the cone.
 | `LaunchSound`, `ExplodeSound` | number | [Sound](72-sound-users.md) IDs |
 | `Life` | number | Seconds that the projectile stays after it comes to rest. Default 100000. |
 
-On the ground, a projectile keeps half of its speed in a bounce and comes to rest when it is slow. Ground is a surface with a normal Y of more
+On the ground, a projectile keeps half of its speed in a bounce and comes to rest when it is slow. Ground is a surface with a normal y of more
 than 0.6. A projectile with no `Poof`, `Shrapnel` or `Damage` does not count its bounces.
 
 If the shield of the player is on, the projectile bounces off. Then it is a projectile of the player.
@@ -66,12 +66,18 @@ A projectile that is at rest can be a pickup. The player collects it at `Collisi
 | Entry | Values | Description |
 |---|---|---|
 | `SpitName`, `Count` | string, number | The player can spit the projectile with this `Name`, `Count` times |
-| `CollectType` | word | `Inventory` (10) or `Countable` (11): what the player gets. `Ladybug` is 5. |
-| `Value` | number | `Countable`: number of the counter, 0 to 2 |
-| `TargetValue` | number | `Countable`: value at which the set is complete (guess). No file uses it. |
-| `TargetWorldFlag` | 2 numbers | [World flag](30-ai-states.md#world-flag) of the complete set (guess). The game does not create an `Inventory` pickup if its flag is set. |
+| `CollectType` | word | What the player gets. See the table below. |
+| `Value` | number | See the table below |
+| `TargetValue` | number | Only for `Ladybug`. When the player has this number of points, the game sets `TargetWorldFlag`. No file uses it. |
+| `TargetWorldFlag` | 2 numbers | [World flag](30-ai-states.md#world-flag). The game does not create an `Inventory` pickup if the flag is set. |
 | `IconName` | string | EDF file of the inventory item |
-| `ADD_TO_COLLECTABLE_LIST` | | Adds the pickup to the list of collectable things (guess) |
+| `ADD_TO_COLLECTABLE_LIST` | | The game keeps the copies in a separate list, probably the list that [`Ladybug_Collectable`](30-ai-states.md#movement) searches (guess). No file uses it. |
+
+| `CollectType` | Value | What the player gets | `Value` entry |
+|---|---|---|---|
+| `Ladybug` | 5 | Points. No file uses it. | Number of points |
+| `Inventory` | 10 | The item in `IconName` | Not used |
+| `Countable` | 11 | 1 in a [counter of the level](14-world-definition.md#counters). `MaxOnScreen` is added to the total of the counter. | Number of the counter, 0 to 2 |
 
 ### Example
 
@@ -104,9 +110,9 @@ A shrapnel file has `Type: Shrapnel`, optionally `Shadow_Name`, and one `IndvShr
 | `VertRange` | 2 numbers | Elevation in degrees. The heading is random. |
 | `LifeRange` | 2 numbers | Life in seconds |
 | `Gravity` | number | The vertical speed decreases by 2 × `Gravity` units per second². Must not be negative. |
-| `Bounce` | number | Part of the speed that stays after a bounce, 0 to 1. 0: the piece ends at the first contact. |
+| `Bounce` | number | Part of the speed that stays after a bounce, 0 to 1. If it is 0, the piece ends at the first contact. |
 | `Rotate_Axis_X`, `Rotate_Axis_Y`, `Rotate_Axis_Z` | 2 numbers | Rotation in degrees per second |
-| `UseRadiusCollision` | number | 1: tests with the sphere of the node `csph_1`. 0: tests a line. |
+| `UseRadiusCollision` | number | 1 if the piece collides as the sphere of the node `csph_1`, else 0. Without the sphere, the game tests a line. |
 | `ImpactMomentum` | number | Adds this value × 2.5 × the velocity of the player |
 | `Poof` | string | Effect MRB when the piece ends |
 | `Direction` | number | Not used |

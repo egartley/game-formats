@@ -47,13 +47,13 @@ already won. Item flags and `SecondTimer` select what is different in the second
 
 | Entry | Values | Description |
 |---|---|---|
-| `Item_ID` | number | Kind of the item. See below. |
+| `Item_ID` | number | [Kind of the item](#item-kinds) |
 | `Countable` | | The item adds 1 to the total of the counter |
 | `Points` | number | Points or seconds of the item |
 | `Radius` | number | Radius in meters |
 | `Icon`, `Geometry_File` | string | MRB file of an icon that the item shows at the player. Both words are the same entry. |
 | `AlwaysVisible` | | The item is visible also when the minigame does not run |
-| `Invisible` | | The item is not visible (guess). No file uses it. |
+| `Invisible` | | The item is not visible (guess, from the name). No file uses it. |
 | `FirstRound`, `SecondRound` | | The item is only in this round. No file uses `FirstRound`. |
 | `ResetAtEnd` | | The AI of the item starts again when the minigame ends |
 | `HideAtEnd` | | The item disappears when the minigame ends |
@@ -65,18 +65,25 @@ already won. Item flags and `SecondTimer` select what is different in the second
 | `Shrapnel` | string | [Shrapnel file](33-projectiles.md#shrapnel) when the item dies |
 | `Recoil` | section | How a hit item flies away: `Acceleration`, `Deceleration`, `Max_Speed`, `Gravity` |
 
-In `Recoil`, `Deceleration` is the loss of speed and `Gravity` the gain of falling speed, both in units per second². The
-item loses half of its speed when it hits a wall. The use of `Acceleration` and `Max_Speed` is a guess: they set the speed after the hit.
+`Recoil` applies only to items 122 to 125 and 150. The item flies in the direction in which the player looks, with this speed:
+
+```
+speed = Max_Speed + player_speed * Acceleration / 100
+```
+
+`Max_Speed` is in units per second. It is not a maximum: the item always flies faster than this. `Acceleration` is a
+percentage. If it is 0, the game adds the full speed of the player. `Deceleration` is the loss of speed and `Gravity` the gain of falling
+speed, both in units per second². The item loses half of its speed when it hits a wall.
 
 ### Item kinds
 
 | `Item_ID` | Item | Behavior |
 |---|---|---|
 | 4 | Cow of the UFO game | Walks. The beam of the UFO lifts it. |
-| 51 | Cow catcher of the UFO game | |
-| 61 | Teleporter | |
+| 51 | Cow catcher of the UFO game | Like a plain item |
+| 61 | Teleporter | Like a plain item |
 | 71 | Cow that tips over | Falls when the player hits it |
-| 81, 82 | Bus passenger, bus stop | |
+| 81, 82 | Bus passenger, bus stop | Unknown. No file uses them. |
 | 91 | Enemy to kill | Its death adds 1 to the counter |
 | 101 | Character to protect | Its death is a loss |
 | 111 | Points | Contact adds `Points` to the counter |
@@ -92,7 +99,7 @@ item loses half of its speed when it hits a wall. The use of `Acceleration` and 
 | 150 | Climbing spider | Follows a path. Contact hurts the player. |
 | others | Plain item | Only the common entries. The AI of the entity does the work. |
 
-The files use 81, 82, 101 and 111 nowhere.
+No file uses 51, 71, 81, 82, 101, 111 and 125.
 
 ## Speedways
 
@@ -118,7 +125,7 @@ The opponent plays a sequence of drums and the player must repeat it. Each seque
 | `SequenceNum`, `SequenceNum2` | number | Number of sequences in round 1 and round 2. Without `SequenceNum2`, both rounds are equal. |
 | `SequenceLength_Time` | 2 numbers | Number of notes, and seconds that the player has for them, in round 1 |
 | `SequenceLength_Time2` | 2 numbers | The same for round 2 |
-| `DrumAnim` | string | Animations of a drummer, one for each hit in turn (guess) |
+| `DrumAnim` | string | Animation of a drummer for a hit. The entry can occur several times: the game selects one of them at random for each hit. |
 
 ## Example
 

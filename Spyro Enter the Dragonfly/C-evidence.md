@@ -21,14 +21,18 @@ This appendix gives the code and the data checks that confirm the facts of the r
 | `CPSX2IOPChunkSystem::ReadTocRecordsFromChunkFile`: reads the TOC | 0x00281FC0 |
 | `CPSX2IOPChunkSystem::FindTocRecViaAvlTree`: finds an id | 0x00282400 |
 | `CPSX2IOPChunkSystem::Open`: lowercases the name (`strlwr`), then hashes it | 0x002824A0 |
+| The header fields `unknown_00` to `unknown_08` and `unknown_0C` of the entries are stored. No function of the file system loads them. | 0x00281E38, 0x002820A8 |
 
 | Check | Result |
 |---|---|
 | Header is `01 00 00 00 01 00 00 00 00 00 00 00` | 64 of 64 files |
 | Entry word at 0x0C is 2 | 23373 of 23373 entries |
-| TOC is sorted by id | 64 of 64 files |
+| TOC is sorted by id | 64 of 64 files, 256 of 256 bundle TOCs |
+| PXT files that are also in the TOC | 0 |
 | Data offset is a multiple of 0x800 | 22368 of 22368 entries with a size |
 | Entries with size 0 | 1005 |
+| Ids of the scene graph bundle, its TOC and the packing lists: hashes of all strings of the executable, with and without six extensions; constants in the code | No match in 62580 names; no constant. The names of the other three bundles are strings of the executable. |
+| Archives with entities also have a BSP and conversation scripts | 30 of 30; no others |
 
 ## Preload cache
 
@@ -46,6 +50,8 @@ This appendix gives the code and the data checks that confirm the facts of the r
 | Size of the HDL file is 4 + 100 × `count` + 2792 (geometry) or 512 (animations) | 64 of 64, 64 of 64 |
 | Loaded file in the SEC file is equal to the member | Geometry 1469 of 1503, animations 2391 of 2391. The other 34 are `super_fire_breath.mrb`, whose MSH file is not in the CNK. |
 | `offset` is 2048 × `sector` | 3894 of 3894 loaded entries |
+| `status` and `loaded` agree; fields described as 0 are 0 | 8911 of 8911 entries |
+| `flags` is 3 | 8652 of 8911 entries. The other 259 are loaded animations with 7. |
 | `sector_count` is `size / 2048 + 1`, rounded down | 3860 of 3860 loaded entries with a member |
 | Sector map agrees with the sectors of the loaded entries | 128 of 128 files |
 | SEC file ends at the last byte of the last loaded file | 128 of 128 files |
@@ -56,7 +62,16 @@ This appendix gives the code and the data checks that confirm the facts of the r
 | Subject | Address |
 |---|---|
 | `CSpyroWorld::Parse`: keys outside a block | 0x001DBC50 |
-| `CSpyroWorld::ParseScene` | 0x001DC780 |
+| Jump table of `Parse`: `Scene`, `Duration`, `LockoutDuration`, `NextLevel`, `CancelLevel`, `NextTransition`, `CancelTransition`, `Dummy`, `CompletionWorldFlag`, `TimeScaleFactor`, `ShowGemTally`, `InCinematics`, `RenderAllParticles`, `VCRPlay`, `VCRRecord` | 0x002F72F0 |
+| `NextLevel`: last three characters become `TXT` | 0x001DC030 |
+| `UpdateInputSystem`: end of a demo; `LockoutDuration`, cancel and skip; end of `Duration` | 0x001E6678, 0x001E6BEC, 0x001E6C78 |
+| `ProcessFadeCondition`: passes `NextLevel` and `NextTransition` to `SetNextWorld` | 0x001E8344 |
+| `CSpyroWorld::DoCompletionAccounting`: sets the flag at 100 or more | 0x001EA0A0 |
+| `ShowGemTally`: test in `LoadScene`, default 1 in `Reset` | 0x001DB40C, 0x001E53E0 |
+| `InCinematics`: `RunWorld` leaves out `PreExecute` | 0x001B2930 |
+| `RenderAllParticles`: `Begin`; `c6ParticleShape::UpdateHierarchy` clears the byte that `PreRender` sets and `Update` tests | 0x001E5BBC; 0x0017441C, 0x001752E4, 0x00173230 |
+| `_DamageJumpFactor` (1.0 in the executable), used in `RespondToDAMAGECollision` and `UpdateTranslationSliding` | 0x00325014, 0x00243C54, 0x002328B0 |
+| `CSpyroWorld::ParseScene`; `Weather_Effect` | 0x001DC780, 0x001DD040 |
 | `AmbientSound`: stored at 0x150 of `CSpyroWorld`; played by `Begin` and by `ProcessAudioInit`, without a position | 0x001DD3A0; 0x001E6070, 0x001E8184 |
 | `CSpyroWorld::ParseUIElements`, `ParseLanguageUI`, `ParseSaveGameUI` | 0x001DDC90, 0x001DE7B0, 0x001DEB10 |
 | `CSpyroWorld::ParseProceduralFX`, `ParseSpecialEffects`, `ParseDecalSystem` | 0x001DF5D0, 0x001DFC00, 0x001E0380 |
@@ -67,6 +82,7 @@ This appendix gives the code and the data checks that confirm the facts of the r
 | Named files in the same CNK | 2072 of 2150: 64 are `alex.sxe`, 13 `NULL_SOUNDLIST`, 1 `djj_du.txt` |
 | `AmbientSound` is in the sound list of the CNK | 25 of 25 |
 | Light kits before `File`, `UIElements` after it | 64 of 64 |
+| `ShowGemTally` is 0; `InCinematics` and `RenderAllParticles` are 1 | 12 of 12 files with the key; 5 of 5 |
 | `Animation_State_Amount` is the number of `Animation_State_File` lines | 20 of 30 |
 | Files in the packing lists are in the same CNK | All, except `ammo.wdf` (30 lists) |
 
@@ -107,6 +123,8 @@ This appendix gives the code and the data checks that confirm the facts of the r
 | Subject | Address |
 |---|---|
 | `c6Graph::Load(c6InputStream&)`: graph layout, class factory, run-time classes | 0x001D2A10 |
+| `ActiveCamera` (0x10C of the graph): only `Load` and `Save` use it | 0x001D2AAC, 0x001D3EB0 |
+| `c6Read` of the links; `Parent` 0 gives a root | 0x001D30A4 |
 | `c6BinaryInputStream::Read` (string, `f32`, `s32`, ...) | 0x00189D20 to 0x00189EF0 |
 
 | Check | Result |
@@ -114,8 +132,11 @@ This appendix gives the code and the data checks that confirm the facts of the r
 | Parse ends exactly at the end of the file | 4590 of 4590 graphs |
 | `CROSS_GRAPH_CONNECTIONS` is 0 | 4590 of 4590 graphs |
 | Connection source is `CurrentValue` of a `c6AnimationCurve` | 12283 of 12283 |
-| `ConversionFactor` is 1.0 | 12283 of 12283 |
-| `AttributeType` | 1: 540, 4: 48, 5: 11673, fill bytes: 22 |
+| `ConversionFactor` is 1.0, `InputIndex` is 0 | 12283 of 12283 |
+| Links with `Parent` 0 | 15406, one for each root |
+| Nodes of the transform tree with no link | 47 `c6EnvironmentFog`, 1 `c6Constraint` |
+| Nodes with more than one parent | 8 meshes, 13 particle shapes, 1 emitter |
+| `AttributeType` | 540 with the value 1, 48 with 4, 11673 with 5, 22 with fill bytes |
 | Curve name ends with the name of the resolved attribute | 7705 of 8428 named curves. The other 723 use Maya names, such as `offsetV` for `UVOffsetV`. |
 | Mesh, shader and texture references resolve in the same graph | All |
 
@@ -148,19 +169,34 @@ This appendix gives the code and the data checks that confirm the facts of the r
 
 ## Base classes
 
+| Subject | Address |
+|---|---|
+| `c6HierarchyBase::Load`: stores `Visible` as a byte, `RenderMask` as `u16` | 0x0016A17C, 0x0016A184 |
+| `c6Transform::Load`: sets `Visible` to 1. The `Load` functions of the derived classes call it. | 0x00183648 |
+| `c6StaticTransform::Load`: does not set it. `PreRender` tests it. | 0x00185B60, 0x00185584 |
+| `c6PS2Renderer::SetCullMode`: returns with no action | 0x0012D830 |
+| Flags of `c6Shape` (0xBF of the node). Only readers: `c6PS2Mesh::PreRender` (`RecievesShadow`), `c6Shape::Render` (`CullMode`) | 0x001407C4, 0x0017C910 |
+| `c6GeneralAttributes`: only its own functions use the class | 0x00168E30 |
+
 | Check | Result |
 |---|---|
+| `CullMode`, `ReceivesShadowType` | Only 0 and 1 |
+| Transforms with `Visible` 0 in the file | 3184. A curve or clip drives 29 of them. |
+| Nodes with `Visible` 1 below these transforms | 55 graph loaders, 8 water nodes, 26 meshes, 59 particle shapes |
 | `c6GeneralAttributes` is the last node | 4590 of 4590 graphs |
 | `RenderMask` 4 on meshes and water, 2 on particle shapes, `FFFFFFFF` on all others | All nodes |
 | Bounding values are `CD` fill bytes on the classes that the page lists | All nodes of these classes |
-| `CullMode` of meshes with `Visible` 1 | 0: 1673, 1: 23170, 2: 0 |
+| `CullMode` of meshes with `Visible` 1 | 1673 with the value 0, 23170 with 1, none with 2 |
 | Mesh bounding box is the box of its vertices | 25265 of 25265 meshes that are not blend meshes |
 
 ## Transforms
 
 | Subject | Address |
 |---|---|
-| `c6TranslateRotateScaleMatrix4D`: `S · R · T` for `c6Transform` | 0x0014C670 |
+| `c6Transform::ComputeMatrix`: test of `RotateType` | 0x001824DC |
+| `c6Transform::UpdateHierarchy`: test of `InheritsTransform` | 0x00182E34 |
+| `c6IKHandle::Solve`: reads `PreferredAngle` (0x14C) of two joints. No code reads `MotionSelector` (0x284). | 0x0016B734 |
+| `c6TranslateRotateScaleMatrix4D`: `S · R · T` for `c6Transform`; jump table of the rotate orders | 0x0014C670, 0x002F0F70 |
 | `c6FullTransform::_ComputeTransformMatrix` | 0x001686F0 |
 | `c6PS2Mesh`, `c6PS2DeformedMesh`, `c6PS2BlendMesh::PreSortedRender`: test `Visible` of the mesh | 0x00140950, 0x0013FA40, 0x0012A2C0 |
 | `c6Base::SetInputConnection`: takes the attribute type from the class | 0x00158E20 |
@@ -175,6 +211,25 @@ This appendix gives the code and the data checks that confirm the facts of the r
 | `Quaternion` is (0, 0, 0, 1) on nodes that are not joints | 46060 of 46060 |
 | `ParentScaleInverse` is 1 / `Scale` of the parent joint (each different MRB file one time) | 4774 of 4778. The others are (1, 1, 1). |
 
+## Other nodes
+
+| Subject | Address |
+|---|---|
+| `c6Camera::_SetFrustum`; called by `Update` after a change | 0x0015B0E0, 0x0015AB14 |
+| `Spyro_Camera::MarkAsPlayerCamera`: 70 degrees, 1.23 | 0x001ED000 |
+| `c6NurbsCurve::GetValue`; used by `Spyro_Camera`, `Spyro_MGItem_SpeedwayRacer`, `Spyro_Hazard` and others | 0x00186BC0 |
+| `c6PS2Water::Update`: `SpeedFactor`, `DampingFactor` | 0x001457CC, 0x001457F0 |
+| `c6PS2Water::PreSortedRender`: geometry of the clusters, `MaxViewDistance`, `DistanceCoef`, `LODHoldTime` | 0x00145C00, 0x00145E74, 0x001466B4, 0x001466DC |
+| `c6PS2WaterCluster::LODDamper` | 0x00144560 |
+| `c6PS2Water::Reaction`: `Density` | 0x001485C4 |
+
+| Check | Result |
+|---|---|
+| Camera: `XMax`, `YMax` and `VerticalFOV` agree with the formulas | 823 of 823 |
+| `TotalKnots = TotalControl + Degree - 1` | 146 of 146 curves |
+| Position of a water cluster agrees with the formula | 2133 of 2133 clusters, 14 nodes |
+| `AquaBitMap` with all 64 bits set | 0 of 610 |
+
 ## Level assembly
 
 | Subject | Address |
@@ -187,6 +242,7 @@ This appendix gives the code and the data checks that confirm the facts of the r
 |---|---|
 | `Filename` of a `c6GraphLoader` is in the same CNK | 1910 of 1910 |
 | Cycles of includes | 0 |
+| Root graphs of the table: named by `File`, and the largest tree of includes | 30 of 30 |
 
 ## Entities
 
@@ -202,7 +258,15 @@ This appendix gives the code and the data checks that confirm the facts of the r
 | `Spyro_EDFManager::ParseEDFMechSection`: types of mechanisms | 0x002C1AF0 |
 | `CSpyroWorld::LoadTriggerDefn`, `Spyro_EDFManager::LoadCDF`, `LoadPDF`: trigger, clump and projectile files | 0x001E08B0, 0x002A5F50, 0x002A6850 |
 | `CLexer::CheckForToken`: keywords are not case-sensitive | 0x0026F7E0 |
-| `Spyro_SubLevelTrigger::CheckActivation` | 0x00246640 |
+| `Spyro_SubLevelTrigger::CheckActivation`: first `DeActiveSubLevels`, in the next call `SetActiveSubLevels` | 0x00246640 |
+| `Spyro_SubLevelTrigger::Contains3D`: half size `0.5 × 100 × scale + 50`; `c6StaticTransform::GetScale2`: length of the matrix rows | 0x002462A0, 0x00186200 |
+| Jump table of the kinds: 4 and 6 go to the end; 9 or more by the limit test | 0x002F4FF0, 0x00196F24 |
+| All calls of `c6CustomNode::GetData`: `LoadCustomNode`, `LoadSubLevel` (value 1), `LoadCustomEntity` (values 1 to 5), `AddEntryPoint` (value 1), `CreateEntity` (value 6 for gems, value 1 for characters), sublevel trigger (from value 2) | 0x00164620 |
+| `CreateEntity`: test of value 6 for type `s32` and 37 | 0x001E4330, 0x001E4478 |
+| `CreateEntity`: type 0 becomes 2 if `player` is not 2; the copy of value 5 is not read | 0x001E3EDC |
+| `BoundingBoxMin` and `BoundingBoxMax` read for types 11 and 20, and for triggers | 0x001E3CD0, 0x001E3DD0, 0x001E153C |
+| `AddEntryPoint`: `strupr`, then the hash | 0x001E2070 |
+| X scale of the parent to `GetNormalizedParameter` of the path, then `SetScale(1, 1, 1)`: enemy, racer, ring | 0x0020F9A8, 0x00210B08, 0x0020ED40 |
 | `c6Graph::SetActiveSubLevels`, `DeActiveSubLevels`: compare the list with the `NodeID` of the parent of each sublevel | 0x001D5B40, 0x001D5D10 |
 | `Spyro_SubLevelTrigger::Spyro_SubLevelTrigger(c6CustomNode*)` | 0x00246090 |
 
@@ -211,7 +275,11 @@ This appendix gives the code and the data checks that confirm the facts of the r
 | Value types are 0 or 2 | 5357 of 5357 nodes |
 | `BoundingSphereCentroid` = `BoundingBoxMin` | 5357 of 5357 |
 | `BoundingBoxMin` of an entity = world position of its parent node, n-th link for n-th node (different files only) | 4961 of 4968 |
-| Entities with a parent scale that is not 1 are minigame items | 91 of 91 |
+| Entities with a parent scale that is not 1 are items of a speedway | 94 of 94 |
+| `player` is 2 for type 0, 0 for other types (different files only) | 4967 of 4968: one gem of type 0 in `td.mrb` has 0 |
+| `unknown_5` is 0 (different files only) | 4961 of 4968: the other 7 are enemies in `mm.mrb` |
+| `unknown_2` is 0 (different files only) | 66 of 70 |
+| Sublevel names in triggers, without `NA`, are the name of a node in the same CNK | 367 of 367 |
 | `State_Anim` is an animation name in the AGR file (all CNK files) | 1802 of 1805 |
 | `FILE_NAME` is a clip of the model or of the clip library (all CNK files) | 5843 of 5938 |
 | `BoundingBoxMax` as XYZ Euler angles = world rotation of the parent node (entities with a rotation, different files only) | 1762 of 1768 |
@@ -237,7 +305,29 @@ This appendix gives the code and the data checks that confirm the facts of the r
 | Drum game: `InitializeFromEDF`, `PlayNewSequence`, `CheckForDrum` | 0x00215910, 0x00216030, 0x00215EB0 |
 | `ParseProjectile`; `SpyroProjectile::Launch`, `Update`, `Contact` | 0x002A99C0; 0x001C66C0 and 0x001C6940, 0x001C4EC0, 0x001C5A10 |
 | `SpyroPlayer::LoseHealth`: subtracts the given amount | 0x00221890 |
+| `ALWAYS_ON`: `SpyroProjectile::PreRender`, limit 2.0e8 for the square of the distance to the player | 0x001C5F98 |
+| Pickups: `RegisterProjectileType` (types 10, 11 and others), `SpyroPlayer::ShowCollectableCounter` (`TargetValue`, `TargetWorldFlag`) | 0x001C26BC, 0x00222ED0 |
+| `ADD_TO_COLLECTABLE_LIST`: `GetFreeProjectile` | 0x001C2F64 |
 | `ParseEDFShrapnelIndvDefn`; `Spyro_ShrapnelGenerator::Generate`; `Spyro_Shrapnel::Update` | 0x002BF8C0, 0x00226CA0, 0x00224900 |
+
+## EDF and AGR files
+
+| Subject | Address |
+|---|---|
+| `Force`: stored by the parser, copied to the entity, tested in `Spyro_SparxConvMech::Activate` with bit 5 of the settings byte 0x5380 of the saved game | 0x002A40B0, 0x0022D318, 0x0022D750 |
+| `ParseClump`; `Spyro_Clump::PreRenderActive`: size = number × distance | 0x002A9580, 0x001CB8B0 |
+| `Spyro_Exit::MechInUse`: if `SetNextWorld` returns 0 (same level), `GetEntryPoint` and `Teleport` | 0x0021D1F0, 0x001B2150, 0x001E1FD0, 0x002233F0 |
+| `SAVE_ENTRY_POINT`: bit 2 of the flags; exit: name to the world; `UpdateMenuLoadScene`: uses it for `THE_HUB` | 0x002C28C8, 0x0021CCB8, 0x002CBE08 |
+| `SAVE_ENTRY_POINT` of a hub exit: whirlwind. A comment in `c9_from_hub.edf` says the same. | 0x0021DF48, 0x0021E28C, 0x0021E41C |
+| Springs: `ParseEDFDynamicAISpringPhysics`. `Spyro_Spring::Update` reads the forces and none of the frictions; no other function reads them. | 0x002AC9F0, 0x00199960 |
+| `Recoil`: speed after the hit (speedway enemy, spider); `UpdateRecoil` | 0x002102CC, 0x00212628; 0x0020F3C0, 0x00211BF0 |
+| `DrumAnim`: `Spyro_MGItem_TikiDrummer::Drum` uses `rand()` | 0x00211780 |
+| AGR keywords: numbers in `AnimStateDataBank::Load`, flags in `LoadStateDefinition` | 0x00267700, 0x00264F50 |
+| `STATE_GRAPH`: `LoadStateGraph`; list used by `ValidateAndPushState` (calls `c6Clip::PreCache`) | 0x00265F40, 0x0026AE34 |
+| `PRECACHE`, `LOCKED`: `AnimStateDataBank::Connect` | 0x0026A10C, 0x0026A134 |
+| `INTERRUPTIBLE`, `OVERRIDE`: `UpdateAnim`; `OVERRIDE` calls `FlushStack` | 0x0026C940, 0x0026B104 |
+| `NOBLEND`: `BeginGlobalState`; `OVERLAPPING_AREA`: `BeginOverlay` | 0x0026BBE0, 0x0026B830 |
+| `CYCLING`, `NORMALSPEED`, `CHANGEDIR`: `STATESTRUCT::Update` | 0x00264540, 0x002644D8, 0x00264588 |
 
 ## AI states
 
@@ -270,6 +360,18 @@ This appendix gives the code and the data checks that confirm the facts of the r
 | `Spyro_Conversation::LoadConversationScript`, `ParseScriptBranch`, `ParseChoiceBranch`, `ParseCondition`, `ParseField` | 0x001FD4E0, 0x00201D40, 0x002034D0, 0x00203700, 0x00203EF0 |
 | `Spyro_Conversation::RunScript`, `DoStatement`, `CheckCondition`, `GoToBranch`, `ToAbortConversation`, `EndConversation` | 0x001F9FF0, 0x001FB7D0, 0x00206C00, 0x002070F0, 0x00207180, 0x002071E0 |
 | `Spyro_Conversation::TakeDragonflies`: empty | 0x00205E50 |
+| `FORCE_CAMERA_LOOK`: bit 17 of the state flags, tested in `OnEnterThisState` and `OnExitThisState` | 0x002B6E90, 0x001A6900, 0x001A6704 |
+| `State_AnimTweak`: `Spyro_AI::PlayCurAnim` copies it to the speed of the animation arbitrator | 0x001A4400 |
+| `Spawn_Pool`: `ParseEDFAISpawnPool` and `ResolveShit` call `EDFSpawnAI` | 0x002B6650, 0x001A74B0, 0x001E2120 |
+| `AttachedTo`, `Offset`: movement type 4 in `Spyro_AI::UpdateMotion` | 0x002B63CC, 0x001A08C0 |
+| `WaitAnim`: copied to byte 0x54 of `Spyro_AIStateMachine`, which nothing reads | 0x002BDE20, 0x001A78A4 |
+| `Direction` of shrapnel: the parser reads the number and stores nothing | 0x002C017C |
+| `FaceHeight`; `WalkAnim`; `NoLook` in `RunScript` | 0x001FA138; 0x001FAAE4; 0x001FA808 and 0x001FAD64 |
+| `SpeakAnim`, `IdleAnim`: `MusicNotify`; `InitAnim`: `LoadConversation` | 0x002078C4, 0x0020794C, 0x001FD46C |
+| `ReverseTab`: inverts the side that the game gives to `c6TextBox::ShowTextBox` | 0x00201720, 0x001FA8B8, 0x002D6840 |
+| `CameraRange`: `Spyro_Camera::Zombie_SetRange` (square); `CameraView`: in `DoStatement` | 0x001F3220, 0x001FCDAC |
+| Mark of a field: `UpdateFields` | 0x00206840 |
+| First branch of two with the same number: `GetBranch` | 0x00201CE0 |
 | `Spyro_EDFManager::ReadWorldFlag`; base of each level in `Spyro_GameSave::Spyro_GameSave` | 0x00295190, 0x0019886C |
 
 | Check (different files only) | Result |
@@ -290,17 +392,22 @@ This appendix gives the code and the data checks that confirm the facts of the r
 | Batches of the shader strips are in the mesh | 25561 of 25561 |
 | `NumberVertices` = sum of UNPACK counts at 0x001 | 25265 of 25265 meshes that are not blend meshes |
 | `ShapeAmount` = `NumberTargetMeshes` of the blend shape | 296 of 296 |
+| Second UNPACK at 0x061 ⇔ `NumberTexCoords` ≥ 2 (each different MRB file one time) | 276 of 276 meshes with 2 or more, 0 of 12575 with 1 |
+| Contents of the second set | `NumberTexCoords` 2: values in 143 of 144 meshes. 3 and 4: fill bytes in all 132 |
 
 ## MSH geometry
 
 | Subject | Address |
 |---|---|
 | VU1 program `FixedPointConverter`: color × 1/255 (ITOF0), normal ITOF15 | `VuCode.dsm` |
+| `c6VectorUnit::LoadVuCodeSend`: sends the VU1 program when it changes | 0x0014EA30 |
 
 | Check | Result |
 |---|---|
 | Batches in all MSH files | 168881 |
 | Triangle winding agrees with the vertex normals | 99% of triangles |
+| Address of MSCAL and MSCALF is 0 (748 different files) | 13394 of 13394 |
+| MSCAL or MSCALF is in the first batch of each shader, MSCNT in the others (rigid and skinned meshes) | 101913 of 101913 |
 
 ## Skinning
 
@@ -348,15 +455,22 @@ The next checks use each different MRB file one time.
 |---|---|
 | `c6Texture::SetTexture`: UV transform | 0x00181B20 |
 | `c6RotateMatrix2D` | 0x00148DB0 |
-| `c6Texture::GetAnimationFrameIndex`: flipbook frame | 0x0017E640 |
+| `c6Texture::GetAnimationFrameIndex`: flipbook frame. `t0` is `c6Base::_StartTime`, which `c6Base::Load` writes | 0x0017E640, 0x003252D0, 0x00158A4C |
+| `TotalGsMem` × 256 is the number of uploaded bytes; `MipGsOffset` is added to the VRAM address of the texture | 0x0013C250, 0x0013C300 |
+| PXH files: `c6Texture::LoadRawTexture` reads 128 bytes, copies the fields to a PixelMap, then reads the PXT file with the same name; font name `%s.PXH` in `c6TextBox::LoadAssets` | 0x00180AD0, 0x002D41C4 |
+| Upload writes the addresses in `tex0`, `miptbp1`, `miptbp2` | 0x0013C428, 0x0013C45C, 0x0013C490 |
+| `Refresh`: `c6Texture::SetTexture` calls `RefreshTexture`, then writes false; `c6SpecularEnvNode::PreRender` writes true | 0x00181B48, 0x00137570, 0x0017D828 |
+| `IsManaged`, `IsHighlight`: own copy of the pixels | 0x00180170, 0x0018061C |
 
 | Check | Result |
 |---|---|
+| PXH files: `NumQWords` × 16 and `TotalMainMem` are the size of the PXT file | All 192 files (5 different) |
 | `NumQWords` × 16 and `TotalMainMem` = PXT size | 30820 of 30820 PixelMaps |
 | `MipGifTagOffset` = offsets of the level setup tags | 30820 of 30820 |
 | `NumMipLevels` = levels in the PXT file | 30820 of 30820 |
 | PixelMap `Width`, `Height` = texture node `Width`, `Height` | 30820 of 30820 |
 | `IsHighlight` true ⇔ `HasPalette` false | 30551 of 30551 textures |
+| `Format` 22 ⇔ T4 | 30551 of 30551 textures |
 
 ## Shaders
 
@@ -373,6 +487,11 @@ The next checks use each different MRB file one time.
 | `c6Renderer::SetRenderMask` | 0x0013BD70 |
 | `c6PS2Shader::AddSortedNode`: gets the render mask of a mesh | 0x00141450 |
 | `compareShader`: sort by texture of the first pass | 0x001D03A0 |
+| `c6Mesh::Connect`: replaces the render mask from the shader fields | 0x00171580 |
+| Masks, alpha test and depth write of the phases, in `c6SceneGraph::Render` | 0x001CF274, 0x001CF480 to 0x001CF4B8, 0x001CF560 to 0x001CF598, 0x001CF638, 0x001CF748 to 0x001CF768, 0x001CF90C to 0x001CF944 |
+| `c6PS2Renderer::SetAlphaTestFunction`: test 4 is GEQUAL, 7 is ALWAYS | 0x0012D680, table at 0x002F0360 |
+| `c6SpecularEnvNode::PreRender`: light spots of the highlight textures | 0x0017D200; brightness 0x0017D568, size 0x0017D590 and 0x0017D630, limit 0.5 at 0x0017D678, copy 0x0017D760 |
+| Material fields with no reader in the shader, mesh and specular classes: `AmbientColor`, `Color`, `IncandescenceColor`, `Transparency`, `Reflectivity`, `GlowIntensity`, `RefractionIndex` | Search for the offsets 0x18 to 0x6C |
 
 | Check | Result |
 |---|---|
@@ -381,6 +500,9 @@ The next checks use each different MRB file one time.
 | Bump offset in the same frame: coordinates follow the screen position, with the offset for a normal that points up | 769 of 769 water vertices on the screen, error below 0.0001 |
 | Heat haze in the running game (exit portal in `L_1_DD`): coordinates follow the formula, `r` from 1 to 2 | 648 of 648 vertices on the screen, `r` from 1.001 to 2.007 |
 | `NumberBlendStages` is 1 | 15527 of 15527 passes |
+| First pass has a blend that uses the framebuffer ⇒ the shader has a row in the table of render masks | 6419 of 6419 shaders |
+| `HighlightTexture` is a pass texture ⇒ the pass has `SphereReflectionMap` | 1014 of 1014 shaders |
+| `HighlightTexture` is equal to the entry of the `c6SpecularEnvNode` | 1136 of 1153 shaders. The others are not in a list |
 
 ## Lighting and fog
 
@@ -411,6 +533,8 @@ The next checks use each different MRB file one time.
 | `Spyro_Camera::MarkAsPlayerCamera`: near plane 10, far plane 700000 | 0x001ED030 |
 | `c6PerspectiveProjectionMatrix` | 0x0014D580 |
 | `FogTrigger::Update`: distance test and weight; no effect without a fog node | 0x001CC340 |
+| `CSpyroWorld::ParseFogTrigger`: stores the square of `ActivationDistance` | 0x001E152C |
+| `CSpyroWorld::Begin`: gives the transform of the player camera to the triggers | 0x001E5DAC |
 | `FogTrigger::InitializeAfterLoad`: finds the fog node with `c6Graph::GetNode` | 0x001CC4B0 |
 | Fog trigger blend, in `c6SceneGraph::Render` | 0x001CEF64 |
 | Fog node lookup by name hash, in `c6SceneGraph::Render` | 0x001CEF00 |
@@ -438,6 +562,9 @@ The next checks use each different MRB file one time.
 |---|---|
 | `c6Emitter::UpdateHierarchy`, `_GetNumberOfNewParticles`, `_EmitOmniParticles`, `_EmitDirectionalParticles` | 0x001653F0, 0x00165BC0, 0x00165C10, 0x00165F70 |
 | `c6ParticleShape::AddParticle`, `Update`, `PreRender`, `Render` | 0x00177170, 0x001731F0, 0x00174EE0, 0x00175310 |
+| `c6ParticleShape::Clear`, `RestoreInitialState`: `SaveInitialState` | 0x001730D0, 0x00175DC0 |
+| `LifeSpan`: limit of the frame time | 0x00165694 |
+| Fields that only `Load`, `Save` and `Clone` read ("Not used") | Search for the offsets in the emitter, field and particle classes |
 | `c6RampMapper::Evaluate`, `c6ColorRampMapper::Evaluate`, `c6Ramp::Evaluate` | 0x00161420, 0x00160600, 0x00161490 |
 | `c6FieldFn::Execute` and Air, Gravity, Radial, Turbulence | 0x00128340, 0x00128500, 0x00128CC0, 0x001292B0, 0x00129750 |
 | `c6Noise3DFn::Calculate`; random table; constants | 0x002D1B20, 0x002E1E00, 0x003043E0 |
@@ -458,6 +585,11 @@ The next checks use each different MRB file one time.
 | `c6AnimationManager::EvaluateClip`: `CharacterMapArray`, `OffsetType` | 0x00156B10 |
 | `c6AnimationManager::UpdateClipTimes`: clip time, `Loop`, `Scale` | 0x00157000 |
 | `AnimStateArbitrator::FillOutput`: blend of clips and angles | 0x0026CFD0 |
+| `c6AnimationManager::Load`: reads `PriorityArray` into a local buffer that nothing reads | 0x00156854 |
+| `c6AnimationManager::Connect`: starts the clips with `ActiveArray` true | 0x00156AA8 |
+| `c6AnimationCurve::Update`: `UseCurrentTime` | 0x00155940 |
+| `c6Ramp::Evaluate`, `c6ColorRamp::Evaluate`: interpolation formulas, times outside 0 to 1 | 0x00161490, 0x00160A90 |
+| `c6StaticTransform::EnumerateAttributes`: the class has 15 attributes; `c6Base::SetInputConnection` does not test the id | 0x00185AE0, 0x00158E20 |
 
 | Check | Result |
 |---|---|
@@ -468,6 +600,9 @@ The next checks use each different MRB file one time.
 | `DefaultOutputArray` is the value of the node, for translation, rotation and scale | 43600 of 43600 |
 | Constant scale curves are equal to the rest value, not to 0 (rest values above 0.5) | 14207 of 16337. 117 are 0. |
 | `UseCurrentTime` is true | 435704 of 435704 curves |
+| `PriorityArray` is 0 | 1332 of 1332 managers (2 have no clips) |
+| `Interpolation` | `c6Ramp`: 7399 Linear, 27 Smooth, 12 Bump. `c6ColorRamp`: 1057 Linear, 344 Smooth. |
+| Connections to `c6StaticTransform` | 8 to id 15, 14 to id 20 |
 
 ## Collision
 
@@ -483,6 +618,9 @@ The next checks use each different MRB file one time.
 | Type 3: `RespondToWATERCollision`, `GoUnderwater`; tests of property 1 | 0x00243800, 0x0023A440; 0x00243814, 0x0023576C, 0x0023A82C |
 | Type 4: `Spyro_Armed::TurnAwayFrom`; breath | 0x001C4980; 0x00247338, 0x00248D5C, 0x0024A5D0 |
 | Type 5: `RespondToDAMAGECollision` | 0x00243B70 |
+| Type 5 as ground: action 0x15, which `RespondToHit` starts; the game moves the player (`Zombie` functions, 0x4A8 of the player object and 0x60 of `SpyroPlayer`) | 0x00242B30, 0x00234C50; 0x00242B40 |
+| Property 1 of type 5: all readers of the property first test for type 3 or 10, or run only while the player slides or swims | 0x0023572C, 0x0023F250, 0x00233688, 0x00259F30, 0x0023EB24, 0x00243814, 0x0023A82C, 0x00232628, 0x00232D04 |
+| `VariableSurface` slots: `LoadWorld` sets the 8 flags to −1; the setter writes the flag to slot `n & 3` and the IDs to slot `n`; the update skips flags below 0 | 0x001B18D4, 0x001A9264, 0x001A9140 |
 | Type 6: `HandleSlideCollision`, `UpdateTranslationSliding`; property bits 0 and 1 | 0x0023E2F0, 0x002325E0; 0x00232D0C, 0x0023262C |
 | Type 10: start of the fall, for each property | 0x00233690, 0x0023F250, 0x0023581C |
 | Type 10: end of the timer, `KillPlayer` and `StartDeathFade` | 0x002313BC, 0x00231404 |
@@ -508,6 +646,10 @@ The next checks use each different MRB file one time.
 | Entity against entity: `FindIntersectingNPE`; `CollideNPE_Ignore` | 0x001EB9F0, 0x0019E094 |
 | `NO_BSP_COLLISION`: parser; tests in `ComputeGroundInfo` | 0x0029C40C, 0x0020A9D8, 0x0020ACE0 |
 | `walkable_surface_A`: `Spyro_DynamicAI::FindBodyParts`, `Spyro_Platform::Update` | 0x0019C120, 0x0019A270 |
+
+| Check | Result |
+|---|---|
+| CNK files with a BSP | 30 of 64, one BSP each |
 
 Checks on each different MRB file one time (953 files, 26 BSPs, 113 collision meshes):
 
@@ -557,6 +699,7 @@ Addresses with no file name are in the executable. `IRX` addresses are relative 
 | Sound list loader `ParseSoundListFile`; 512 rows of 0x58 bytes; version 4 rows | 0x00274FA0, 0x00275124, 0x00276730 |
 | Columns 6 to 12 to flags and bytes; pitch from `rate`; stereo volumes | 0x00275A10, 0x00275BFC, 0x00275C68 |
 | Later row with the same ID is deleted | 0x00275D48 |
+| `priority` and `unknown_12`: bytes 0x94 and 0x95 of the row in memory. No sound function reads them. The table of priority sounds (0x70 of `PS2_JukeBox`) is only cleared. | 0x00275AB0, 0x00275AB8, 0x00279460 |
 | `PreloadSound`: streamed, or offset from the SPI file | 0x0027E450 |
 | `JukeBox_LoadAudioAssets`: names, magic, version, read of 0x4000 bytes | 0x00278E60 |
 | Absent file: `GetSoundTreeItem` returns 0, `PlaySound` stops | 0x00276CFC, 0x00279D6C |
@@ -591,6 +734,8 @@ Use of sound IDs:
 | Sound trigger: update, end of the sound | 0x001CC980, 0x001CCB00 |
 | `GetSoundID` (string to voice), its call in `RunScript`, play in `Spyro_Conversation::Say` | 0x001B2DE0, 0x001FA9AC, 0x00204AE0 |
 | Music, ID 1: `PlayMusic` | 0x001E99F0 |
+| Voice option: bit 0 at 0x5380 of the saved game. Test in `Say`, start value, menu item with string 112 ("Voice") | 0x00204AE8, 0x00198A74, 0x002CD004 |
+| ID 599: `Spyro_SpeedwayArbitrator::StartGame` sets 10.0, `Update` plays the sound and subtracts 1.0 | 0x00217A5C, 0x00218530 |
 
 | Check | Result |
 |---|---|
@@ -608,13 +753,14 @@ Music:
 | `MusicNotify`: the track ended, counter = 10 | 0x001E6110 |
 | Pause counter: `PauseSound`, `UnpauseSound` | 0x001E9E00, 0x001E9E50 |
 | `InCinematics`: parser, wait for the stream | 0x001DC370, 0x001E7070 |
+| Counter of this wait: the game adds the frame time and rounds down to a whole number in each update. The frame time is at most 1/15 s, so the counter stays at 0. | 0x001E70B8, 0x001E725C |
 | `ParseMusic` of the configuration file: skips the section | 0x001ADDD0 |
 
 | Check | Result |
 |---|---|
 | Rows with `music` 1 | 38, all ILV, ID 1, `stream` 1, `loop` 0 |
 | Rows with `loop` 1 | 102, all with `stream` 0 |
-| CNKs with no ID 1 | 14: `GAMEOVER`, `LANG_SEL`, `LOGO` and 11 `T_S_*` |
+| CNKs with no ID 1 | `GAMEOVER`, `LANG_SEL`, `LOGO` and the 11 `T_S_*` |
 | Silence at the end of the ILV tracks | 1.8 s or more in 32 of 33; `cccplatform.ilv` has none |
 | `Duration` against the length of the track, 5 cutscenes | 4 to 7 s shorter. `CREDITS2`: 250 s against 186 s, so the music repeats. |
 
@@ -651,5 +797,5 @@ Voices that no script plays (`us`):
 |---|---|
 | Callers of `GetSoundID` and `Spyro_Conversation::Say` | 3 calls each, all in `RunScript`, with the string ID of the script |
 | Different voices in the dialog lists; in a script of a CNK | 632; 393 |
-| In no script | 239: 89 "You caught" lines, 150 others. 3 of them are in comments of scripts. |
+| In no script | 239, of which 89 are "You caught" lines. 3 of them are in comments of scripts. |
 | Scripts that no other file of their CNK names | 0 of 233 |

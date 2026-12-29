@@ -32,11 +32,11 @@ continues to the end of the line. Comments often describe the sound. Each other 
 | 5 | s32 | rate | Sample rate in Hz |
 | 6 | flag | stereo | The file is an ILV file with two channels |
 | 7 | flag | stream | The game reads the sound from the disc while it plays |
-| 8 | flag | loop | See Rules |
+| 8 | flag | loop | The sound repeats. See [Rules](#rules). |
 | 9 | flag | music | The music volume setting applies |
-| 10 | flag | voice | The voice volume setting applies. See Rules. |
-| 11 | u8 | priority | Must be 0 if `stream` is 0. 0 in all files. |
-| 12 | u8 | unknown_12 | 0 in all files |
+| 10 | flag | voice | The sound is a voice: the other sounds become quieter while it plays. See [Volume of sounds](73-sound-volume.md). |
+| 11 | u8 | priority | No effect. The game reports an error if it is not 0 and `stream` is 0. 0 in all files. |
+| 12 | u8 | unknown_12 | 0 in all files. Not used. |
 
 A flag is set if the value is 1. White space between columns is optional after a quote. A row can continue on the next line.
 
@@ -60,7 +60,7 @@ The voices do not have the `voice` flag. The effects volume setting applies to t
 - If an ID occurs again, the game ignores the later row. The game reads the sound list first, then one dialog list.
 - A list can have up to 512 rows.
 - The game ignores the rate in the VAG header. It plays a sound with the SPU2 pitch `p + trunc(p × pitch)`, where
-  `p = floor(4096 × rate / 48000)`. 4096 = 48000 Hz.
+  `p = floor(4096 × rate / 48000)`. The SPU2 pitch 4096 plays 48000 samples in each second.
 - With `loop` 0, the sound driver stops the sound at the first end block, also if the file has [loop flags](70-sound.md#block-flags).
   With `loop` 1, it lets the sound continue. The file must have the loop flags. `mm01.vag` does not have them, so it plays one time.
 - If a file is not in the CNK, the game reports an error and does not play the sound. Many voices are absent, most of them in the
@@ -94,3 +94,4 @@ the list.
 ## Unknown
 
 See [Appendix D](D-unknown.md#sound).
+

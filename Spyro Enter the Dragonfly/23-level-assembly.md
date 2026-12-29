@@ -19,7 +19,7 @@ Offsets are from the end of the `c6Base` fields.
 ### Root graphs
 
 The `File` line of the [world definition](14-world-definition.md) names the root graph.
-The root graph of a level is the graph that no other graph includes and that has the largest tree of includes. This table gives the root graphs of the levels, demos and minigames.
+In a level, demo or minigame, it is also the graph with the largest tree of includes. This table gives these root graphs.
 
 | CNK | Root graph |
 |---|---|

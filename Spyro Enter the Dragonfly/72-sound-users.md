@@ -16,11 +16,11 @@ ID 0 means no sound.
 | EDF of a piece | `SoundFX` in a `DEFSTATE` line | The piece appears (`DEFSTATE_ONCREATE`), hits the ground (`DEFSTATE_BOUNCE`) or ends (`DEFSTATE_ONDIE`). The game plays nothing for `DEFSTATE_IDLE`. |
 | EDF of a projectile | `LaunchSound`, `ExplodeSound` | The projectile starts, or hits something. Not at a position: the volume is the same at all distances. |
 | EDF of a speedway racer or enemy | `MoveSound` | The entity is active. The sound is at the entity. |
-| EDF of a sound trigger | `SoundID` | See Sound trigger |
+| EDF of a sound trigger | `SoundID` | The camera is near the entity. See [Sound trigger](#sound-trigger). |
 | EDF | `ClipEffectDef`, last number | The effect starts. 0 in all files. |
 | [World definition](14-world-definition.md) | `AmbientSound` | The world starts. Not at a position. |
 | `.wdf` | `Sound` | The weapon starts to fire. Not at a position. |
-| `.scr` | Text with a string ID | See Voices |
+| `.scr` | Text with a string ID | The script shows the text. See [Voices](#voices). |
 
 The game can also play sounds from `Sound_Control` of an AI state, from the `FxSoundID` entry of a world definition and from the node class
 `c6Trigger`. No file uses these.
@@ -41,7 +41,7 @@ The game plays these IDs itself. A sound list must have the ones that its level 
 | 104 | Level complete |
 | 204 | The player goes under water |
 | 300 | Manta ray |
-| 599 | Start of a speedway (guess) |
+| 599 | Timer of a speedway: one time in each of the last 10 seconds |
 | 600 | Hazard |
 | 601, 602, 604 | Checkpoint rings. 601 is also for slide flags, 604 for collection rings. |
 | 603 | Item counter |
@@ -82,7 +82,8 @@ The game does these steps for the music:
 - An ILV file has no loop point. The music always repeats from the start.
 - Most ILV tracks end with 2 to 5 seconds of silence. This silence is a part of the pause that the player hears.
 - While the sounds are paused, the game does not start the music.
-- If `InCinematics` is 1 in the world definition, the cutscene waits for the music stream before it starts. This keeps the pictures and
+- If `InCinematics` is 1 in the world definition, the cutscene waits for the music stream before it starts. There is
+  no limit for this wait: the game has a limit of 2 seconds, but its counter stays at 0. This keeps the pictures and
   the music together. `Duration` of a cutscene is a few seconds shorter than its track, so this music does not repeat.
 - The `Music` section of the configuration file `SPYROCFG.CFG` is empty, and the game ignores what is in it.
 
@@ -99,11 +100,11 @@ file uses it. The string files `strings<code>.txt` connect a string to its voice
 | Column | Description |
 |---|---|
 | 1 | String ID |
-| 2 | Sound ID of the voice, in the [dialog list](71-sound-lists.md). 0: no voice. If not 0, it is the string ID + 10000. |
+| 2 | Sound ID of the voice, in the [dialog list](71-sound-lists.md). The value 0 means no voice. All other values are `string ID + 10000`. |
 | 3 | `:`, then the text in quotes |
 
-So `Sparx 1747` shows string 1747 and plays sound 11747, for example `dus11747.vag`. The game plays it only if the voice option of
-the saved game is on (guess), and not at a position.
+So `Sparx 1747` shows string 1747 and plays sound 11747, for example `dus11747.vag`. The game plays it only if the option
+"Voice" in the sound menu is on. The option is on in a new game. The voice is not at a position.
 
 Scripts are the only way to play a voice. Many voices in the dialog lists are in no script of the game, so the game never plays them:
 
@@ -113,6 +114,3 @@ Scripts are the only way to play a voice. Many voices in the dialog lists are in
 
 Other voices are in the list of a CNK, but only a script of a different CNK plays them.
 
-## Unknown
-
-See [Appendix D](D-unknown.md#sound).

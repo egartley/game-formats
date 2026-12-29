@@ -10,11 +10,11 @@ world matrix of a node comes from the local matrices along the hierarchy links. 
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | vec3 | Translate | |
+| 0x00 | vec3 | Translate | Position |
 | 0x0C | vec3 | Rotate | Euler angles, radians |
-| 0x18 | vec3 | Scale | |
+| 0x18 | vec3 | Scale | Scale factors |
 | 0x24 | quat | Quaternion | x, y, z, w. (0, 0, 0, 1) on all nodes that are not joints. |
-| 0x34 | enum | RotateType | 0 Angle, 1 Quaternion. 0 in all files. |
+| 0x34 | enum | RotateType | See Rotate type. 0 in all files. |
 | 0x38 | enum | RotateOrder | See Rotate order. 0 in all files. |
 | 0x3C | bool | InheritsTransform | True in all files. See Rules. |
 | 0x3D | bool | GenerateShadowMap | False in all files |
@@ -25,22 +25,22 @@ world matrix of a node comes from the local matrices along the hierarchy links. 
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | vec3 | Shear | Usually (0, 0, 0) |
-| 0x0C | vec3 | RotatePivot | |
-| 0x18 | vec3 | RotatePivotTranslate | |
-| 0x24 | vec3 | ScalePivot | |
-| 0x30 | vec3 | ScalePivotTranslate | |
-| 0x3C | vec3 | RotateAxis | Euler angles, radians. Usually (0, 0, 0). |
+| 0x00 | vec3 | Shear | (0, 0, 0) in most nodes |
+| 0x0C | vec3 | RotatePivot | Center of the rotation |
+| 0x18 | vec3 | RotatePivotTranslate | Translation after the rotation |
+| 0x24 | vec3 | ScalePivot | Center of the scale |
+| 0x30 | vec3 | ScalePivotTranslate | Translation after the scale |
+| 0x3C | vec3 | RotateAxis | Rotation before `Rotate`. Euler angles, radians. (0, 0, 0) in most nodes. |
 
 ### c6Joint (c6Transform + 60 bytes)
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | quat | RotateOrient | |
-| 0x10 | quat | JointOrient | |
+| 0x00 | quat | RotateOrient | Rotation before `Rotate` |
+| 0x10 | quat | JointOrient | Rotation after `Rotate` |
 | 0x20 | vec3 | ParentScaleInverse | 1 / `Scale` of the parent joint. See Rules. |
-| 0x2C | vec3 | PreferredAngle | Not used for the matrix |
-| 0x38 | f32 | MotionSelector | Not used for the matrix |
+| 0x2C | vec3 | PreferredAngle | Only the code of `c6IKHandle` uses it. No file has a node of this class. |
+| 0x38 | f32 | MotionSelector | Not used. 0 in all files. |
 
 ### c6StaticTransform (c6HierarchyBase + 64 bytes)
 
@@ -49,6 +49,13 @@ world matrix of a node comes from the local matrices along the hierarchy links. 
 | 0x00 | mat4 | Matrix | The local matrix, row by row. The translation is in row 3. |
 
 ## Values
+
+### Rotate type
+
+| Value | Description |
+|---|---|
+| 0 | Angle. The game uses `Rotate`. |
+| 1 | Quaternion. The game uses `Quaternion`, and calculates `Rotate` from it. |
 
 ### Rotate order
 
@@ -68,7 +75,7 @@ The first axis in the name is applied first.
 ### World matrix
 
 - `world(node) = local(node) · world(parent)`. The parent is the `Parent` of the link whose `Child` is the node.
-- If `InheritsTransform` is false, `world(node) = local(node)` (guess). No file has this case.
+- If `InheritsTransform` is false, the game does not calculate the world matrix of the node. No file has this case.
 - A node of a class with no local matrix, such as a mesh or a `c6GraphLoader`, has `local = identity`. It has the
   world matrix of its parent.
 - Some mesh nodes have a world matrix with a negative determinant (a mirror). No `c6GraphLoader` has one.
@@ -93,7 +100,6 @@ Rx = | 1  0  0 |    Ry = | c  0 −s |    Rz = |  c  s  0 |
   - `Q` is the rotation matrix of a quaternion.
   - `PSI` is the scale matrix of `ParentScaleInverse`. It removes the scale of the parent joint.
   - When the `Scale` of a joint changes, the engine writes `1 / Scale` to `ParentScaleInverse` of its child joints.
-  - `PreferredAngle` and `MotionSelector` have no effect on the matrix.
 - `c6StaticTransform`: `local = Matrix`.
 - The values of a joint in the file are one pose of the skeleton. Skinned meshes are stored in their bind pose. See
   [Skinning](42-skinning.md).

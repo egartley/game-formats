@@ -8,7 +8,9 @@ files are in the texture bundles. See [Bundles](12-bundles.md).
 | [Texture node](45-texture-node.md) | `c6Texture`: the node that names a PXT file, with its sampler and UV settings |
 
 - **Location:** the texture bundle `pxtcoag.zzz` of each CNK.
-- **Name:** eight hexadecimal digits and `.PXT`, for example `56321AF4.PXT`. Texture nodes give the name.
+- **Name:** eight hexadecimal digits and `.PXT`, for example `56321AF4.PXT`. Texture nodes give the name. The font and the
+  button pictures have other names, for example `palatinolino.pxt` and `triangle.pxt`.
+- **Same name in two CNKs:** the contents can be different. Always use the texture bundle of the CNK that contains the graph.
 
 ## Layout
 
@@ -27,19 +29,19 @@ A PXT file is a list of 16-byte quadwords. The first quadword has VIF codes. All
 | 0x00 | GifTag | setup | PACKED, NLOOP 4, one register descriptor A+D (0xE) |
 | 0x10 | Register[4] | registers | BITBLTBUF, TRXPOS, TRXREG, TRXDIR, in this order |
 | 0x50 | GifTag | image | IMAGE, NLOOP = number of data quadwords |
-| 0x60 | u8[16 × NLOOP] | data | Pixels. See Rules. |
+| 0x60 | u8[16 × NLOOP] | data | Pixels. See [Rules](#rules). |
 
 ### GifTag (16 bytes)
 
-Only the fields that a reader needs are in this table. Read the first 8 bytes as a `u64` named `lo`, and the second 8
-bytes as `hi`.
+Only the fields that a reader needs are in this table. `lo` is the first `u64` of the tag, and `hi`
+is the second.
 
 | Bits | Contents |
 |---|---|
 | `lo` 0–14 | NLOOP |
 | `lo` 15 | EOP: last tag of the packet |
-| `lo` 58–59 | FLG: 0 = PACKED, 2 = IMAGE |
-| `hi` 0–3 | First register descriptor. 0xE = A+D. |
+| `lo` 58–59 | FLG: 0 is PACKED, 2 is IMAGE |
+| `hi` 0–3 | First register descriptor. 0xE is A+D. |
 
 ### Register (16 bytes)
 
@@ -51,7 +53,7 @@ bytes as `hi`.
 
 | Register | Bits | Contents |
 |---|---|---|
-| BITBLTBUF | 56–61 | DPSM: pixel format of the transfer. See Pixel formats. |
+| BITBLTBUF | 56–61 | DPSM: pixel format of the transfer. See [Pixel formats](#pixel-formats). |
 | BITBLTBUF | 48–53 | DBW: buffer width / 64 |
 | BITBLTBUF | 32–45 | DBP: VRAM address. 0 in all files. The game places textures at run time. |
 | TRXREG | 0–11 | Width in pixels |
@@ -63,9 +65,9 @@ bytes as `hi`.
 
 | DPSM | Name | Bits per pixel |
 |---|---|---|
-| 0x00 | CT32 | 32: red, green, blue, alpha bytes |
-| 0x13 | T8 | 8: palette index |
-| 0x14 | T4 | 4: palette index |
+| 0x00 | CT32 | 32 (red, green, blue and alpha bytes) |
+| 0x13 | T8 | 8 (palette index) |
+| 0x14 | T4 | 4 (palette index) |
 
 No other formats occur.
 
@@ -99,8 +101,8 @@ No other formats occur.
 
 - The pixels are linear, in rows. They are not swizzled, because each transfer uses the format of the texture.
 - T4: two pixels in each byte, low 4 bits first.
-- The image is stored bottom row first. Texture coordinate t = 0 reads row 0. Thus a renderer that also puts row 0 at
-  t = 0 does not flip the image. Flip the rows only to show the image.
+- The image is stored bottom row first. Texture coordinate `t` = 0 reads row 0. Thus a renderer that also puts row 0 at
+  `t` = 0 does not flip the image. Flip the rows only to show the image.
 
 ### Palette
 
@@ -115,7 +117,7 @@ No other formats occur.
 - In most indexed textures, the used palette entries have alpha from 0x00 to 0x80.
 - In some indexed textures, all used entries have alpha 0xFF. In all CT32 textures, each pixel has alpha 0xFF or 0xCD.
   These textures are opaque.
-- Unused palette entries are filled with `CD` bytes. No pixel reads them.
+- The palette entries that no pixel reads contain `CD` bytes.
 - Many opaque textures have alpha 0 in all pixels. The blend operation of the shader decides whether alpha has an
   effect. See [Shaders](47-shaders.md#blend-operations).
 

@@ -23,7 +23,7 @@ These rules are true for all pages of the reference. Other pages do not repeat t
 | `u32`, `s32` | 4 | |
 | `u64` | 8 | |
 | `f32` | 4 | IEEE 754 single precision |
-| `bool` | 1 | 0 = false, 1 = true |
+| `bool` | 1 | 1 if true, else 0 |
 | `enum` | 4 | `s32` with named values |
 | `vec2` | 8 | `f32[2]` |
 | `vec3` | 12 | `f32[3]`, x then y then z |
@@ -32,7 +32,7 @@ These rules are true for all pages of the reference. Other pages do not repeat t
 | `argb` | 16 | `f32[4]`, stored red, green, blue, alpha (the name is from the game) |
 | `mat4` | 64 | `f32[16]`, 4 rows of 4. See Matrices. |
 | `string` | 4 + length | `u32` length, then the characters. There is no terminating zero. |
-| `ref` | 4 | `u32` NodeID of a node in the same graph. 0 = no node. See [Scene graph](20-scene-graph.md). |
+| `ref` | 4 | `u32` NodeID of a node in the same graph, or 0 if there is no node. See [Scene graph](20-scene-graph.md). |
 
 In the scene graph, data is packed with no alignment. A field can start at any byte.
 
@@ -40,7 +40,7 @@ In the scene graph, data is packed with no alignment. A field can start at any b
 
 | Value | Scale |
 |---|---|
-| Vertex normal, `s16` | 0x7FFF = 1.0 (the value is divided by 32768) |
+| Vertex normal, `s16` | 0x8000 = 1.0: the game divides the value by 32768. The largest value, 0x7FFF, is almost 1.0. |
 | Vertex color, `u8` | 0xFF = 1.0 |
 | Texture alpha, `u8` | 0x80 = 1.0. Values above 0x80 are also 1.0. |
 | Angle, `f32` | Radians |

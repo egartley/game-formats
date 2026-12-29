@@ -23,18 +23,20 @@ A header entry with a value has a colon after the keyword.
 | `Wait` | | | The conversation starts when the player presses the button |
 | `Prompt` | string ID | 181 | Text that tells the player to press the button |
 | `PromptHeight` | number | 250 | Height of the prompt above the character |
-| `FaceHeight` | number | 100 | Height of the face, for the camera (guess) |
-| `SpeakAnim`, `WalkAnim`, `IdleAnim` | number | 0 | Animations of the character while it speaks, while the player walks to it, and at other times (guess) |
-| `InitAnim` | number | `IdleAnim` | Animation before the conversation (guess) |
+| `FaceHeight` | number | 100 | Height above the position of the character of the point that the player looks at |
+| `SpeakAnim` | number | 0 | Animation of the character while the sound of its text plays |
+| `WalkAnim` | number | 0 | Animation of the character while the player walks to it |
+| `IdleAnim` | number | 0 | Animation of the character at other times |
+| `InitAnim` | number | `IdleAnim` | Animation of the character when the level starts |
 | `WalkSpeed` | number | 200 | Speed of the player on the way to the start point |
 | `WalkToStart`, `WalkToPoint` | 3 numbers | | The player goes to this world position first |
 | `WalkToRelative` | 3 numbers | | The same, relative to the character |
 | `WalkToNone` | | yes | The player only turns to the character |
 | `NonInterruptible` | | | The player cannot stop the conversation |
-| `ReverseTab` | | | The text box has its tab on the other side (guess) |
+| `ReverseTab` | | | The tabs of the text box change sides: the tab of the character is where the tab of the player normally is |
 | `InventoryItem` | world flag | | Item that the player gives away at the start |
-| `Field` | number, section | | See Fields |
-| `Branch` | number, section | | See Branch |
+| `Field` | number, section | | [Number in a text](#fields) |
+| `Branch` | number, section | | [Part of the conversation](#branch) |
 | `Verbose` | | | For tests. No file uses it. |
 
 If a script has neither `Grab` nor `Wait`, the conversation does not start by itself.
@@ -46,9 +48,9 @@ A branch has a number and a list of statements. The game does them in file order
 | Keyword | Values | Description |
 |---|---|---|
 | `Say`, `Player`, `Sparx` | string ID | A text of the character, the player or Sparx. The game waits for the button. |
-| `ChoiceSay` | string ID | Text of a question. See End of a branch. |
+| `ChoiceSay` | string ID | Text of a question. The game shows it at the end of the branch, see [Rules](#rules). |
 | `Choice` | section | String ID of an answer and the number of its next branch. Up to 4. |
-| `Condition` | section | See Condition |
+| `Condition` | section | [Test](#condition) that selects the next branch |
 | `Branch` | number | Goes to this branch |
 | `Anim` | number | Animation of the character |
 | `Hide`, `Show` | | Hides the character after its animation, or shows it |
@@ -59,16 +61,16 @@ A branch has a number and a list of statements. The game does them in file order
 | `WorldFlagOn`, `WorldFlagOff` | [world flag](30-ai-states.md#world-flag) | Sets the flag on or off |
 | `FlagOn`, `FlagOff` | 0 to 15 | Sets a flag of this conversation |
 | `LevelFlagOn`, `LevelFlagOff` | number | No effect |
-| `Move`, `MoveRel`, `MovePRel`, `MoveSRel` | word, 6 numbers | Moves an object smoothly. See Positions. |
+| `Move`, `MoveRel`, `MovePRel`, `MoveSRel` | word, 6 numbers | Moves an object smoothly. See [Positions](#positions). |
 | `Snap`, `SnapRel`, `SnapPRel`, `SnapSRel` | word, 6 numbers | Puts an object at the position at once |
 | `CameraSpline` | `Single`, speed, string | The camera follows a path. `Dual` has a second path for the point that the camera looks at. |
 | `PlayerSpline` | speed, string | The player follows a path |
 | `CameraFollow` | word, 6 numbers | The camera moves with an object. `Off` stops this. |
 | `CameraTrack` | word | The camera looks at an object. `Off` stops this. |
-| `CameraRange` | number | Range of the camera (guess) |
-| `CameraView` | | Puts the camera beside the character and the player (guess) |
+| `CameraRange` | number | Distance in units from the goal at which a camera movement is complete. The minimum is 10. No file uses it. |
+| `CameraView` | | Puts the camera beside the character and the player, at twice the distance between them. It looks at the point between them, 100 units higher. No file uses it. |
 | `NonInterruptible` | | The player cannot stop this branch |
-| `NoLook` | | The character and the player do not look at each other (guess) |
+| `NoLook` | | The player and the camera do not turn to the character |
 | `FadeDown`, `FadeUp` | | Fades the picture out, or in |
 | `AISpawnAndSwap` | | The conversation continues with the entity that `Spawn_Control` created |
 | `DontReleaseZombie` | | The player and the camera stay under the control of the script at the end |
@@ -106,13 +108,14 @@ All entries must pass. A condition can have up to 5 tests. `WorldFlagOff` and `F
 
 `Field 0 { 200 minus Gems }` calculates a number that a text can show. It has a value, and optionally `plus`, `minus`,
 `times` or `divide` and a second value. A value is a number, `Visits`, `Gems`, `Points`, `Dragonflies`, `GreenDFlies` or
-`Special`. A script can have up to 10 fields. In a text, `F` and the number of the field mark the place (guess).
+`Special`. A script can have up to 10 fields. In a text, `\F` and the number of the
+field mark the place, for example `\F0`.
 
 ## Rules
 
 - **End of a branch.** After the last statement, the game does the first of these that applies: it shows `ChoiceSay` with the
   choices, it tests the `Condition`, or it ends the conversation. The position of `Condition` in the branch has no effect.
-- A next branch that does not exist ends the conversation.
+- A next branch that does not exist ends the conversation. If two branches have the same number, the game uses the first one.
 - **Stop.** The player can stop a conversation with a button while a text is visible, if `NonInterruptible` does not
   prevent it.
 

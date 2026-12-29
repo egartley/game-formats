@@ -11,7 +11,7 @@ or a sublevel trigger. See [Scene graph](20-scene-graph.md) and
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | u32 | count | Number of values |
-| 0x04 | Value[count] | Data | |
+| 0x04 | Value[count] | Data | The values. `Data[0]` is the first value. See Value patterns. |
 
 Offsets are from the end of the `c6HierarchyBase` fields.
 
@@ -19,25 +19,31 @@ Offsets are from the end of the `c6HierarchyBase` fields.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u32 | type | 0 = `s32`, 1 = `f32`, 2 = `string` |
-| 0x04 | s32, f32 or string | value | |
-
-No file has a value of type 1.
+| 0x00 | u32 | type | See Value types |
+| 0x04 | s32, f32 or string | value | The value, in the form that `type` gives |
 
 ## Values
 
+### Value types
+
+| Type | Description |
+|---|---|
+| 0 | `s32` |
+| 1 | `f32`. No file uses it. |
+| 2 | `string` |
+
 ### Kind
 
-`Data[0]` is the kind of the custom node. The game reads it in `SpyroNodeLoader::LoadCustomNode`.
+`Data[0]` is the kind of the custom node. It selects what the game creates.
 
 | Data[0] | Description |
 |---|---|
 | 0 | Entity. Entry point if `Data[4]` is 14. |
 | 1, 2, 3, 5 | Entity. No file uses it. |
-| 4, 6 | Not used: the game creates nothing |
+| 4, 6 | The game creates nothing. No file uses it. |
 | 7 | Sublevel |
 | 8 | Sublevel trigger |
-| 9 or more | Not used: the game creates nothing |
+| 9 or more | The game creates nothing. No file uses it. |
 
 ### Value patterns
 
@@ -51,13 +57,13 @@ No file has a value of type 1.
 
 | Index | Type | Name | Description |
 |---|---|---|---|
-| 0 | s32 | kind | 0 |
-| 1 | string | name | Entity name, for example `Character`, `DEATH_RED_1`, `AmbientHoney`. The name of an entry point. |
-| 2 | string | edf | [EDF file](26-edf.md) that defines the entity, for example `gem25.edf`. Can be empty for an entry point. |
-| 3 | s32 | player | 2 = the player controls this entity. The game also creates the camera and the HUD for it. 0 = other entities. |
+| 0 | s32 | kind | 0. See Kind. |
+| 1 | string | name | Name of the entity or entry point, for example `Character`, `DEATH_RED_1`, `AmbientHoney` |
+| 2 | string | edf | [EDF file](26-edf.md) that defines the entity, for example `gem25.edf`. Empty for most entry points, which do not use it. |
+| 3 | s32 | player | 2 if the player controls the entity, else 0. For the value 2, the game also creates the camera and the HUD. |
 | 4 | s32 | type | See Entity types |
-| 5 | s32 | unknown_5 | 0 or 1. The game reads it, but does not use it. |
-| 6 | string | group | Name of the collision or world graph near the entity (guess), for example `world`, `c9_coll`. The game does not use the string. |
+| 5 | s32 | unknown_5 | 1 for some enemies in `L_5_MM`, else 0. The loader copies it, but no code uses the copy. |
+| 6 | string | group | Name of the collision or world graph near the entity (guess), for example `world`, `c9_coll`. The game does not use the string. See Rules. |
 
 ### Entity types
 
@@ -66,68 +72,82 @@ The type selects the class of the object. For some types, the `Type` of the EDF 
 
 | Type | Description | Class |
 |---|---|---|
-| 0 | Player character or vehicle. Gem if `player` is not 2. | `Spyro_Spyro`, `Spyro_Tank`, `Spyro_Spitfire`, `Spyro_Mantaray`, `Spyro_UFO` |
+| 0 | Player character or vehicle if `player` is 2. If not, the game changes the type to 2. | `Spyro_Spyro`, `Spyro_Tank`, `Spyro_Spitfire`, `Spyro_Mantaray`, `Spyro_UFO` |
 | 1 | Sparx | `Spyro_Sparx`; `Spyro_UserSparx` if `player` is 2 |
 | 2 | Gem | `SpyroGemLite` |
 | 3 | Basic entity. No file uses it. | `Spyro_Entities` |
 | 4 | Enemy | `Spyro_AI` |
 | 5 | [Mechanism](28-mechanisms.md): leaves, Zoe, booster ring, treasure chest, ... | One class for each kind of mechanism |
 | 6 | Container, such as a basket or a vase | `Spyro_Container` |
-| 7 | Butterfly. No file uses it. | |
+| 7 | Butterfly. No file uses it. | `SpyroButterflyLite` |
 | 8 | Fodder. The game changes it to type 4. | `Spyro_AI` |
-| 9 | Not used: the game creates nothing | |
+| 9 | The game creates nothing. No file uses it. | |
 | 10, 12 | Character. No file uses it. | `Spyro_NPC` or `Spyro_AI` |
-| 11 | Projectile. No file uses it. | |
+| 11 | [Projectile](33-projectiles.md). The EDF file is a projectile file. No file uses it. | |
 | 13 | Dragonfly | `Spyro_Dragonfly` |
-| 14 | Entry point | |
+| 14 | Entry point. See Rules. | |
 | 15 | Exit to a different level. The game handles it the same as type 5. | `Spyro_Exit` |
 | 16 | Inventory item, such as a key or a rune stone | `Spyro_InventoryItem` |
 | 17 | Moving or bouncing platform | `Spyro_DynamicAI` |
 | 18 | Minigame control | `Spyro_MGArbitrator`, `Spyro_SpeedwayArbitrator`, `Spyro_DrumGameArbitrator` |
 | 19 | [Minigame item](29-minigames.md#items) | One class for each kind of item |
 | 20 | Clump of plants. The model contains all plants of the clump. The EDF file is a [clump file](26-edf.md#other-files). | `SpyroClumpManager` |
-| 21 | Sound, fog, light or water trigger. The EDF file is a [trigger file](26-edf.md#other-files). | |
+| 21 | Sound, fog, light or water trigger. The EDF file is a [trigger file](26-edf.md#other-files). | `SoundTrigger`, `FogTrigger`, `LightTrigger` and similar |
 | 99 | The game uses the `Type` of the EDF file. No file uses it. | |
 
 ### Sublevel values
 
 | Index | Type | Name | Description |
 |---|---|---|---|
-| 0 | s32 | kind | 7 |
-| 1 | string | name | Sublevel name, for example `END` |
-| 2 | s32 | unknown_2 | 0 or 1. The game does not use it. |
+| 0 | s32 | kind | 7. See Kind. |
+| 1 | string | name | Sublevel name, for example `END`. The game stores its [hash](11-filename-hash.md). |
+| 2 | s32 | unknown_2 | 0 or 1. The game does not read it. |
 
 ### Sublevel trigger values
 
 | Index | Type | Name | Description |
 |---|---|---|---|
-| 0 | s32 | kind | 8 |
-| 1 | string | name | Trigger name. The game does not use it. |
-| 2 to 6 | string[5] | sublevels | Sublevels that the trigger makes active. Each value is the name of the parent node of a sublevel node. `NA` or `na` = none. |
+| 0 | s32 | kind | 8. See Kind. |
+| 1 | string | name | Trigger name. The game does not read it. |
+| 2 to 6 | string[5] | sublevels | Sublevels that the trigger makes active. Each value is the name of the parent node of a sublevel node. `NA` or `na` if there are less than five. |
 
 ## Rules
 
-- `c6Graph::Load` does not keep a custom node as a node. It sends each one to `SpyroNodeLoader::LoadCustomNode`,
-  which creates the object of its kind.
+### Custom nodes
+
+- The game does not keep a custom node as a node of the graph. It creates the object of its kind, and drops the node.
 - All custom node names start with `__CNODE`, for example `__CNODEYellowGem_25_4`.
-- `BoundingBoxMin` is the position of the entity, in world space.
-- `BoundingBoxMax` is the rotation of the entity: Euler angles in radians, world space, order XYZ (X first). See
+- `BoundingBoxMin` is the position of the object, in world space.
+- `BoundingBoxMax` is the rotation of the object: Euler angles in radians, world space, order XYZ (X first). See
   [Transforms](22-transforms.md).
-- The parent node is a transform with the same position and rotation. The entity becomes a child of this transform. For
-  the few nodes that disagree, use the transform of the parent (guess).
-- Do not apply the scale of the parent to the model. Only minigame items have a scale that is not 1. Its X value is a
-  position along the race track, from 0 to 1 (guess).
-- Custom nodes can have the same `NodeID` in one file. The n-th node with an id belongs to the n-th hierarchy link with
+- Custom nodes can have the same `NodeID` in one file. Node `n` with an id belongs to hierarchy link `n` with
   that id.
 - `BoundingSphereCentroid` is equal to `BoundingBoxMin` in all nodes. `BoundingSphereRadius` is fill bytes.
-- The entity gets the `NodeName` and the `NodeID` of the custom node.
 - `RenderMask` is `FFFFFFFF` and `Visible` is 1 in all custom nodes.
-- The EDF name can be in lowercase (`.edf`) or in uppercase (`.EDF`). Lowercase the name before
-  hashing it.
-- An entity node with `Data[4]` 14 is an entry point. The game adds it to the list of entry points of the world, and
-  creates no entity for it. The key of an entry point is the [hash](11-filename-hash.md) of its name in uppercase (guess).
-- When the player enters the volume of a sublevel trigger, the game makes the sublevels that are not in its list
-  inactive. Then it makes the sublevels in its list active. Not more than five sublevels are active at the same time.
+
+### Entities
+
+- The parent node is a transform. The entity becomes a child of it, and gets its position and rotation from it. The game does not read
+  `BoundingBoxMin` and `BoundingBoxMax` of an entity. In some nodes they disagree with the parent: use the parent.
+- Entry points and the types 11, 20 and 21 are different: they use `BoundingBoxMin` and `BoundingBoxMax`.
+- The entity gets the `NodeName` and the `NodeID` of the custom node.
+- The EDF name can be in lowercase (`.edf`) or in uppercase (`.EDF`). Lowercase the name before hashing it.
+- Do not apply the scale of the parent to the model. Only items of a speedway have a scale that is not 1: enemies, racers and rings.
+  The X scale is their start position on the path that `Path` of the [EDF file](29-minigames.md#items) names, from 0 to 1.
+  If it is 1 or more, the position is 0. Then the game sets the scale to 1. A ring moves to its place on the path.
+- For a gem, the game tests if `group` has the type `s32` and the value 37. Then it creates the gem in a different way. No file uses this.
+
+### Entry points
+
+- An entity node with `type` 14 is an entry point. The game adds it to the list of entry points of the world, and creates no entity for it.
+- The key of an entry point is the [hash](11-filename-hash.md) of its name in uppercase.
+
+### Sublevel triggers
+
+- The volume is a box around the parent node of the trigger. It has the axes of this node. The half size on each axis is `50 × scale + 50`,
+  where `scale` is the length of the matching row of the world matrix.
+- When the player enters the volume, the game makes the active sublevels that are not in the list of the trigger inactive. In the next
+  test it makes the sublevels in its list active. Not more than five sublevels are active at the same time.
 
 ## Example
 

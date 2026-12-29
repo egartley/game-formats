@@ -6,12 +6,11 @@ Open questions, with what is already known. Remove a row when its question is an
 
 | Subject | Question |
 |---|---|
-| `unknown_00`, `unknown_04` | Meaning. 1 in all files. The header reader copies them to the file system object. |
-| `unknown_06`, `unknown_08` | Meaning. 0 in all files. The header reader copies them. |
-| `unknown_0C` | Meaning. 2 in all entries. The TOC reader copies it to the record as a `u16`. |
-| Packing lists | Names of the six text members. Does the game read them? |
+| `unknown_00`, `unknown_04` | Meaning. 1 in all files. The game copies them to memory and does not read them there. |
+| `unknown_06`, `unknown_08` | Meaning. 0 in all files. The game does not read them. |
+| `unknown_0C` | Meaning. 2 in all entries. The game does not read it. |
+| Packing lists | Names of the six text members. The game does not read them, and no name in the executable or the text files has their ids. |
 | Other text members | Format of the `.wdf` (weapons), string and font files. |
-| `.pxh` members | Format. 128 bytes, probably the header of a PXT file with the same name: the font and the button pictures. |
 
 ## Preload cache
 
@@ -23,53 +22,45 @@ Open questions, with what is already known. Remove a row when its question is an
 
 | Subject | Question |
 |---|---|
-| Keys | Exact effect of the keys that have a guess in their description, and of `Damage_Jump_Factor`, `RenderAllParticles` and `Animation_State_Amount` |
+| `InCinematics` | What does the game leave out? It does not call `PreExecute` before the level starts. |
+| `Animation_State_Amount` | Does the game use it? |
+| Skip and cancel | Which buttons are they? The game has one input for each. |
 
 ## Bundles
 
 | Subject | Question |
 |---|---|
-| Scene graph bundle | Does the game read it, or only the MRB members of the CNK? The two copies are identical. |
 | Trailing bytes of the texture bundle TOC | Purpose of the 16 bytes of 0 after the entries. |
-
-## Scene graph
-
-| Subject | Question |
-|---|---|
-| Attribute ids of `c6PS2Mesh` | Connections drive ids 15, 16 and 17 (`VisibleInReflections`, `VisibleInRefractions`, `CastsShadow` by the rule). Does `c6Mesh` add names to the chain, which would change these ids? |
 
 ## Transforms
 
 | Subject | Question |
 |---|---|
-| `PreferredAngle`, `MotionSelector` | What are they for? The joint matrix does not use them. |
-| Mirrored meshes | Does the game change the cull mode of meshes with a negative determinant? |
+| Back faces | Does a VU program leave out triangles that face away from the camera? The game does not use `CullMode`. If it does, what happens to meshes with a negative determinant? |
 
 ## Entities
 
 | Subject | Question |
 |---|---|
-| `Data[6]` | Is it the collision graph near the entity? The game does not use the string, also not to find the collision. |
-| `Data[5]` of entities, `Data[2]` of sublevels | Meaning. 0 or 1. The game does not use them. |
-| Sublevel trigger volume | Exact size of the volume around the node |
+| `group` | Is it the collision graph near the entity? The game does not use the string, also not to find the collision. |
+| `group` of a gem with the value 37 | What is different in this gem? The game passes a flag to the gem manager. No file uses it. |
+| `unknown_5` of entities, `unknown_2` of sublevels | Meaning. 0 or 1. The game does not use them. |
 
 ## EDF files
 
 | Subject | Question |
 |---|---|
 | Entries of the table in EDF files | The code that uses most of them is not read |
-| `ALWAYS_ON` of projectiles | Meaning |
-| `TargetValue`, `TargetWorldFlag`, `ADD_TO_COLLECTABLE_LIST` of pickups | Exact use |
-| `Recoil` of minigame items | Exact use of `Acceleration` and `Max_Speed` |
+| `Force` | Which option of the menu is the setting that turns the messages off? |
+| `ADD_TO_COLLECTABLE_LIST` of pickups | Which code reads the list? No file uses the entry. |
 | `PointCounter`, `LoseCounter`, `Start_Time`, `LevelTimer`, `Round` and `TagID` in `Minigame` | Meaning. The game reads them, but no file uses them. |
-| Exits without `TransitionInfo` | Does the player stay in the level? |
-| `SAVE_ENTRY_POINT` | Exact use |
 
 ## AGR files
 
 | Subject | Question |
 |---|---|
-| `STATE_GRAPH`, `OVERRIDE`, `FUNCTION_ID` | Meaning |
+| `FUNCTION_ID` | Meaning of the numbers |
+| `LOCKTOSURFACE`, `FILTER`, `FIXEDSPEED`, `PERSISTENT` | Meaning. No file uses them. |
 
 ## AI states
 
@@ -79,76 +70,38 @@ Open questions, with what is already known. Remove a row when its question is an
 | `Damage_Type` | Does the reaction of the tank use it? What does the extra call for `Flame` change in the picture of the player? |
 | `RespawnDistance` | Default value when the entry is absent. Probably 0. |
 | Distance of drawing | An entity also stops completely beyond a distance from the camera that depends on its size. Exact meaning of the size. |
-| Conversation scripts | Exact effect of `CameraView`, `CameraRange`, `NoLook`, `ReverseTab` and `FaceHeight`. How are the animation numbers assigned? The mark of a field in a text. Which branch does the game use if two have the same number (`c9_danny.scr`)? |
+| Conversation scripts | How are the animation numbers assigned to the animations of the AGR file? |
+| `Target_Transform` | Does this node turn to the target? |
 | `demo1.scr` to `demo4.scr` | Format. Binary, probably the recorded input of the demos. |
 
 ## Other nodes
 
 | Subject | Question |
 |---|---|
-| Camera fields | Units of `HorizontalFOV` and `VerticalFOV`. |
-| Water geometry | How does the game make the geometry of `c6PS2Water`? |
-
-## Meshes
-
-| Subject | Question |
-|---|---|
-| `NumberTexCoords` | Purpose. Some meshes have 2, 3 or 4. Each batch has only one texture coordinate UNPACK. |
-
-## MSH geometry
-
-| Subject | Question |
-|---|---|
-| MSCAL address | Does the address of MSCAL select the VU program? It is 0 in the example. |
+| `Form` of a curve | Does the game use it? |
+| `AquaBitMap` | Which bit is which part of the cluster? Does 1 mean water? |
+| Water geometry | How many vertices does each level of detail have, and how do the waves start? |
 
 ## Textures
 
 | Subject | Question |
 |---|---|
-| PXT names | Source of the eight-digit names. |
-
-## Texture node
-
-| Subject | Question |
-|---|---|
-| `Format` 22 | Meaning. It is outside the name table. |
-| `TotalGsMem` | Unit. 36 for a T8 texture of 64 × 64. |
-| `MipGsOffset` | Unit and use. 4 for level 0 in the example. |
-| `Refresh`, `IsManaged` | Effect on the game. They follow `IsHighlight`. |
-| Flipbook start | Value of the global start time `t0`. |
-
-## Shaders
-
-| Subject | Question |
-|---|---|
-| Shader colors | Does the game use `AmbientColor`, `Color`, `SpecularColor` and the other material values? |
-| Alpha test | The alpha test values of the phases for 0x100 and 0x20. |
-| `HighlightTexture`, `c6SpecularEnvNode` | How the game uses them. |
-
-## Lighting and fog
-
-| Subject | Question |
-|---|---|
-| Fog trigger distance | Is it from the camera or from the player? Does the game square `ActivationDistance`? |
+| PXT names | Source of the eight-digit names. They are not the hash of the node name and not a CRC-32 of the file. |
 
 ## Particles
 
 | Subject | Question |
 |---|---|
-| Emitters with `Rate` 0 | Which game code starts them? |
+| Emitters with `Rate` 0 | Some have no clip or curve that drives `Rate`. Does game code start them? |
 
-## Collision
+## Animation
 
 | Subject | Question |
 |---|---|
-| Property 1 of type 5 | Does it have an effect? Only in `BOSS`. |
-| Lava as ground | In which states of the player does type 5 act as ground? |
-| `VariableSurface` slots | Slots above 3: the game stores the flag of slot `n` in slot `n mod 4`. No file uses them. |
+| Connections to the ids 15 and 20 of `c6StaticTransform` | The class has no such attributes. The game does not test the id and reads the type and the place of the attribute after the end of its lists. What does it read there? In `MG_CC_P`, `MG_LI_M` and `DEMO3`. |
 
 ## Sound
 
 | Subject | Question |
 |---|---|
-| `unknown_12` of the sound lists | Meaning. The game stores it. No code that reads it was found. 0 in all files. |
-| `priority` | Effect. The name is from an error message. No code that reads it after the load was found. 0 in all files. |
-| Wait for the music in cutscenes | The game stops waiting after a limit. Is it 2 seconds? The game cuts the counter to a whole number in each update, so it possibly never reaches the limit. |
+| `unknown_12` of the sound lists | Meaning. 0 in all files. The game does not read it. |

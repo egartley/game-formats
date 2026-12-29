@@ -33,6 +33,7 @@
 | Include | A `c6GraphLoader` node. It loads another MRB file as a child of its parent node. |
 | Instance | One placement of a graph. A graph that is included more than once has one instance for each include. |
 | Light kit | An MRB file with up to four lights for the level, the entities or the menus. |
+| Loading screen | The scene that the game shows before a cutscene, a demo, the title or the credits. It has its own CNK, such as `T_S_INT1`. |
 | Main pass | The render pass that draws the base texture of a shader. See [Shaders](47-shaders.md#main-pass). |
 | Mechanism | An entity that reacts to the player, such as an exit, a power-up gate or a whirlwind. |
 | Mesh | A node of class `c6PS2Mesh`, `c6PS2DeformedMesh` or `c6PS2BlendMesh`. Its vertices are in the MSH file. |
@@ -44,6 +45,7 @@
 | Platform | An entity that moves under the weight of the player. |
 | Preload cache | A handle table and a memory image with the geometry or animations that are loaded at the start. |
 | Projectile | A thing that is shot, thrown or picked up. An EDF file defines it. |
+| PXH | The header of a PXT file that no texture node describes, such as the font. |
 | PXT | A texture file: a GS upload packet with the palette and the mipmap levels of one image. |
 | Render pass | One drawing of a mesh with one texture and one framebuffer blend. A shader has one or more passes. |
 | Root graph | The MRB file that the world definition names. No other MRB file includes it. Loading it loads the whole level. |
@@ -55,7 +57,7 @@
 | State flow | An entry of an AI state that names a possible next state. |
 | Strip | A triangle strip: each vertex after the first two makes one triangle with the two vertices before it. |
 | Sublevel | A part of a level that the game loads and unloads as a group. A custom node defines it. |
-| Surface type | Bits 0-4 of the ID of a collision polygon, such as ground, water or lava. |
+| Surface type | Bits 0–4 of the ID of a collision polygon, such as ground, water or lava. |
 | TOC | Table of contents: the list of file ids, offsets and sizes at the start of a CNK or a bundle. |
 | Transition | The scene that the game shows between two levels. It has its own CNK, such as `T_1_DD`. |
 | Type id | The hash of a class name. Each node in a graph starts with its type id. |

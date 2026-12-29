@@ -10,27 +10,27 @@ See [MSH geometry](41-msh.md) and [Shaders](47-shaders.md).
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | enum | LightType | See Light types |
-| 0x04 | argb | Color | Alpha is 0 in ambient lights |
-| 0x14 | f32 | Intensity | |
+| 0x00 | enum | LightType | See [Light types](#light-types) |
+| 0x04 | argb | Color | Color of the light. Alpha is 0 in ambient lights. |
+| 0x14 | f32 | Intensity | Factor for `Color` |
 | 0x18 | enum | FalloffType | 0 (None) in all files |
-| 0x1C | f32 | SpotConeAngle | |
-| 0x20 | f32 | SpotPenumbraAngle | |
-| 0x24 | f32 | SpotFalloff | |
-| 0x28 | bool | HasProjectionTexture | |
-| 0x29 | ref | ProjectionTexture | |
-| 0x2D | bool | HasGlow | |
-| 0x2E | ref | GlowTexture | |
-| 0x32 | bool | HasFog | |
-| 0x33 | ref | FogTexture | |
-| 0x37 | f32 | FogRadius | |
-| 0x3B | f32 | FogIntensity | |
-| 0x3F | enum | FogFalloff | |
-| 0x43 | argb | ShadowColor | |
-| 0x53 | s32 | nMaxLinkedNodes | |
-| 0x57 | s32 | nLinkedNodes | |
-| 0x5B | ref[nLinkedNodes] | LinkedNodes | See Linked lights |
-| | bool | On | |
+| 0x1C | f32 | SpotConeAngle | Only for spot lights. 0 in all files. |
+| 0x20 | f32 | SpotPenumbraAngle | Only for spot lights. 0 in all files. |
+| 0x24 | f32 | SpotFalloff | Only for spot lights. 0 in all files. |
+| 0x28 | bool | HasProjectionTexture | False in all files |
+| 0x29 | ref | ProjectionTexture | 0 in all files |
+| 0x2D | bool | HasGlow | The game draws a glow sprite at the light. False in all files. |
+| 0x2E | ref | GlowTexture | 0 in all files |
+| 0x32 | bool | HasFog | False in all files |
+| 0x33 | ref | FogTexture | 0 in all files |
+| 0x37 | f32 | FogRadius | 0 in all files |
+| 0x3B | f32 | FogIntensity | 0 in all files |
+| 0x3F | enum | FogFalloff | 0 (None) in all files. See [Falloff](#falloff). |
+| 0x43 | argb | ShadowColor | Not used |
+| 0x53 | s32 | nMaxLinkedNodes | Equal to `nLinkedNodes` in all files |
+| 0x57 | s32 | nLinkedNodes | Number of linked nodes |
+| 0x5B | ref[nLinkedNodes] | LinkedNodes | See [Linked lights](#linked-lights) |
+| | bool | On | The light has an effect |
 
 Offsets are from the end of the `c6Shape` fields.
 
@@ -39,7 +39,7 @@ Offsets are from the end of the `c6Shape` fields.
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | argb | Color | Fog color |
-| 0x10 | f32 | saturationDistance | Maximum fog, from 0 to 255. See Fog. |
+| 0x10 | f32 | saturationDistance | Maximum fog, from 0 to 255. See [Fog](#fog). |
 | 0x14 | f32 | fogNearDistance | Start of the fog, in units of 100 scene units |
 | 0x18 | f32 | fogFarDistance | End of the fog range, in units of 100 scene units |
 
@@ -52,15 +52,24 @@ Offsets are from the end of the `c6Transform` fields.
 | Value | Name | Description |
 |---|---|---|
 | 0 | None | No file uses it. |
-| 1 | Ambient | |
-| 2 | Directional | |
-| 3 | Point | |
+| 1 | Ambient | Same light on all sides. See [Ambient light](#ambient-light). |
+| 2 | Directional | Light from one direction. See [Directional lights](#directional-lights). |
+| 3 | Point | Light from one position. See [Point lights](#point-lights). |
 | 4 | Spot | No file uses it. |
 
 ### Falloff
 
-The falloff enumeration is 0 None, 1 Linear, 2 Inverse, 3 InverseSquared, 4 InverseCubed, 5 Exponential,
-6 Exponential2x.
+All files use 0.
+
+| Value | Name |
+|---|---|
+| 0 | None |
+| 1 | Linear |
+| 2 | Inverse |
+| 3 | InverseSquared |
+| 4 | InverseCubed |
+| 5 | Exponential |
+| 6 | Exponential2x |
 
 ### Fog node names
 
@@ -75,7 +84,7 @@ The falloff enumeration is 0 None, 1 Linear, 2 Inverse, 3 InverseSquared, 4 Inve
 
 ### Vertex color
 
-- The VU program converts the vertex color with 0xFF = 1.0, and the normal with 0x7FFF = 1.0.
+- The VU program converts the vertex color with 0xFF = 1.0, and the normal with 0x8000 = 1.0.
 - The lit programs calculate `light = color + ambient + Σ light_color × max(0, N · L)` for each color channel.
 - `N` is the normal in view space. The game normalizes the rows of the model-view matrix, so the scale of a node does not
   change the light.
@@ -114,7 +123,7 @@ The falloff enumeration is 0 None, 1 Linear, 2 Inverse, 3 InverseSquared, 4 Inve
 
 ### Directional lights
 
-- The light shines along the negative Z axis of the node. Thus `L` is the third row of the world matrix, normalized.
+- The light shines along the negative z axis of the node. Thus `L` is the third row of the world matrix, normalized.
 - `light_color = Color × Intensity`.
 
 ### Point lights
@@ -155,8 +164,8 @@ The falloff enumeration is 0 None, 1 Linear, 2 Inverse, 3 InverseSquared, 4 Inve
 ### Fog triggers
 
 - A `FogTrigger` section names a fog node and an activation distance. See [EDF](26-edf.md#other-files).
-- The trigger is active while the distance `d` from the camera or the player (guess) to the trigger is not more than the
-  activation distance `r`. Its weight is `w = 1 − d² / r²` (guess: the code compares `d²` with a stored value).
+- The trigger is active while the distance `d` from the camera to the trigger is not more than the activation distance `r`.
+  Its weight is `w = 1 − d² / r²`.
 - For each active trigger in turn, `value = value × (1 − w) + trigger value × w`. This applies to the color,
   `saturationDistance`, the near distance and the far distance.
 - A trigger has no effect if the game does not find its fog node. This is true for all fog triggers in the files:
@@ -199,7 +208,3 @@ The fog node `envFogMaterial` in the same file, after the `c6Transform` fields:
 ```
 
 The fog starts at 2500 units. Its maximum is 75 / 255 = 29%, which it reaches at 2500 + 0.29 × 12500 ≈ 6180 units.
-
-## Unknown
-
-See [Appendix D](D-unknown.md#lighting-and-fog).

@@ -14,7 +14,7 @@ A `c6PS2BlendShape` blends the targets of a `c6PS2BlendMesh`. See [Meshes](40-me
 | 0x04 | u16 | ProcessOrder | 0 in all files |
 | 0x06 | u32 | VerticesAmount | 0 in all `c6PS2ClusterMesh` nodes. Fill bytes (`CD`) in all `c6PS2BlendShape` nodes. |
 
-Offsets are from the end of the `c6Base` fields. No node has this class. It is the parent of the two classes below.
+Offsets are from the end of the `c6Base` fields. No node has this class. It is the parent of `c6PS2ClusterMesh` and `c6PS2BlendShape`.
 
 ### c6PS2ClusterMesh (c6DeformerNode + 68 + 68 × NumberTransforms bytes)
 

@@ -19,12 +19,12 @@ Drawable classes derive from `c6Shape`. See [Scene graph](20-scene-graph.md) for
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | vec3 | BoundingBoxMin | See Rules |
-| 0x0C | vec3 | BoundingBoxMax | |
-| 0x18 | vec3 | BoundingSphereCentroid | |
-| 0x24 | f32 | BoundingSphereRadius | |
-| 0x28 | u32 | RenderMask | Draw phases of the node. See [Shaders](47-shaders.md#draw-order). |
-| 0x2C | u32 | Visible | 0 = do not draw. 1 = draw. |
+| 0x00 | vec3 | BoundingBoxMin | Corner of the bounding box with the smallest values. See Rules. |
+| 0x0C | vec3 | BoundingBoxMax | Corner of the bounding box with the largest values |
+| 0x18 | vec3 | BoundingSphereCentroid | Center of the bounding sphere |
+| 0x24 | f32 | BoundingSphereRadius | Radius of the bounding sphere |
+| 0x28 | u32 | RenderMask | Draw phases of the node. The game uses only the low 16 bits. See Render mask, and [Shaders](47-shaders.md#draw-order). |
+| 0x2C | u32 | Visible | 1 if the node is drawn, else 0. Not used for transforms. See Rules. |
 
 Offsets are from the end of the `c6Base` fields.
 
@@ -32,12 +32,12 @@ Offsets are from the end of the `c6Base` fields.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | enum | CullMode | See Cull mode |
-| 0x04 | bool | VisibleInReflections | |
-| 0x05 | bool | VisibleInRefractions | |
-| 0x06 | bool | CastsShadow | |
-| 0x07 | bool | RecievesShadow | |
-| 0x08 | enum | ReceivesShadowType | 0 None, 1 Planar, 2 Conformal |
+| 0x00 | enum | CullMode | See Cull mode. Not used on the PS2. |
+| 0x04 | bool | VisibleInReflections | Not used |
+| 0x05 | bool | VisibleInRefractions | Not used |
+| 0x06 | bool | CastsShadow | Not used |
+| 0x07 | bool | RecievesShadow | True if shadows fall on the mesh. The game's own spelling. Only `c6PS2Mesh` uses it. |
+| 0x08 | enum | ReceivesShadowType | See Shadow type. Not used. |
 
 Offsets are from the end of the `c6HierarchyBase` fields.
 
@@ -53,6 +53,8 @@ Offsets are from the end of the `c6HierarchyBase` fields.
 | 0x05 | u16 | ViewerResolutionX | 640 in all files |
 | 0x07 | u16 | ViewerResolutionY | 480 in all files |
 
+The game does not use the values of this node.
+
 Offsets are from the end of the `c6Base` fields.
 
 ## Values
@@ -63,15 +65,24 @@ Offsets are from the end of the `c6Base` fields.
 |---|---|
 | 0 | None |
 | 1 | CullBackFace |
-| 2 | CullFrontFace. No visible mesh uses it. |
+| 2 | CullFrontFace. No file uses it. |
 
-Front faces are counterclockwise. See [MSH geometry](41-msh.md#triangles).
+On the PS2, the function that sets the cull mode does nothing. Front faces are counterclockwise. See
+[MSH geometry](41-msh.md#triangles).
+
+### Shadow type
+
+| Value | Description |
+|---|---|
+| 0 | None |
+| 1 | Planar |
+| 2 | Conformal. No file uses it. |
 
 ### Render mask
 
 | Class | RenderMask |
 |---|---|
-| Meshes, `c6PS2Water` | 4 in all files |
+| Meshes, `c6PS2Water` | 4 in all files. When the game loads a mesh, some shaders [change it](47-shaders.md#render-mask-of-a-mesh). |
 | `c6ParticleShape` | 2 in all files |
 | All other classes | `FFFFFFFF` in all files |
 
@@ -86,11 +97,11 @@ Front faces are counterclockwise. See [MSH geometry](41-msh.md#triangles).
   the mesh.
 - Meshes with `Visible` 0 are helper shapes, such as bounding and collision shapes (`bbcShape`,
   `csph_Shape1`, `DAMAGE_POINTShape`). Do not draw them.
-- `Visible` is 0 on all `c6CollisionMesh` nodes, and on some transform nodes.
-- If `Visible` of a transform is 0, the engine does not draw its child nodes. A mesh is drawn only if its own `Visible`
-  and the `Visible` of all its parents are 1.
-- A curve can drive `Visible` of a transform. The value of the curve replaces the value in the node, also before the first
-  key. See [Animation](50-animation.md).
+- `Visible` is 0 on all `c6CollisionMesh` nodes.
+- `c6Transform` and the classes that derive from it ignore `Visible` in the file: the game sets it to 1 after it reads the fields. Many
+  transforms have 0 in the file, but the game draws their child nodes. `c6StaticTransform` uses the value in the file.
+- A curve can drive `Visible` of a transform. While the value is 0, the game does not draw the child nodes. The curve sets the value also
+  before its first key. See [Animation](50-animation.md).
 - Each graph has exactly one `c6GeneralAttributes` node. It is the last node in the graph.
 
 ## Example

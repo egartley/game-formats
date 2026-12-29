@@ -16,7 +16,7 @@ volume = 16383 × list × play × setting × duck × fade
 | play | 0 to 1 | Volume from the code that plays the sound. Usually 1. |
 | setting | 0 to 1 | Volume that the player selects in the menu: 0 to 5, divided by 5. Default: 5. The music setting is for sounds with the `music` flag. The effects setting is for all others, also for the voices. |
 | duck | 0.75 or 1 | 0.75 while a sound with the `voice` flag plays |
-| fade | 0 to 1 | Used only if the code asks for a fade. Else 1. |
+| fade | 0 to 1 | 1 if the code does not ask for a fade |
 
 The volume is linear: 0.5 is half of the amplitude. For stereo music, the left channel of the file has this volume on the left and 0 on the
 right. The right channel is the opposite.

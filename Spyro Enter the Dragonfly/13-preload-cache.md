@@ -18,8 +18,8 @@ copies of the files that are loaded at the start.
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | u32 | count | Number of entries |
-| 0x04 | Entry[count] | entries | |
-| | u8[] | sector_map | One byte for each sector of the cache: 1 = used, 0 = free. It goes to the end of the file: 2792 bytes for geometry, 512 for animations. |
+| 0x04 | Entry[count] | entries | The files that the cache knows |
+| | u8[] | sector_map | One byte for each sector of the cache: 1 if a loaded file uses the sector, else 0. The map goes to the end of the file: 2792 bytes for geometry, 512 for animations. |
 
 ### Entry (100 bytes)
 
@@ -27,21 +27,30 @@ The first 0x60 bytes are a structure of the running game, saved as it is in memo
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | s32 | valid | 1: the file is loaded. −1: it is not. |
+| 0x00 | s32 | status | 1 if the file is loaded, −1 if it is not |
 | 0x04 | u8[60] | zero | 0 |
-| 0x40 | u32 | offset | Start of the file in the SEC file. 0 if it is not loaded. |
+| 0x40 | u32 | offset | Start of the file in the SEC file, or 0 if the file is not loaded |
 | 0x44 | u32 | key | The value that makes the file name. See Rules. |
-| 0x48 | u32 | flags | 3 or 7. The game does not remove an entry with flag 4 from the cache to get space. |
-| 0x4C | f32 | last_used | Time of the last use, in seconds |
+| 0x48 | u32 | flags | See Flags |
+| 0x4C | f32 | last_used | Time of the last use, in seconds. The game first removes the file with the oldest time to get space. |
 | 0x50 | u16 | sector | First sector: `offset / 2048` |
-| 0x52 | u16 | sector_count | `size / 2048 + 1`, rounded down. 0 if it is not loaded. |
+| 0x52 | u16 | sector_count | Number of sectors: `size / 2048`, rounded down, plus 1. 0 if the file is not loaded. |
 | 0x54 | u8[12] | zero | 0 |
-| 0x60 | u32 | loaded | 1: the SEC file contains the file. 0: it does not. |
+| 0x60 | u32 | loaded | 1 if the SEC file contains the file, else 0. Agrees with `status` in all entries. |
 
 ### SEC file
 
 The sectors of the cache, 2048 bytes each. The file stops after the last byte of the last loaded file. It has size 0 if
 no file is loaded.
+
+## Values
+
+### Flags
+
+| Flag | Description |
+|---|---|
+| 1, 2 | Set in all entries. Meaning not known. |
+| 4 | The game does not remove the file from the cache to get space. Only some loaded animations have this flag. |
 
 ## Rules
 
@@ -59,7 +68,7 @@ no file is loaded.
 `l_2_cc_msh.hdl` in `L_2_CC.CNK`, the first loaded entry. Offsets are from the start of the file.
 
 ```
-0324  01 00 00 00     valid          1
+0324  01 00 00 00     status         1
 0328  00 ...          zero
 0364  00 00 00 00     offset         0
 0368  57 57 c5 f7     key            F7C55757   super_fire_breath.mrb

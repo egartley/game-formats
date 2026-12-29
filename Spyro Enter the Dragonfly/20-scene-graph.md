@@ -26,15 +26,15 @@ is to read all fields of the current node.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | string | ActiveCamera | Node name of the camera shape, or empty |
+| 0x00 | string | ActiveCamera | Node name of a camera, or empty. Not used. |
 | | s32 | GRAPH_NODES | Number of nodes |
-| | Node[GRAPH_NODES] | nodes | |
+| | Node[GRAPH_NODES] | nodes | The nodes of the graph |
 | | s32 | HIERARCHY_LINKS | Number of links |
-| | Link[HIERARCHY_LINKS] | links | |
+| | Link[HIERARCHY_LINKS] | links | The hierarchy links |
 | | s32 | CONNECTIONS | Number of connections |
-| | Connection[CONNECTIONS] | connections | |
+| | Connection[CONNECTIONS] | connections | The connections from curves to attributes |
 | | s32 | CROSS_GRAPH_CONNECTIONS | 0 in all files |
-| | CrossConnection[CROSS_GRAPH_CONNECTIONS] | | |
+| | CrossConnection[CROSS_GRAPH_CONNECTIONS] | cross_connections | Not in any file |
 
 The file ends after the last field, in all files.
 
@@ -49,8 +49,8 @@ The file ends after the last field, in all files.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | ref | Parent | |
-| 0x04 | ref | Child | |
+| 0x00 | ref | Parent | The parent node, or 0 if the child is a root of the transform tree |
+| 0x04 | ref | Child | The child node |
 
 ### Connection (32 bytes)
 
@@ -58,11 +58,11 @@ The file ends after the last field, in all files.
 |---|---|---|---|
 | 0x00 | ref | InputNode | The source node. A `c6AnimationCurve` in all files. |
 | 0x04 | u32 | InputAttributeID | Attribute of the source. See Rules. |
-| 0x08 | u32 | InputIndex | |
+| 0x08 | u32 | InputIndex | Element of the source attribute. 0 in all files. |
 | 0x0C | ref | OutputNode | The driven node |
 | 0x10 | u32 | OutputAttributeID | The driven attribute. See Rules. |
 | 0x14 | u32 | OutputIndex | Element of an array attribute, such as a blend shape weight |
-| 0x18 | u32 | AttributeType | The game does not use it. See Attribute types. |
+| 0x18 | u32 | AttributeType | Not used. See Attribute types. |
 | 0x1C | f32 | ConversionFactor | 1.0 in all files |
 
 ### CrossConnection (36 bytes)
@@ -142,10 +142,12 @@ The game takes the type of an attribute from the class of `OutputNode`. A connec
 
 ## Rules
 
-- A `ref` is the NodeID of a node in the same graph. 0 is no node. Mesh, shader and texture references resolve in the
+- A `ref` is the NodeID of a node in the same graph, or 0 if there is no node. Mesh, shader and texture references resolve in the
   same graph in all files.
 - NodeIDs are unique in a graph, except in some files. There, only animation curves and custom nodes share NodeIDs.
-- A node with no Link as a child is a root of the transform tree. A node can have more than one child.
+- A root of the transform tree has a link with `Parent` 0. Only `c6EnvironmentFog` and `c6Constraint` nodes have a place in the tree
+  but no link. Nodes that do not derive from `c6HierarchyBase` have no links.
+- A node can have more than one child. Some meshes, particle shapes and emitters have more than one parent.
 - An attribute id is an index into the list of attribute names of the node's class. This list is the attribute name
   table of each class in the chain, parent first. The tables are the `_c6<Class>AttributeNames` arrays in the
   executable. [Animation](50-animation.md#driven-attributes) lists the ids that the files use.
@@ -171,6 +173,3 @@ The game takes the type of an attribute from the class of `OutputNode`. A connec
 The file then has 11 more nodes, 8 links, 0 connections and 0 cross-graph connections. The
 [Texture node](45-texture-node.md#example) page continues this node.
 
-## Unknown
-
-See [Appendix D](D-unknown.md#scene-graph).

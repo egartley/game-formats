@@ -23,7 +23,7 @@ The payload of a command follows the code. Only the commands in this table have 
 | 0x30, 0x31 | STROW, STCOL | 16 bytes |
 | 0x4A | MPG | `num` × 8 bytes; `num` 0 = 256 |
 | 0x50, 0x51 | DIRECT, DIRECTHL | `imm` × 16 bytes; `imm` 0 = 65536 |
-| 0x60 to 0x7F | UNPACK | See UNPACK |
+| 0x60 to 0x7F | UNPACK | See [UNPACK](#unpack) |
 
 All other commands, such as NOP (0x00), FLUSH (0x11), MSCAL (0x14), MSCALF (0x15) and MSCNT (0x17), have no payload.
 
@@ -51,28 +51,43 @@ A batch writes its vertex data to fixed VU addresses. The address gives the mean
 
 | VU address | Format | Contents |
 |---|---|---|
-| 0x0C1 | S-8 | Strip block. See Strip block. |
+| 0x0C1 | S-8 | Strip block. See [Strip block](#strip-block). |
 | 0x001 | V3-32 | Position, in the local space of the mesh node |
-| 0x021 | V3-16 signed | Normal. 0x7FFF = 1.0. Blend meshes: V3-32. |
+| 0x021 | V3-16 signed | Normal. 0x8000 = 1.0. Blend meshes: V3-32. |
 | 0x041 | V4-8 unsigned | Color RGBA. 0xFF = 1.0. Blend meshes: V4-32, 1.0 = full. |
-| 0x061 | V2-32 | Texture coordinates (s, t). See [Textures](44-textures.md#rules). |
-| 0x3B8 | V4-32 | Skinning data of `c6PS2DeformedMesh` batches. See Skinning data. |
-| 0x2B8 | V3-32 | Blend target of `c6PS2BlendMesh` batches. See Blend target. |
+| 0x061 | V2-32 | Texture coordinates `(s, t)`. See [Textures](44-textures.md#pixels). |
+| 0x3B8 | V4-32 | Skinning data of `c6PS2DeformedMesh` batches. See [Skinning data](#skinning-data). |
+| 0x2B8 | V3-32 | Blend target of `c6PS2BlendMesh` batches. See [Blend target](#blend-target). |
 
 - The UNPACK count is usually 32. Use only the first `V` entries, where `V` is the vertex count of the strip block. The
   other entries are not vertex data.
-- Some batches have a second UNPACK to address 0x061, with STMASK 0x0F0F0F0F. It writes only the Z and W words of the
-  slot, and its data is fill bytes. Ignore it.
-- The STMASK before an UNPACK is 0x40404040 for positions, 0x54545454 for the strip block and 0x50505050 for texture
-  coordinates in the normal case.
+- An STMASK code comes before some of the UNPACKs. Its mask protects the words of the slot that the UNPACK must not write.
+
+| Mask | UNPACK |
+|---|---|
+| 0x40404040 | Positions, normals, blend target |
+| 0x54545454 | Strip block |
+| 0x50505050 | Texture coordinates |
+| 0x0F0F0F0F | Second set of texture coordinates |
+
+### Second set of texture coordinates
+
+Each batch of a mesh with `NumberTexCoords` 2 or more has a second UNPACK to address 0x061, with mask 0x0F0F0F0F. It
+writes the second set to the last two words of the slots. No shader in the files uses this set. Thus a reader can ignore
+it.
+
+| `NumberTexCoords` | Contents of the second set |
+|---|---|
+| 2 | Texture coordinates in some batches, fill bytes in the others |
+| 3, 4 | Fill bytes |
 
 ### Strip block
 
 | Byte | Contents |
 |---|---|
 | 0 | `V`: number of vertices in the batch |
-| 1 to k | Length of each strip × 3 |
-| k + 1 | 0: end of the list |
+| 1 to `k` | Length of each of the `k` strips × 3 |
+| `k` + 1 | 0, the end of the list |
 
 The factor 3 is the output stride of the VU program.
 
@@ -88,7 +103,7 @@ block belongs to vertex `v` of the batch.
 
 - Matrix slot 0 is the identity. Slot `j + 1` is joint `j` of the cluster mesh. See
   [Skinning](42-skinning.md#rules).
-- An influence that is not used has address 0 and weight 0.
+- If a vertex has less than 4 influences, the others have address 0 and weight 0.
 - The sum of the weights of a vertex is 1. A small rounding error is possible.
 
 ### Blend target
@@ -103,7 +118,14 @@ shape. Entry `v` of each block belongs to vertex `v` of the group.
 
 ### Batch end
 
-A batch ends with MSCAL (0x14), MSCALF (0x15) or MSCNT (0x17).
+A batch ends with one of these commands. The address in `imm` of MSCAL and MSCALF is always 0, because the game loads the VU
+program of the shader at address 0 before the batches.
+
+| Command | Batch |
+|---|---|
+| MSCAL (0x14) | First batch of each shader of a `c6PS2Mesh` |
+| MSCALF (0x15) | First batch of each shader of a `c6PS2DeformedMesh`, first batch of each group of a `c6PS2BlendMesh` |
+| MSCNT (0x17) | All other batches |
 
 ## Rules
 
@@ -111,7 +133,7 @@ A batch ends with MSCAL (0x14), MSCALF (0x15) or MSCNT (0x17).
 
 - A batch is the codes up to and including the next MSCAL, MSCALF or MSCNT.
 - The next batch starts directly after it. The codes between the UNPACKs are NOP, FLUSH, FLUSHE and STMASK.
-- If a batch has more than one UNPACK to the same address, use the first one.
+- If a batch has two UNPACKs to address 0x061, the first one has the texture coordinates of the mesh.
 
 ### Triangles
 
@@ -162,7 +184,3 @@ the start of the file.
 The batch has 4 vertices in one strip: two triangles, (0, 1, 2) and (1, 3, 2). The positions are the corners of the
 bounding box of the mesh node. The colors are black, so the lights color this mesh. See
 [Lighting and fog](48-lighting.md#vertex-color).
-
-## Unknown
-
-See [Appendix D](D-unknown.md#msh-geometry).

@@ -11,9 +11,9 @@ A CNK contains its sounds as SPU2 ADPCM, the standard sound compression of the P
 | File | Contents | Use |
 |---|---|---|
 | `.ilv` | Music, stereo | The game streams it from the disc |
-| `.vag` | One voice or effect, mono | The game streams the voices. It does not play the effects from here, see SPU file. |
+| `.vag` | One voice or effect, mono | The game streams the voices. It plays the effects from the SPU file, not from here. |
 | `.spu` | All effects of the CNK | The game loads it into sound memory with the level |
-| `.spi` | Index of the `.spu` file | |
+| `.spi` | Index of the `.spu` file | The game finds each effect with it |
 
 - **Location:** members of the [CNK](10-cnk.md). The names of the SPI and SPU files are the name of the CNK with the extension `.spi` or
   `.spu`, for example `l_1_dd.spi`.
@@ -57,7 +57,7 @@ The first channel is the left one.
 | 0x00 | u32 | magic | 0xA20C9521 |
 | 0x04 | u16 | version | 6 |
 | 0x06 | u16 | count | Number of entries |
-| 0x08 | Entry[count] | entries | |
+| 0x08 | Entry[count] | entries | The entries of the index |
 
 ### Entry (12 bytes)
 
@@ -67,7 +67,7 @@ The first channel is the left one.
 | 0x04 | u32 | offset | Offset in the SPU file |
 | 0x08 | u32 | size | Size in bytes |
 
-The index also has entries for streamed sounds, with the offset 0. The game does not use them. Their `size` is the file size − 0x30, also for
+The index also has entries for streamed sounds, with the offset 0. The game does not use them. Their `size` is `file size − 0x30`, also for
 ILV files. For voices, it is the size of one of the languages.
 
 ### SPU file
@@ -80,8 +80,8 @@ A block contains 28 samples.
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | u8 | header | Bits 0-3: shift, 0 to 12. Bits 4-7: filter, 0 to 4. |
-| 0x01 | u8 | flags | See Block flags |
+| 0x00 | u8 | header | Bits 0–3: the shift, 0 to 12. Bits 4–7: the filter, 0 to 4. See [Filters](#filters). |
+| 0x01 | u8 | flags | See [Block flags](#block-flags) |
 | 0x02 | u8[14] | samples | Two 4-bit signed samples in each byte, the low bits first |
 
 ## Values
@@ -90,9 +90,9 @@ A block contains 28 samples.
 
 | Flag | Description |
 |---|---|
-| 1 | End. The SPU2 plays this block, then goes to the loop start, or stops if flag 2 is not set. |
-| 2 | Repeat |
-| 4 | Loop start |
+| 1 | End. The SPU2 plays this block. Then it goes to the loop start if flag 2 is set, or stops if it is not. |
+| 2 | Repeat. At the end block, the sound continues at the loop start. |
+| 4 | Loop start. The SPU2 stores the address of this block. |
 
 The files use these combinations:
 
@@ -105,6 +105,8 @@ In an ILV file, up to three blocks of 0 can follow the block with the flags 7.
 
 ### Filters
 
+The coefficients for [Decoding](#decoding).
+
 | Filter | c1 | c2 |
 |---|---|---|
 | 0 | 0 | 0 |
@@ -116,7 +118,7 @@ In an ILV file, up to three blocks of 0 can follow the block with the flags 7.
 ## Rules
 
 - A sound plays from the SPU file if `stream` is 0 in its [sound list](71-sound-lists.md#layout). If not, it plays from its own file.
-- The game reads the first 0x4000 bytes of an SPI file only. This is sufficient for 1364 entries.
+- The game reads only the first 0x4000 bytes of an SPI file, which is 1364 entries. All files are smaller.
 
 ### Decoding
 
@@ -161,6 +163,3 @@ The start of the SPI file of `L_1_DD`:
 1C  B0 43 00 00     size      0x43B0
 ```
 
-## Unknown
-
-See [Appendix D](D-unknown.md#sound).

@@ -41,11 +41,14 @@ words.
 | Entry | Values | Description |
 |---|---|---|
 | `TransitionInfo` | string | CNK file of the transition scene |
-| `ExitInfo` | 2 or 3 strings | Level, name of the entry point in it, and optionally the name of a path. The player walks along the path into the exit. Example: `"THE_HUB.xxx" "HUB_F_DD_POINT"`. |
-| `SAVE_ENTRY_POINT` | | Saves the entry point for the saved game (guess) |
+| `ExitInfo` | 2 or 3 strings | Level, name of the entry point in it, and optionally the name of a path. The player moves along the path into the exit. Example: `"THE_HUB.xxx" "HUB_F_DD_POINT"`. |
+| `SAVE_ENTRY_POINT` | | If the player goes back to the hub through the menu, they arrive at the entry point of this exit. The keyword has another meaning in a hub exit. |
 
-If `TransitionInfo` is absent, the level does not change (guess): the player goes to the entry point in the same level.
-A hub exit works like an exit, but it is closed until its world flag is set.
+If the level in `ExitInfo` is the current level, the level does not change: the player goes to the entry point immediately. Such
+an exit has no `TransitionInfo`.
+
+A hub exit works like an exit, but it is closed until its world flag is set. With `SAVE_ENTRY_POINT`, a hub exit is a whirlwind
+that lifts the player, and it is hidden while it is closed.
 
 ## Power-up gates
 
@@ -139,7 +142,7 @@ A turret has no entries of its own. The player presses the action button near it
 | `Spring_Physics` | section | Connection of two platforms. Maximum 16. |
 
 The first `Platform_Physics` section is for the node `walkable_surface_A` of the model, the second for `walkable_surface_B`,
-and so on. Spring number k connects platforms k and k + 1.
+and so on. The first spring connects the first and the second platform, the second spring the second and the third, and so on.
 
 ### Platform_Physics
 
@@ -170,7 +173,9 @@ the position of the player relative to the platform. An axis with stiffness 0 do
 | `Pull_Force_X`, `Pull_Force_Y`, `Pull_Force_Z` | Pulls the two platforms together if they are farther apart than at rest |
 | `Push_Force_X`, `Push_Force_Y`, `Push_Force_Z` | Pushes them apart if they are nearer than at rest. No file uses it. |
 | `Twist_Force` | Turns the platforms back to their rest angle, per degree |
-| `Pull_Friction_Y`, `Twist_Friction` and similar | Not used |
+| `Pull_Friction_X`, `Pull_Friction_Y`, `Pull_Friction_Z` | Not used |
+| `Push_Friction_X`, `Push_Friction_Y`, `Push_Friction_Z` | Not used |
+| `Twist_Friction` | Not used |
 
 The force is the entry × (distance − rest distance) / rest distance × the direction component. The game measures the rest distance and
 the rest angle in the first 5 updates.

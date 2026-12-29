@@ -16,9 +16,9 @@ In each table, offsets are from the end of the `c6HierarchyBase` fields.
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | bool | Active | True in all files. The game does not read it. |
-| 0x01 | s32 | NumberVertices | |
+| 0x01 | s32 | NumberVertices | Number of vertices |
 | 0x05 | s32 | NumberFaces | Number of triangles |
-| 0x09 | vec3[NumberVertices] | VertexArray | |
+| 0x09 | vec3[NumberVertices] | VertexArray | The vertices |
 | | vec3[NumberFaces] | NormalArray | One normal for each triangle. The line test uses it. |
 | | u16[NumberFaces × 3] | VertexIndexArray | Three vertex indexes for each triangle |
 
@@ -27,41 +27,69 @@ In each table, offsets are from the end of the `c6HierarchyBase` fields.
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | bool | Active | True in all files. The game does not read it. |
-| 0x01 | BspNode | Root | |
+| 0x01 | BspNode | Root | The first node of the tree |
 
 ### BspNode
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | enum | Type | 0 plane, 1 polygon, 2 polygon array |
-| 0x04 | vec3 | PlaneNormal | Plane: the normal of the plane |
-| 0x10 | f32 | PlaneConstant | Plane: the distance term. See Rules. |
-| 0x14 | Child[] | | Plane: the children. See Rules. |
-| 0x04 | u32 | ID | Polygon: see [Polygon ID](#polygon-id) |
-| 0x08 | u32 | count | Polygon: number of vertices |
-| 0x0C | vec3[count] | Vertices | Polygon |
-| 0x04 | u32 | count | Polygon array: number of polygons |
-| 0x08 | Polygon[count] | | Polygon array: each one `u32 ID`, `u32 n`, `vec3[n]` |
+| 0x00 | enum | Type | See [Node types](#node-types) |
+| 0x04 | Plane, Polygon or PolygonArray | content | The structure that `Type` gives |
+
+### Plane
+
+| Offset | Type | Name | Description |
+|---|---|---|---|
+| 0x00 | vec3 | PlaneNormal | Normal of the plane |
+| 0x0C | f32 | PlaneConstant | Distance term. See [Rules](#rules). |
+| 0x10 | Child[] | children | The child nodes. See [Rules](#rules). |
+
+### Polygon
+
+| Offset | Type | Name | Description |
+|---|---|---|---|
+| 0x00 | u32 | ID | Surface. See [Polygon ID](#polygon-id). |
+| 0x04 | u32 | count | Number of vertices |
+| 0x08 | vec3[count] | Vertices | The vertices |
+
+### PolygonArray
+
+| Offset | Type | Name | Description |
+|---|---|---|---|
+| 0x00 | u32 | count | Number of polygons |
+| 0x04 | Polygon[count] | polygons | The polygons, without space between them |
 
 ### Child
 
 | Offset | Type | Name | Description |
 |---|---|---|---|
-| 0x00 | enum | Direction | 0, 1 or 2: a child follows. 3: end of the children. |
-| 0x04 | BspNode | | Only if `Direction` is not 3 |
+| 0x00 | enum | Direction | See [Directions](#directions) |
+| 0x04 | BspNode | node | Only if `Direction` is not 3 |
+
+## Values
+
+### Node types
+
+| Value | Content |
+|---|---|
+| 0 | Plane |
+| 1 | Polygon |
+| 2 | PolygonArray |
+
+### Directions
+
+| Value | Child contains |
+|---|---|
+| 0 | Polygons in front of the plane (side ≥ 0) |
+| 1 | Polygons behind the plane (side ≤ 0) |
+| 2 | Polygons that the game always tests, on any side of the plane |
+| 3 | No child: the end of the list |
 
 ## Rules
 
 - A plane node is followed by a list of children. Each child starts with a `Direction`. The list ends with
   `Direction` 3.
 - The side of a point `v` is the sign of `PlaneNormal · v + PlaneConstant`.
-
-| Direction | Child contains |
-|---|---|
-| 0 | Polygons in front of the plane (side ≥ 0) |
-| 1 | Polygons behind the plane (side ≤ 0) |
-| 2 | Polygons that the game always tests, on any side of the plane |
-
 - Vertices are in the space of the node. The parent transforms of all BSPs are the identity, so a BSP is in level space. Most
   collision meshes have a parent transform that is not the identity.
 - Polygons have 3 to 8 vertices, most have 3 or 4. The vertices are counterclockwise when seen from the front, so the normal
@@ -106,14 +134,14 @@ hit so far.
 
 ### Line and BSP polygon
 
-1. `a = distance(A)`, `b = distance(B)`. There is a hit only if `a * b < 0`. The test is two-sided.
+1. `a = distance(A)`, `b = distance(B)`. There is a hit only if `a × b < 0`. The test is two-sided.
 2. The fraction is `t = a / (a − b)`. A hit with `t ≤ 0.01` does not count.
-3. The point `A + t * (B − A)` must be in the polygon.
+3. The point `A + t × (B − A)` must be in the polygon.
 
 ### Sphere and BSP polygon
 
 1. `d = distance(center)`. There is a hit only if `|d| ≤ r`. The test is two-sided.
-2. If the point `center − d * N` is in the polygon, it is the contact point. The fraction is `|d| / r`.
+2. If the point `center − d × N` is in the polygon, it is the contact point. The fraction is `|d| / r`.
 3. If not, the contact point is the nearest point on the edges. The fraction is its distance divided by `r`, and must be less than 1.
 4. A hit with a fraction ≤ 0.001 does not count.
 
@@ -138,45 +166,48 @@ drawn floors, and smooth walls replace rocks and clouds. It also has large floor
 The game finds the BSP by its class: when it loads a graph, each `c6CollisionBSP` node becomes the BSP of the level. There is
 one BSP at a time. No name in a file refers to it.
 
-CNK files without a BSP have no player who walks: the title, credits, language, logo and game over screens, and the
-CNK files with names that start with `C_` and `T_` (guess).
+These CNK files have no BSP: `TITLE`, `CREDITS1`, `CREDITS2`, `LANG_SEL`, `LOGO`, `GAMEOVER`, and the files with names that start
+with `C_` and `T_`.
 
 ## Polygon ID
 
 | Bits | Name | Description |
 |---|---|---|
-| 0-4 | Type | Surface type |
-| 5-7 | Property | Depends on the type. See [Property](#property). |
-| 8 | | 0 in all BSPs. See [Collision ID](61-entity-collision.md#collision-id). |
-| 9-31 | | 0 in all files |
+| 0–4 | Type | Surface type |
+| 5–7 | Property | Depends on the type. See [Property](#property). |
+| 8 | No floor | 0 in all BSPs. See [Collision ID](61-entity-collision.md#collision-id). |
+| 9–31 | None | 0 in all files |
 
 | Type | IDs in the files | Name | Effect on the player |
 |---|---|---|---|
 | 0 | 0x00 | Ground | Normal ground and walls |
-| 1 | 0x01 | | The same as type 0: no code tests for type 1. On house roofs in `MG_DD_W` and on the wooden bars across the slide in `MG_HM_L`. |
+| 1 | 0x01 | None | The same as type 0. No code tests for type 1. On house roofs in `MG_DD_W` and on the wooden bars across the slide in `MG_HM_L`. |
 | 2 | 0x02 | Ice | Ground with low grip: acceleration is 0.3 times the normal value. The player has a reflection and leaves skate marks. Only in `L_5_MM`. |
 | 3 | 0x03, 0x23 | Water | The player swims at the surface or dives. |
-| 4 | 0x04 | | Outer wall of a speedway, and the ceiling in `MG_LI_M`. A player who flies into it is turned away from it. Fire, ice and lightning breath ignore it. |
+| 4 | 0x04 | None | Outer wall of a speedway, and the ceiling in `MG_LI_M`. A player who flies into it is turned away from it. Fire, ice and lightning breath ignore it. |
 | 5 | 0x05, 0x25 | Lava | The player loses health and is thrown up. Lava in `L_8_JJ` and `BOSS`, honey in `L_6_HM`. |
 | 6 | 0x06, 0x26, 0x66 | Icy Slide | The player slides. Only on the tracks of the three slide minigames. |
-| 7 | 0x07 | | Variable surface. Only the pool of `L_4_C9`. |
-| 10 | 0x0A, 0x2A | | Deadly floor: the player falls through it and dies |
-| 11 | 0x0B | | Wall that the player can climb |
+| 7 | 0x07 | None | The table of [Variable surfaces](#variable-surfaces) gives the ID. Only the pool of `L_4_C9`. |
+| 10 | 0x0A, 0x2A | None | Deadly floor: the player falls through it and dies |
+| 11 | 0x0B | None | Wall that the player can climb |
 
 The names are those that the game accepts in the `ClipEffect` section of an EDF file (see [EDF files](26-edf.md)). The other
 types have no name.
 
-In some states of the player, lava acts as ground.
+Lava acts as ground in two cases:
+
+- The player still reacts to a hit (the player is thrown back and lands).
+- The game moves the player, for example in a conversation or into a portal.
 
 ### Property
 
 | Type | Property | Effect |
 |---|---|---|
 | 3 | 1 | The player can swim, but cannot dive |
-| 5 | 1 | None found. All lava in `BOSS`. |
-| 6 | bit 0 | Boost: the slide accelerates the player in the direction that the player faces. The top speed is 2 times the normal value (1.5 times in one of the minigames) |
-| 6 | bit 1 | The slide turns the player uphill. Without this bit, it turns the player downhill. Used with bit 0 on one ramp in `MG_MM_L`. |
-| 7 | 0-7 | Slot of the variable surface |
+| 5 | 1 | No effect. All lava in `BOSS` has it. |
+| 6 | Bit 0 | Boost: the slide accelerates the player in the direction that the player faces. The top speed is 2 times the normal value (1.5 times in one of the minigames) |
+| 6 | Bit 1 | The slide turns the player uphill. Without this bit, it turns the player downhill. Used with bit 0 on one ramp in `MG_MM_L`. |
+| 7 | 0–7 | Slot of the variable surface |
 | 10 | 0 | Bottomless pit: the player keeps falling. Nothing is drawn there. The death starts after 1.1 seconds. |
 | 10 | 1 | Lava or honey: the player sinks slowly. The death starts after 3 seconds. |
 
@@ -194,11 +225,14 @@ table:
 
 | Field | Type | Description |
 |---|---|---|
-| 1 | number | Slot |
+| 1 | number | Slot, from 0 to 3 |
 | 2, 3 | 2 numbers | [World flag](30-ai-states.md#world-flag) `f`: level and number |
-| 4-11 | 8 numbers | Polygon IDs (type and property) |
+| 4–11 | 8 numbers | Polygon IDs (type and property) |
 
-The index of the ID in the list is `flag(f) + 2 * flag(f + 1) + 4 * flag(f + 2)`. The game computes the table again in each frame.
+The index of the ID in the list is `flag(f) + 2 × flag(f + 1) + 4 × flag(f + 2)`. The game computes the table again in each frame.
+
+The property of a polygon can name the slots 0 to 7, but only the slots 0 to 3 work. For a line with slot `n` above 3, the game writes
+the flag into slot `n − 4` and never computes the ID of slot `n`.
 
 `L_4_C9` has the only line: `0   4 41 3 5 3 5 3 5 3 5`. Only the flag (4, 41) has an effect: the pool is water while the flag is
 off and lava while it is on. The entity `c9_pool_switch.edf` sets this flag, and clears it when the flags (4, 19) to (4, 23) are on.
@@ -229,6 +263,3 @@ The start of the BSP in `cloud_spitfire_collision.mrb` (`MG_C9_S.CNK`). Offsets 
 0362  00 00 00 00                           Direction      0   the next child of the plane at 030E
 ```
 
-## Unknown
-
-See [Appendix D](D-unknown.md#collision).

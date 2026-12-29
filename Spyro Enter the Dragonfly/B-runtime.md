@@ -9,21 +9,22 @@ The object of the CNK file system.
 
 | Offset | Type | Name | Set from |
 |---|---|---|---|
-| 0x94 | u32 | | CNK header 0x00 |
-| 0x98 | u16 | | CNK header 0x04 |
-| 0x9A | u16 | | CNK header 0x06 |
-| 0x9C | u32 | | CNK header 0x08 |
-| 0xA0 | u32 | count | CNK header 0x0C |
+| 0x94 | u32 | unknown_00 | `unknown_00` of the CNK |
+| 0x98 | u16 | unknown_04 | `unknown_04` of the CNK |
+| 0x9A | u16 | unknown_06 | `unknown_06` of the CNK |
+| 0x9C | u32 | unknown_08 | `unknown_08` of the CNK |
+| 0xA0 | u32 | count | `count` of the CNK |
 | 0xA4 | ptr | toc | Array of TOC records |
 
 ### TOC record
 
 | Offset | Type | Name | Set from |
 |---|---|---|---|
-| 0x00 | u32 | id | Entry 0x00 |
-| 0x04 | u32 | offset | Entry 0x04 |
-| 0x08 | u32 | size | Entry 0x08 |
-| 0x0C | u16 | | Entry 0x0C |
+| 0x00 | u32 | id | `id` of the entry |
+| 0x04 | u32 | offset | `offset` of the entry |
+| 0x08 | u32 | size | `size` of the entry |
+| 0x0C | u16 | unknown_0C | `unknown_0C` of the entry |
+| 0x0E | u16 | zero | `zero` of the entry |
 
 ## c6Graph
 
@@ -36,7 +37,7 @@ The object of the CNK file system.
 
 | Offset | Type | Name | Set from |
 |---|---|---|---|
-| 0xBC | u32 | RenderMask | `RenderMask` of the node |
+| 0xBC | u16 | RenderMask | `RenderMask` of the node. In meshes, the [shaders](47-shaders.md#render-mask-of-a-mesh) can change it. |
 
 ## c6Texture
 
@@ -49,7 +50,7 @@ The object of the CNK file system.
 
 | Offset | Type | Name | Set from |
 |---|---|---|---|
-| 0x1140 | u64[] | | GS ALPHA value for each blend operation. `_InitializeTables` fills it. |
+| 0x1140 | u64[] | alpha_values | GS ALPHA value for each blend operation. `_InitializeTables` fills it. |
 
 ### Pass register block
 
@@ -70,29 +71,51 @@ alpha test and the depth test are global states of the renderer.
 | 0x2F8 | Blend meshes: number of targets − 1, then one weight for each target |
 | 0x3B8 | Matrix addresses of the 32 vertices |
 | 0x3D8 | Weights of the 32 vertices |
-| 0x03B | Fog parameters: (0xFF0, 255 − `saturationDistance`, far × k, k), with k = 255 / (far − near) |
+| 0x03B | Fog parameters, four numbers: `0xFF0`, `255 − saturationDistance`, `far × k` and `k`. Here `k = 255 / (far − near)`. |
 
-## `Spyro_AI`
+## Spyro_AI
 
-Only the known fields are in this table.
-
-| Offset | Type | Name | File data |
+| Offset | Type | Contents | File data |
 |---|---|---|---|
 | 0x2B4 | u32 | Vulnerabilities of the current state | `Vulnerabilities_Control` |
 | 0x3BC | u8 | First state | `Startup_State` |
 | 0x3BD | u8 | Start health | `Startup_Health` |
-| 0x3BE | u8 | Health | |
-| 0x3C0 | u32 | Pointer to the current state | |
-| 0x3C4 | u32 | Attack flags of the last hit | |
-| 0x3F0 | u32 | Pointer to the array of state pointers | |
-| 0x3F4 | s32 | Number of states | |
-| 0x400 | s32 | Index of the current state | |
-| 0x404 | s32 | Index of the next state | |
-| 0x408 | u32 | Events: 1 damaged, 2 killed, 4 player damaged, 8 player killed, 0x10 distance limit | |
-| 0x428 | u32 | Flags: 1 active, 4 state machine runs, 0x400 end of a cycle | |
+| 0x3BE | u8 | Health | None |
+| 0x3C0 | u32 | Pointer to the current state | None |
+| 0x3C4 | u32 | Attack flags of the last hit | None |
+| 0x3F0 | u32 | Pointer to the array of state pointers | None |
+| 0x3F4 | s32 | Number of states | None |
+| 0x400 | s32 | Index of the current state | None |
+| 0x404 | s32 | Index of the next state | None |
+| 0x408 | u32 | Events. See [Events](#events). | None |
+| 0x428 | u32 | Flags. See [Flags](#flags). | None |
 | 0x444 | u32 | Pointer to the target | `Target_Control`, `Find_And_Go` |
 
-A state object has a pointer to its definition at 0x00, the time (f32) at 0x04 and the number of cycles (u8) at 0x08.
+### Events
+
+| Flag | Description |
+|---|---|
+| 1 | The entity is damaged |
+| 2 | The entity is killed |
+| 4 | The player is damaged |
+| 8 | The player is killed |
+| 10 | The entity is at the distance limit |
+
+### Flags
+
+| Flag | Description |
+|---|---|
+| 1 | The entity is active |
+| 4 | The state machine runs |
+| 400 | A cycle of the state is at its end |
+
+### State object
+
+| Offset | Type | Contents | File data |
+|---|---|---|---|
+| 0x00 | u32 | Pointer to the definition of the state | An [AI state](30-ai-states.md) of the EDF file |
+| 0x04 | f32 | Time in the state | None |
+| 0x08 | u8 | Number of cycles | None |
 
 ## Global addresses
 
@@ -108,4 +131,4 @@ A state object has a pointer to its definition at 0x00, the time (f32) at 0x04 a
 | 0x003254F8 | `s_pCoagAGR_TOC` | The AGR bundle TOC in memory |
 | 0x003256B8 | `s_pCoagEDF_TOC` | The EDF bundle TOC in memory |
 | 0x0034A130 | `g_szGlobalTexturePath` | The folder of the texture bundle |
-| 0x002F4FF0 | | Jump table of `SpyroNodeLoader::LoadCustomNode`, indexed by `Data[0]` |
+| 0x002F4FF0 | None | Jump table of `SpyroNodeLoader::LoadCustomNode`, indexed by `Data[0]` |

@@ -16,11 +16,11 @@ classes. See [Base classes](21-base-classes.md) and
 | Offset | Type | Name | Description |
 |---|---|---|---|
 | 0x00 | enum | PrimitiveType | 5 (TriangleStrip) in all files |
-| 0x04 | s32 | NumberVertices | See Rules |
-| 0x08 | s32 | NumberTexCoords | Usually 1. Can be 2, 3 or 4. |
+| 0x04 | s32 | NumberVertices | See [Rules](#rules) |
+| 0x08 | s32 | NumberTexCoords | Number of texture coordinate sets, 1 to 4. The batches contain only the first two. See [Rules](#rules). |
 | 0x0C | s32 | NumberIndexLists | Number of shaders |
 | 0x10 | s32 | MeshOffset | Byte offset of the first batch in the MSH file |
-| 0x14 | u32[NumberIndexLists] | ShadersStrip | See Shader strip |
+| 0x14 | u32[NumberIndexLists] | ShadersStrip | See [Shader strip](#shader-strip) |
 | | ref[NumberIndexLists] | Shaders | [Shaders](47-shaders.md) |
 
 Offsets are from the end of the `c6Shape` fields.
@@ -33,12 +33,12 @@ Offsets are from the end of the `c6Shape` fields.
 |---|---|---|---|
 | 0x00 | enum | PrimitiveType | 5 in all files |
 | 0x04 | u32 | ShapeAmount | Number of blend targets. Equal to `NumberTargetMeshes` of the mesh's `c6PS2BlendShape` in all blend meshes. |
-| 0x08 | s32 | NumberVertices | 32 × number of vertex groups. See Rules. |
-| 0x0C | s32 | NumberTexCoords | |
-| 0x10 | s32 | NumberIndexLists | |
-| 0x14 | s32 | MeshOffset | |
-| 0x18 | u32[NumberIndexLists] | ShadersStrip | Counts vertex groups. See Rules. |
-| | ref[NumberIndexLists] | Shaders | |
+| 0x08 | s32 | NumberVertices | 32 × number of vertex groups. See [Rules](#rules). |
+| 0x0C | s32 | NumberTexCoords | 1 in all files |
+| 0x10 | s32 | NumberIndexLists | Number of shaders |
+| 0x14 | s32 | MeshOffset | Byte offset of the first batch in the MSH file |
+| 0x18 | u32[NumberIndexLists] | ShadersStrip | Counts vertex groups. See [Rules](#rules). |
+| | ref[NumberIndexLists] | Shaders | [Shaders](47-shaders.md) |
 
 ### Shader strip
 
@@ -75,7 +75,9 @@ Only the value that the files use is in this table. The full enumeration is in t
   See [Blend meshes](41-msh.md#blend-meshes).
 - `MeshOffset` is the start of a batch in all meshes.
 - In all `c6PS2Mesh` and `c6PS2DeformedMesh` nodes, `NumberVertices` is the sum of the UNPACK slot counts at VU address
-  0x001 in the batches of the mesh. This number includes the unused slots. It is not the number of vertices.
+  0x001 in the batches of the mesh. This number includes the slots that have no vertex. It is not the number of vertices.
+- If `NumberTexCoords` is 2 or more, each batch has a [second set of texture coordinates](41-msh.md#second-set-of-texture-coordinates).
+  No shader in the files uses it.
 - The bounding box of a mesh node is the box of its vertices. For a blend mesh, it is the box of the base shape.
 - Do not draw a mesh with `Visible` 0. See [Base classes](21-base-classes.md#rules).
 - A mesh has no texture data. Its shaders give the textures.
@@ -96,7 +98,3 @@ shows the fields before these. Offsets are from the start of the file.
 ```
 
 The mesh has one batch, at offset 0 of `690f54e6.msh`. [MSH geometry](41-msh.md#example) shows it.
-
-## Unknown
-
-See [Appendix D](D-unknown.md#meshes).
