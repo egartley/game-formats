@@ -220,6 +220,17 @@ The game then tests each face:
 - In a part with flag 1000, a face that is not divided has the first color of `near_colors`. The color goes to black between the depths 0x400 and 0x600.
   Such a face is always translucent.
 
+### Haze of S1
+
+In levels 40 (Beast Makers) and 42 (Misty Bog), far things take the background color of the [sky](43-sky.md) of the level:
+
+- **Ground:** The parts have no low faces, and the game does not draw low detail geometry. All `far_colors` are the background color, with a
+  difference of 1 or less in each of red, green and blue. The ground thus has the color of the background where it ends, at a depth of 0x800.
+- **Animated models:** See [Drawing of models](54-drawing.md#distance).
+- **Portals:** See [Portals](44-portals.md#s1).
+
+The game selects these levels by their number. No field in the files turns the haze on.
+
 ### Drawing order
 
 The game draws far faces first. It sorts the faces by their average depth plus a number:

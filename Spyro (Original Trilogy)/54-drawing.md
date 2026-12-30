@@ -17,6 +17,10 @@ Distances are depths in front of the camera, in position units. `low_range` and 
 If `draw_range` is 0, the model is never drawn. If it is negative as s8, the moby is a part of the screen display, and its position is a position on the
 screen. In S1 this is only for static models.
 
+In levels 40 (Beast Makers) and 42 (Misty Bog) of S1, far animated models also fade to the background color of the sky of the level. The fade
+starts at a depth of `low_range` × 1024 + 0x2000. From `low_range` × 1024 + 0x4000, the model has only that color. Static models do not fade.
+See [Haze](41-ground.md#haze-of-s1).
+
 ## Color pairs
 
 Faces of static models with a normal use a pair of colors, `base` and `high`. In S1 these are only the faces with flag 2, and the field `shine`

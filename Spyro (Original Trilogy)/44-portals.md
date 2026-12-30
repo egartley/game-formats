@@ -73,7 +73,9 @@ their vertices and colors. In some of these views it is the end of the view of l
 - The outline cuts the sky. The sky turns slowly, independent of the camera: 2/4096 of a turn for each picture.
 - The distance is the one from the camera to `points[0]`. Up to 0x3000, the game draws the sky. From 0x3000 to 0x4000, the sky fades. Behind that, the portal
   has one color: the background with a part of white that changes with time.
-- In the levels with the numbers 40 and 42, this color changes from 0x4000 to 0x8000 to the background color of the sky of the level itself.
+- In levels 40 (Beast Makers) and 42 (Misty Bog), the color of a far portal also depends on the distance. From a distance of 0x4000 to 0x8000,
+  it changes gradually to the background color of the sky of the level that Spyro is in, not of the level behind the portal.
+  From 0x8000, it has only that color. This is visible only in level 40, because level 42 has no portals. It is a part of the [haze](41-ground.md#haze-of-s1) of these levels.
 
 ### S2 and S3
 

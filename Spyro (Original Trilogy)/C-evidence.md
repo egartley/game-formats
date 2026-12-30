@@ -394,6 +394,8 @@ Portals, more facts:
 | Fact | Address or check |
 |---|---|
 | S1: distance to `points[0]`, colors at 0x3000 and 0x4000, levels 40 and 42 | 0x80050BD0, 0x8001364C |
+| S1: haze of levels 40 and 42. The flag 0x8007591C is set by 0x8001364C. Read for the ground, animated models, models with shine, portals | 0x800261DC, 0x8001F798, 0x80020F34, 0x80050BD0 |
+| S1: levels 40 and 42 have no low faces, and `far_colors` are the background color of the sky | Entries 47 and 51: all 254 and 248 parts. All other levels have low faces |
 | S1: `path` below 0 | 0x80056F64. 0 of 29 portals |
 | S2: distance, 0x540 below point 2, light color | 0x8004C66C |
 | Point 2 is the highest | S2 39 of 39, S3 33 of 36 (2 in entry 58, 1 in entry 61) |
